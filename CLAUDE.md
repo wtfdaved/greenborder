@@ -513,6 +513,11 @@ localStorage.setItem('recentSearches', JSON.stringify(searches));
   reverse
 - **Status only** (deliberately outside the brand): #be123c decline,
   #dc2626 error
+- **Warnings** use `--gb-warning` (cream-700) for the surface and keep
+  #be123c for the phrase that is actually the legal risk. The home page
+  used to state the Texas rule twice — once as a full-size rose slab at
+  the top of the directory, once in gold below it. It is stated once
+  now, in `.border-notice`.
 
 ---
 
@@ -797,6 +802,22 @@ Two rules follow from that:
   pasted into every page, which meant deleting a page's copy silently
   broke it. If you add to the chrome, put the structure in
   `liquid-glass.css` too.
+- **Never give a page its own scroll-reveal.** `.reveal` blocks are
+  animated by `initMarkedReveals()` in `js/liquid-glass.js`, styled by
+  `.reveal` / `.reveal.visible` in `liquid-glass.css`. Four pages used
+  to carry their own copy of both, built on `{ threshold: 0.12 }` with
+  no fail-safe — a block taller than the viewport, or one skipped by an
+  anchor jump, stayed at `opacity: 0` forever. On the home page that was
+  up to 19 of 23 blocks, the whole education section among them. The
+  shared version observes at threshold 0, reveals everything under
+  `prefers-reduced-motion`, and un-hides anything left after 2.5s.
+  Adding `class="reveal"` to markup is all a page should ever need.
+- **Section rhythm is `.section-band`.** It owns the vertical padding
+  and draws a hairline between consecutive bands;
+  `.section-band-tint` adds a 4% olive wash for alternating ones. The
+  home page previously set its own `.section-pad`, and only the
+  education section had a tint, so ~18,000px of page read as one
+  undifferentiated scroll.
 
 ### Guards
 

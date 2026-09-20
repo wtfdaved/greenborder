@@ -65,6 +65,63 @@
     }, 1500);
   }
 
+  /* ── Hand-authored reveals (`.reveal` → `.visible`) ─────────────── */
+  // Four pages (the home page and the three hand-built dispensary
+  // profiles) mark their own blocks with `.reveal` rather than relying
+  // on the auto-tagging above. Each used to carry its own copy of an
+  // observer built with `{ threshold: 0.12 }` and no fail-safe, which
+  // has two failure modes that both end with content the reader never
+  // sees: a block taller than the viewport may never reach 12% visible,
+  // and any jump that skips past a block — an in-page anchor, a restored
+  // scroll position, a reduced-motion instant scroll — can leave it
+  // stranded at opacity 0 permanently. Measured on the home page, that
+  // was up to 19 of 23 blocks, including the whole education section.
+  //
+  // This is the same mechanism as initReveals(), with the same
+  // guarantees, owned once here instead of copy-pasted per page.
+  function initMarkedReveals() {
+    const marked = Array.from(document.querySelectorAll('.reveal'));
+    if (!marked.length) return;
+
+    // With motion suppressed there is nothing to animate; the content
+    // simply is. Doing this first means a reduced-motion reader never
+    // depends on an observer firing at all.
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      marked.forEach((el) => el.classList.add('visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      // threshold 0 + a rootMargin that reaches ahead of the viewport:
+      // a block reveals as soon as any part of it is near, whatever its
+      // height.
+      { rootMargin: '120px 0px -5% 0px', threshold: 0 }
+    );
+
+    marked.forEach((el) => observer.observe(el));
+
+    // Anything already on screen at load reveals without waiting.
+    requestAnimationFrame(() => {
+      marked.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+          el.classList.add('visible');
+        }
+      });
+    });
+
+    // Fail-safe: content is never left invisible. A block the reader has
+    // scrolled to has already revealed on its own well before this.
+    setTimeout(() => marked.forEach((el) => el.classList.add('visible')), 2500);
+  }
+
   /* ── Count-up numbers ──────────────────────────────────────────── */
   // Animates an element's numeric text from 0 to its value when it
   // scrolls into view. Preserves prefixes/suffixes like $, %, +, ★
@@ -277,6 +334,7 @@
   /* ── Boot ──────────────────────────────────────────────────────── */
   function boot() {
     initReveals();
+    initMarkedReveals();
     initSpecular();
     initHeaderState();
     initMobileChrome();
