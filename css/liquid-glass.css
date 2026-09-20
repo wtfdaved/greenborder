@@ -186,6 +186,21 @@ body::after {
   will-change: auto;
 }
 
+/* Hand-authored reveals. The home page and the three hand-built
+   dispensary profiles tag their own blocks with `.reveal`; each used to
+   carry its own copy of these two rules plus its own observer. Both
+   halves now live in the shared files (js/liquid-glass.js owns the
+   observer), so a page cannot ship one without the other. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ── Focus visibility ── */
 a:focus-visible,
 button:focus-visible,
@@ -1201,6 +1216,134 @@ body.scrolled #tgb-glass-header {
 .hero-stat-value { color: var(--lg-emerald-deep); }
 .hero-stat-label { color: var(--lg-ink-3); }
 
+/* ── Hero quick filters ──
+   The chips under the hero search. Each is one of the directory's own
+   quick filters, surfaced early so a visitor can land on a filtered
+   result set in one tap instead of the top of a 43-card list. Styled as real controls rather
+   than the flat, inert benefit pills they replaced, so it reads as
+   something to press. */
+.hero-quick {
+  color: var(--lg-ink-2);
+  background: var(--lg-glass-bg);
+  backdrop-filter: var(--lg-blur-soft);
+  -webkit-backdrop-filter: var(--lg-blur-soft);
+  border: var(--lg-border);
+  box-shadow: var(--lg-specular), 0 2px 10px rgba(45, 48, 20, 0.07);
+  transition: transform var(--lg-fast) var(--lg-spring),
+              color var(--lg-fast) var(--lg-ease),
+              border-color var(--lg-fast) var(--lg-ease),
+              background var(--lg-fast) var(--lg-ease);
+}
+.hero-quick:hover,
+.hero-quick:focus-visible {
+  transform: translateY(-2px);
+  color: var(--lg-emerald-deep);
+  background: rgba(71, 109, 3, 0.10);
+  border-color: rgba(71, 109, 3, 0.35);
+}
+
+/* ── Pathway cards (home page "start here" band) ──
+   Three doors into the three things the site does. Whole-card links, so
+   the target is the card and not just the arrow. */
+.pathway-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 26px 24px 24px;
+  text-decoration: none;
+  border-radius: var(--lg-r-md);
+  background: var(--lg-glass-bg-strong);
+  backdrop-filter: var(--lg-blur-soft);
+  -webkit-backdrop-filter: var(--lg-blur-soft);
+  border: var(--lg-border);
+  box-shadow: var(--lg-specular), 0 6px 22px rgba(45, 48, 20, 0.08);
+  transition: transform var(--lg-fast) var(--lg-spring),
+              border-color var(--lg-fast) var(--lg-ease),
+              box-shadow var(--lg-fast) var(--lg-ease);
+}
+.pathway-card:hover,
+.pathway-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(71, 109, 3, 0.35);
+  box-shadow: var(--lg-specular), var(--lg-shadow-hover);
+}
+.pathway-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--lg-r-sm);
+  color: var(--lg-emerald-deep);
+  background: rgba(71, 109, 3, 0.10);
+  border: 1px solid rgba(71, 109, 3, 0.22);
+}
+.pathway-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--lg-ink);
+}
+.pathway-body {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--lg-ink-2);
+  text-wrap: pretty;
+}
+.pathway-link {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--lg-emerald-deep);
+}
+.pathway-card:hover .pathway-link { text-decoration: underline; }
+
+/* ── Border notice ──
+   The one place the site states the Texas rule inside the directory.
+   It used to be a rose slab the size of a card, sitting between the
+   region pills and the filter bar — the first thing a visitor met on
+   arriving at the directory was a felony warning in red, and the same
+   warning appeared again a thousand pixels further down in gold.
+   There is now a single notice, in the brand's warning tone, with the
+   part that is actually a legal risk carrying the negative color. The
+   wording is unchanged in substance and links to the full law guide. */
+.border-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--lg-r-md);
+  background: rgba(107, 98, 36, 0.07);
+  border: 1px solid rgba(107, 98, 36, 0.26);
+  color: var(--lg-ink-2);
+}
+.border-notice > svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--gb-warning, #6b6224);
+}
+.border-notice p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.border-notice strong { color: var(--gb-negative, #be123c); font-weight: 700; }
+.border-notice a {
+  color: var(--lg-emerald-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
 /* ── City sections (directory) ── */
 .city-header { border-bottom: 1px solid var(--lg-line); }
 .city-title { color: var(--lg-ink); }
@@ -1305,7 +1448,43 @@ body.scrolled #tgb-glass-header {
     radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255, 248, 185, 0.12) 0%, transparent 60%);
 }
 .hero-glow { text-shadow: 0 2px 24px rgba(255, 255, 255, 0.8); }
-section#education { background: linear-gradient(180deg, transparent 0%, rgba(71, 109, 3, 0.05) 50%, transparent 100%) !important; }
+/* ── Section bands ──
+   Every section on the site used to sit on the same unbroken cream, so
+   a long page read as one continuous scroll with nothing marking where
+   one subject ended and the next began — the home page is ~18,000px of
+   it. A band gives a section its own vertical rhythm and a hairline to
+   start on; alternate ones take a faint olive wash. Two colors, no new
+   ones: the tint is the brand green at 4% and the rule is the same
+   --lg-line every card border uses.
+
+   The wash is deliberately below the threshold where it could move
+   text contrast — `npm run check:contrast` measures the composite and
+   would fail if it did. */
+.section-band {
+  position: relative;
+  padding-top: clamp(3.5rem, 2rem + 5.5vw, 5.5rem);
+  padding-bottom: clamp(3.5rem, 2rem + 5.5vw, 5.5rem);
+}
+.section-band + .section-band::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100% - 2rem, 68rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lg-line), transparent);
+}
+.section-band-tint {
+  background: linear-gradient(180deg,
+    rgba(71, 109, 3, 0) 0%,
+    rgba(71, 109, 3, 0.04) 22%,
+    rgba(71, 109, 3, 0.04) 78%,
+    rgba(71, 109, 3, 0) 100%);
+}
+/* A tinted band already reads as its own block; the rule would be a
+   second, redundant boundary. */
+.section-band-tint::before { content: none !important; }
 .section-line { background: linear-gradient(90deg, #476d03, #dccf6e); }
 .edu-icon {
   background: rgba(71, 109, 3, 0.10);
@@ -1794,7 +1973,8 @@ a, button { -webkit-tap-highlight-color: rgba(71, 109, 3, 0.10); }
 
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after { animation: none; }
-  .lg-reveal {
+  .lg-reveal,
+  .reveal {
     opacity: 1;
     transform: none;
     transition: none;
