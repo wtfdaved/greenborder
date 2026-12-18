@@ -34,7 +34,12 @@
   const fullAddress = (d) => {
     const a = String(d.address || '').trim();
     if (!a) return d.city + ', NM';
-    return /\bNM\b/.test(a) ? a : a + ', ' + d.city + ', NM ' + (d.zipCode || '');
+    if (/\bNM\b/.test(a)) return a;
+    const zip = d.zipCode ? ' ' + d.zipCode : '';
+    // Some addresses already end in the town ("1101 Stephanie, Chaparral");
+    // add only the state and ZIP then, so the town isn't shown twice.
+    const hasCity = d.city && a.toLowerCase().includes(String(d.city).toLowerCase());
+    return hasCity ? a + ', NM' + zip : a + ', ' + d.city + ', NM' + zip;
   };
   const directionsUrl = (d) =>
     'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(d.name + ', ' + fullAddress(d));
