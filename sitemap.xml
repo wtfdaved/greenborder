@@ -33,6 +33,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/dispensaries/anthony-nm.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/dispensaries/apogee-sunland-park.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -64,6 +70,12 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/calidad-cannabis-anthony.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/dispensaries/chaparral-nm.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -243,6 +255,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/dispensaries/santa-teresa-nm.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/dispensaries/score-420-sunland-park.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -262,6 +280,12 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/sun-city-grow-stand-sunland-park.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/dispensaries/sunland-park-nm.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -493,6 +517,12 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/articles/border-cannabis-sales-2026.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://greenborder.org/articles/hemp-ban-2026.html</loc>

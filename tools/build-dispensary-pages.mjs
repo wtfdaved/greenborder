@@ -52,6 +52,68 @@ if (!Array.isArray(ALL) || !ALL.length) {
 // each, from the shared directory-sales key.
 const ShopSales = require('../data/shop-sales-links.js');
 
+// Paid sponsors (data/sponsors.js). Town pages list them first.
+require('../data/sponsors.js');
+const SPONSORS = new Set(global.window.TGB_SPONSORS || []);
+
+// ── State sales, for the town pages ────────────────────────────────
+// Read from data.html the same way tests/sales-stats.test.mjs does, so
+// the town pages and the dashboard can never show two different
+// figures. Months the state says may still go up (MAY_CHANGE in
+// js/sales-dashboard.js) are left out: town pages quote the newest
+// month the state treats as complete, and the year to date through it.
+const SalesStats = require('../js/sales-stats.js');
+const SALES = (() => {
+  const html = readFileSync('data.html', 'utf8');
+  const block = html.split('const rawData = [')[1].split('\n    ];')[0];
+  const rows = [...block.matchAll(/\{[^}]*\}/g)].map((m) => {
+    const o = {};
+    for (const p of m[0].matchAll(/'(\w+)':\s*(?:'((?:[^'\\]|\\.)*)'|([-\d.]+))/g))
+      o[p[1]] = p[2] !== undefined ? p[2].replace(/\\'/g, "'") : parseFloat(p[3]);
+    return o;
+  });
+  const monthKeys = JSON.parse(html.match(/const monthKeys = (\[[^\]]*\]);/)[1].replace(/'/g, '"'));
+  const dash = readFileSync('js/sales-dashboard.js', 'utf8');
+  const mayChange = JSON.parse(dash.match(/const MAY_CHANGE = (\[[^\]]*\]);/)[1].replace(/'/g, '"'));
+  const M = SalesStats.build(rows, monthKeys);
+  const finalKeys = monthKeys.filter((k) => !mayChange.includes(k));
+  const latest = finalKeys.at(-1);
+  const year = latest.slice(0, 4);
+  const ytdKeys = finalKeys.filter((k) => k.startsWith(year + '-'));
+  const lastYearKeys = ytdKeys.map((k) => String(Number(year) - 1) + k.slice(4)).filter((k) => monthKeys.includes(k));
+  return { M, latest, year, ytdKeys, lastYearKeys, mayChange };
+})();
+
+const money = (n) =>
+  n >= 1e6 ? `$${(n / 1e6).toFixed(1)} million` : `$${Math.round(n / 1000).toLocaleString('en-US')},000`;
+const pct = (n) => `${Math.round(n * 100)}%`;
+
+// One town's figures: its total for the newest complete month, its
+// year to date, the same months last year, and its listings ranked by
+// year-to-date sales (every state name linked to a listing is summed,
+// so a renamed shop keeps its history).
+const townSales = (cityName) => {
+  const { M, latest, ytdKeys, lastYearKeys } = SALES;
+  const townIn = (k) => M.townsFor(k).find((t) => t.city === cityName) || { total: 0 };
+  const ytd = ytdKeys.reduce((a, k) => a + townIn(k).total, 0);
+  const lastYear =
+    lastYearKeys.length === ytdKeys.length ? lastYearKeys.reduce((a, k) => a + townIn(k).total, 0) : null;
+  const border = ytdKeys.reduce((a, k) => a + M.month(k).total, 0);
+  const byId = {};
+  for (const k of ytdKeys)
+    for (const s of M.shopsFor(k, cityName)) {
+      const id = ShopSales.idFor(s.name);
+      if (id) byId[id] = (byId[id] || 0) + s.total;
+    }
+  return {
+    month: townIn(latest).total,
+    ytd,
+    lastYear,
+    share: border ? ytd / border : 0,
+    ranked: Object.entries(byId).sort((a, b) => b[1] - a[1]),
+  };
+};
+
 // ── Pages that already exist by hand, keyed by dispensary id ───────
 const LEGACY = {
   custom_1772668487748: '/astro-buds.html',
@@ -126,6 +188,11 @@ const slugFor = (d) => `${slugify(d.name)}-${CITIES[d.city].slug}`;
 
 // Where this dispensary lives on the site — legacy URL if it has one.
 const urlFor = (d) => LEGACY[d.id] || `/${OUT_DIR}/${slugFor(d)}.html`;
+
+// Each border town has its own page: /dispensaries/<town>-nm.html
+const townFile = (cityName) => `${CITIES[cityName].slug}-nm.html`;
+const townUrl = (cityName) => `/${OUT_DIR}/${townFile(cityName)}`;
+const hasDriveThru = (d) => (d.tags || []).some((t) => /drive.?thru/i.test(t));
 
 // Tags arrive as "🔥 Favorite" — the emoji is decoration, the words are
 // the content.
@@ -248,7 +315,7 @@ const dispensaryPage = (d, siblings) => {
   const title = `${d.name} — ${d.city}, NM Dispensary Near El Paso`;
   const description = d.closed
     ? `${d.name} at ${address} has closed. See the open dispensaries nearby in ${d.city}, ${city.drive}.`
-    : `${d.name} is a licensed ${offers[0] || 'cannabis'} dispensary at ${address}, ${city.drive}. Hours, address, phone, offerings and what to expect.`;
+    : `${d.name} is a licensed ${offers[0] || 'cannabis'} dispensary at ${address}, ${city.drive}. Address, phone, offerings and what to expect.`;
   const keywords = [
     d.name,
     `${d.name} ${d.city}`,
@@ -322,7 +389,7 @@ const dispensaryPage = (d, siblings) => {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
       { '@type': 'ListItem', position: 2, name: 'Dispensaries Near El Paso', item: `${ORIGIN}/${OUT_DIR}/` },
-      { '@type': 'ListItem', position: 3, name: `${d.city}, NM`, item: `${ORIGIN}/${OUT_DIR}/#${city.slug}` },
+      { '@type': 'ListItem', position: 3, name: `${d.city}, NM`, item: `${ORIGIN}${townUrl(d.city)}` },
       { '@type': 'ListItem', position: 4, name: d.name, item: `${ORIGIN}${path}` },
     ],
   };
@@ -357,7 +424,7 @@ const dispensaryPage = (d, siblings) => {
       <span class="sep">›</span>
       <a href="/${OUT_DIR}/">Dispensaries Near El Paso</a>
       <span class="sep">›</span>
-      <a href="/${OUT_DIR}/#${city.slug}">${esc(d.city)}</a>
+      <a href="${townUrl(d.city)}">${esc(d.city)}</a>
       <span class="sep">›</span>
       <span>${esc(d.name)}</span>
     </nav>
@@ -438,7 +505,7 @@ const dispensaryPage = (d, siblings) => {
           )
           .join('\n        ')}
       </ul>
-      <p><a href="/${OUT_DIR}/#${city.slug}">See all ${esc(d.city)} dispensaries →</a></p>`
+      <p><a href="${townUrl(d.city)}">See all ${esc(d.city)} dispensaries →</a></p>`
           : ''
       }
 
@@ -460,7 +527,9 @@ const dispensaryPage = (d, siblings) => {
 // ── Directory hub ──────────────────────────────────────────────────
 const hubPage = (byCity) => {
   const path = `/${OUT_DIR}/`;
-  const total = ALL.length;
+  // Closed shops stay listed (labelled Closed), but the count is of
+  // shops a reader can actually visit.
+  const total = ALL.filter((d) => !d.closed).length;
   const title = `Dispensaries Near El Paso — All ${total} Border Cannabis Shops (2026)`;
   const description = `Every licensed dispensary near El Paso, TX — ${total} cannabis shops in Sunland Park, Chaparral, Santa Teresa and Anthony, New Mexico, with addresses, phone numbers, ratings and drive times from the 915.`;
 
@@ -470,7 +539,7 @@ const hubPage = (byCity) => {
     name: 'Dispensaries Near El Paso',
     description:
       'Licensed New Mexico cannabis dispensaries within a short drive of El Paso, Texas.',
-    numberOfItems: total,
+    numberOfItems: ALL.length,
     itemListElement: ALL.map((d, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -524,9 +593,10 @@ const hubPage = (byCity) => {
   const section = (cityName) => {
     const list = byCity[cityName] || [];
     const city = CITIES[cityName];
+    const open = list.filter((d) => !d.closed).length;
     return `
-      <h2 id="${city.slug}">${esc(cityName)}, NM — ${list.length} dispensaries (${esc(city.driveShort)})</h2>
-      <p>${city.blurb}</p>
+      <h2 id="${city.slug}">${esc(cityName)}, NM — ${open} open dispensaries (${esc(city.driveShort)})</h2>
+      <p>${city.blurb} <a href="${townUrl(cityName)}">The full ${esc(cityName)} guide →</a></p>
       <table class="measurements-table">
         <thead>
           <tr><th>Dispensary</th><th>Address</th><th>Offerings</th><th>Rating</th></tr>
@@ -567,7 +637,7 @@ const hubPage = (byCity) => {
 
   <div class="hub-hero">
     <h1>Dispensaries Near El Paso</h1>
-    <p>All ${total} licensed cannabis dispensaries within a short drive of the 915 — Sunland Park, Chaparral, Santa Teresa and Anthony, New Mexico. Addresses, phone numbers, ratings and how long the drive actually takes.</p>
+    <p>All ${total} open, licensed cannabis dispensaries within a short drive of the 915 — Sunland Park, Chaparral, Santa Teresa and Anthony, New Mexico. Addresses, phone numbers, ratings and how long the drive actually takes.</p>
   </div>
 
   <div class="article-content">
@@ -603,6 +673,253 @@ const hubPage = (byCity) => {
   );
 };
 
+
+// ── Town page ──────────────────────────────────────────────────────
+// One page per border town: who is open there, who sells the most
+// (state figures), lounges, drive-thrus, closed shops, and getting
+// there. Search engines see these as the answer to "<town> NM
+// dispensaries", which the hub's anchors could never be.
+const TOWN_ORDER = ['Sunland Park', 'Chaparral', 'Santa Teresa', 'Anthony'];
+
+const townPage = (cityName, list) => {
+  const city = CITIES[cityName];
+  const path = townUrl(cityName);
+  const open = list.filter((d) => !d.closed);
+  const closed = list.filter((d) => d.closed);
+  // Paid sponsors first, then the directory's own order.
+  const ordered = [...open].sort((a, b) => (SPONSORS.has(b.id) ? 1 : 0) - (SPONSORS.has(a.id) ? 1 : 0));
+  const sponsors = ordered.filter((d) => SPONSORS.has(d.id));
+  const lounges = open.filter((d) => d.hasConsumption);
+  const driveThru = open.filter(hasDriveThru);
+  const medical = open.filter((d) => d.hasMedical);
+  const sales = townSales(cityName);
+  const byId = Object.fromEntries(ALL.map((d) => [d.id, d]));
+  const top = sales.ranked.map(([id, total]) => [byId[id], total]).filter(([d]) => d && !d.closed).slice(0, 5);
+  const latestLabel = SALES.M.month(SALES.latest).label;
+  const firstLabel = SALES.M.month(SALES.ytdKeys[0]).short.split(' ')[0];
+  const ytdLabel = `${firstLabel}–${SALES.M.month(SALES.latest).short}`;
+  const yoy = sales.lastYear ? (sales.ytd - sales.lastYear) / sales.lastYear : null;
+  const pending = SALES.mayChange.map((k) => SALES.M.month(k).label);
+
+  const title = `${cityName}, NM Dispensaries: ${open.length} Open Shops Near El Paso`;
+  const description = `All ${open.length} open dispensaries in ${cityName}, New Mexico, ${city.drive}: addresses, phone numbers, lounges, drive-thrus and the best-selling shops by state sales.`;
+  const keywords = [
+    `${cityName} dispensary`,
+    `${cityName} dispensaries`,
+    `${cityName} NM dispensary`,
+    `dispensaries in ${cityName} NM`,
+    `weed ${cityName}`,
+    'dispensary near El Paso',
+    'weed near El Paso',
+  ].join(', ');
+
+  const listNames = (arr) => andList(arr.map((d) => d.name));
+
+  const faqs = [
+    {
+      q: `How many dispensaries are in ${cityName}, NM?`,
+      a: `${cityName} has ${open.length} open licensed dispensar${open.length === 1 ? 'y' : 'ies'} in our directory${closed.length ? `, plus ${closed.length} that ha${closed.length === 1 ? 's' : 've'} closed` : ''}.`,
+    },
+    {
+      q: `How far is ${cityName} from El Paso?`,
+      a: `${cityName} is ${city.drive}. There is no border crossing on the way; you only cross the Texas–New Mexico state line.`,
+    },
+    {
+      q: `Is there a consumption lounge in ${cityName}?`,
+      a: lounges.length
+        ? `Yes. ${listNames(lounges)} ${lounges.length === 1 ? 'is' : 'are'} licensed for on-site consumption.`
+        : `None of the open shops in ${cityName} is licensed for on-site consumption right now. See our consumption lounge guide for the ones that are.`,
+    },
+    {
+      q: `Can I buy at a ${cityName} dispensary with a Texas ID?`,
+      a: `Yes. Anyone 21 or older can buy adult-use cannabis in New Mexico with a valid government photo ID, a Texas driver's license included. Taking it back into Texas is still illegal.`,
+    },
+  ];
+
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Dispensaries in ${cityName}, NM`,
+    numberOfItems: ordered.length,
+    itemListElement: ordered.map((d, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: d.name,
+      url: `${ORIGIN}${urlFor(d)}`,
+    })),
+  };
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Dispensaries Near El Paso', item: `${ORIGIN}/${OUT_DIR}/` },
+      { '@type': 'ListItem', position: 3, name: `${cityName}, NM`, item: `${ORIGIN}${path}` },
+    ],
+  };
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+
+  const shopLine = (d) =>
+    `<li><a href="${urlFor(d)}">${esc(d.name)}</a> — ${esc(d.address)}${d.phone ? ` · <a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a>` : ''}</li>`;
+
+  const otherTowns = TOWN_ORDER.filter((t) => t !== cityName);
+
+  return (
+    head({
+      title,
+      description,
+      path,
+      keywords,
+      structured: [itemList, breadcrumbs, faqSchema],
+      place: `${cityName}, New Mexico`,
+      geo: city.geo,
+    }) +
+    `
+<main class="article-container" id="main-content" tabindex="-1">
+  <article>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">›</span>
+      <a href="/${OUT_DIR}/">Dispensaries Near El Paso</a>
+      <span class="sep">›</span>
+      <span>${esc(cityName)}, NM</span>
+    </nav>
+
+    <div class="article-header">
+      <h1 class="article-title">${esc(cityName)}, NM Dispensaries: ${open.length} Open Shops Near El Paso</h1>
+      <div class="article-meta">
+        <div class="article-meta-item">🏪 ${open.length} open shops</div>
+        <div class="article-meta-item">🚗 ${esc(city.driveShort)}</div>
+        ${lounges.length ? `<div class="article-meta-item">🛋 ${lounges.length} consumption lounge${lounges.length === 1 ? '' : 's'}</div>` : ''}
+        <div class="article-meta-item">📊 State sales through ${esc(latestLabel)}</div>
+      </div>
+    </div>
+
+    <div class="article-content">
+      <p>${city.blurb}</p>
+      <p>${esc(cityName)} is ${esc(city.drive)}. Every shop below is licensed by New Mexico and open to adults 21 and older with a valid photo ID, a Texas license included. You can also <a href="/dispensary-map.html">see them on the map</a> or <a href="/deals.html">check this week's deals</a>.</p>
+
+      ${
+        sponsors.length
+          ? `<div class="method-box">
+        <h4>${esc(cityName)} sponsors</h4>
+        <ul>
+          ${sponsors.map(shopLine).join('\n          ')}
+        </ul>
+      </div>`
+          : `<div class="method-box">
+        <h4>Run a shop in ${esc(cityName)}?</h4>
+        <p>Updating your listing and sharing deals is free: <a href="/partner.html">claim your listing</a>. Sponsors are listed first on this page, on the map and on the deals page. <a href="/partnerships.html#packages">See the sponsor package →</a></p>
+      </div>`
+      }
+
+      <h2 id="at-a-glance">${esc(cityName)} at a Glance</h2>
+      <table class="measurements-table">
+        <tbody>
+          <tr><td><strong>Open dispensaries</strong></td><td>${open.length}</td></tr>
+          <tr><td><strong>Drive from El Paso</strong></td><td>${esc(city.drive)}</td></tr>
+          <tr><td><strong>Medical sales too</strong></td><td>${medical.length} of ${open.length} shops</td></tr>
+          <tr><td><strong>Consumption lounges</strong></td><td>${lounges.length ? esc(listNames(lounges)) : 'None right now'}</td></tr>
+          <tr><td><strong>Drive-thru (per our listings)</strong></td><td>${driveThru.length ? esc(listNames(driveThru)) : 'None listed'}</td></tr>
+          <tr><td><strong>Sales, ${esc(latestLabel)}</strong></td><td>${money(sales.month)}</td></tr>
+          <tr><td><strong>Sales, ${esc(ytdLabel)}</strong></td><td>${money(sales.ytd)}${yoy !== null ? ` (${yoy >= 0 ? 'up' : 'down'} ${pct(Math.abs(yoy))} on the same months of ${Number(SALES.year) - 1})` : ''}</td></tr>
+          <tr><td><strong>Share of border sales</strong></td><td>${pct(sales.share)} of all sales in Sunland Park, Santa Teresa, Anthony and Chaparral, ${esc(ytdLabel)}</td></tr>
+        </tbody>
+      </table>
+      <p class="topic-source">Sales are the totals shops reported to New Mexico's Cannabis Control Division. ${pending.length ? `${esc(andList(pending))} are left out because the state says some shops have not finished reporting them after its September 2026 tracking-system switch.` : ''} <a href="/data.html">See every month on the sales dashboard →</a></p>
+
+      ${
+        top.length
+          ? `<h2 id="top-sellers">Best-Selling Shops in ${esc(cityName)}</h2>
+      <p>Ranked by sales reported to the state, ${esc(ytdLabel)}. Sales show where people actually shop; they are not a review.</p>
+      <ol>
+        ${top
+          .map(
+            ([d, total]) =>
+              `<li><a href="${urlFor(d)}">${esc(d.name)}</a> — ${money(total)} · <a href="${esc(ShopSales.salesUrl(d.id))}">month by month</a></li>`
+          )
+          .join('\n        ')}
+      </ol>`
+          : ''
+      }
+
+      <h2 id="all-shops">Every Open Dispensary in ${esc(cityName)}</h2>
+      <table class="measurements-table">
+        <thead>
+          <tr><th>Dispensary</th><th>Address</th><th>Phone</th><th>Offerings</th></tr>
+        </thead>
+        <tbody>
+          ${ordered
+            .map(
+              (d) => `<tr>
+            <td><a href="${urlFor(d)}">${esc(d.name)}</a>${SPONSORS.has(d.id) ? ' (Sponsor)' : ''}</td>
+            <td>${esc(d.address)}</td>
+            <td>${d.phone ? `<a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a>` : '—'}</td>
+            <td>${esc(andList(offerings(d)))}</td>
+          </tr>`
+            )
+            .join('\n          ')}
+        </tbody>
+      </table>
+      <p>We don't list store hours yet, because they change often. Call ahead or check the shop's own site before a late-night drive.</p>
+
+      ${
+        lounges.length
+          ? `<h2 id="lounges">Where You Can Consume On Site</h2>
+      <p>Cannabis bought in New Mexico can't go back to Texas, and it can't be used in public. A licensed lounge is the legal place to use it on the spot.</p>
+      <ul>
+        ${lounges.map(shopLine).join('\n        ')}
+      </ul>
+      <p><a href="/consumption-lounges.html">Every consumption lounge near El Paso →</a></p>`
+          : ''
+      }
+
+      ${
+        closed.length
+          ? `<h2 id="closed">Closed Shops</h2>
+      <p>These ${esc(cityName)} shops have closed for good. We keep them here so anyone searching for them finds out before driving over.</p>
+      <ul>
+        ${closed.map((d) => `<li>${esc(d.name)} — ${esc(d.address)}</li>`).join('\n        ')}
+      </ul>`
+          : ''
+      }
+
+      <h2 id="getting-there">Before You Drive Over</h2>
+      <div class="warning-box">
+        <h4>The rules that matter</h4>
+        <p>Bring a valid government photo ID; you must be 21 or older. New Mexico lets adults buy up to 2 ounces of flower, 16 grams of concentrate and 800 milligrams of edibles at a time (<a href="/how-much-can-i-buy.html">work out your total</a>). Cannabis bought here has to stay in New Mexico: carrying it back into Texas is still a crime, and driving high is illegal in both states.</p>
+      </div>
+
+      <h2 id="faq">${esc(cityName)} Dispensaries — Frequently Asked Questions</h2>
+      <div class="faq-section">
+        ${faqs
+          .map(
+            (f) => `<div class="faq-item">
+          <h3>${esc(f.q)}</h3>
+          <p>${esc(f.a)}</p>
+        </div>`
+          )
+          .join('\n        ')}
+      </div>
+
+      <h2 id="more">Other Border Towns</h2>
+      <ul>
+        ${otherTowns.map((t) => `<li><a href="${townUrl(t)}">${esc(t)}, NM dispensaries</a> — ${esc(CITIES[t].driveShort)}</li>`).join('\n        ')}
+        <li><a href="/${OUT_DIR}/">Every dispensary near El Paso</a></li>
+        <li><a href="/el-paso-cannabis.html">Cannabis near El Paso: the complete border guide</a></li>
+      </ul>
+    </div>
+  </article>
+</main>
+` +
+    tail
+  );
+};
+
 // ── Build ──────────────────────────────────────────────────────────
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -619,6 +936,12 @@ for (const list of Object.values(byCity)) list.sort((a, b) => (a.rank || 999) - 
 
 const written = new Set(['index.html']);
 writeFileSync(`${OUT_DIR}/index.html`, hubPage(byCity));
+
+for (const cityName of TOWN_ORDER) {
+  const file = townFile(cityName);
+  written.add(file);
+  writeFileSync(`${OUT_DIR}/${file}`, townPage(cityName, byCity[cityName] || []));
+}
 
 let count = 0;
 for (const d of ALL) {
@@ -642,5 +965,5 @@ for (const f of readdirSync(OUT_DIR)) {
   }
 }
 
-console.log(`✔ built ${OUT_DIR}/index.html + ${count} dispensary pages (${Object.keys(byCity).length} towns)`);
+console.log(`✔ built ${OUT_DIR}/index.html + ${TOWN_ORDER.length} town pages + ${count} dispensary pages (${Object.keys(byCity).length} towns)`);
 console.log('  next: npm run sync:chrome -- --fix && npm run check:assets -- --fix');
