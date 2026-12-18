@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><title>Idea B: map and list side by side</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../css/brand.css"><link rel="stylesheet" href="shared.css">
+<script src="../../data/dispensaries.js"></script><script src="../../data/shop-sales-links.js"></script>
+<script src="../../sales-data-2026.js"></script><script src="../../data/shop-locations.js"></script><script src="../../data/sponsors.js"></script>
+<script src="shared.js"></script>
+
+<link rel="stylesheet" href="../../vendor/leaflet-1.9.4/leaflet.css"><script src="../../vendor/leaflet-1.9.4/leaflet.js"></script>
+<style>
+.split{display:grid;grid-template-columns:420px 1fr;gap:16px;margin-top:16px;height:640px}
+.side{background:#fff;border:1px solid #e6e1c4;border-radius:22px;overflow-y:auto}
+.mapbox{border-radius:22px;overflow:hidden;border:1px solid #e6e1c4;position:relative}
+#map{height:100%;width:100%}
+.item{display:flex;gap:12px;padding:12px 14px;border-top:1px solid #f0ebcf;cursor:pointer}
+.item:hover,.item.on{background:var(--gb-green-50)}
+.item .line{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:3px}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.count{padding:12px 14px;font:700 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--gb-ink-500);position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #f0ebcf}
+.toggle{display:none;gap:6px;margin-top:14px}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gb-green-600);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.pin span{transform:rotate(45deg);font-size:14px}
+.pin.big{background:var(--gb-green-800);width:36px;height:36px}
+@media (max-width:820px){.split{grid-template-columns:1fr;height:auto}.mapbox{height:300px;order:-1}.side{max-height:none}.toggle{display:flex}}
+</style></head><body><div class="wrap">
+<span class="mock-tag">Idea B · Map + list, side by side</span>
+<h2 class="sec">Dispensaries near El Paso</h2>
+<p class="lede">See where every shop is while you browse. Tap a shop to find it on the map, or tap a pin to see the shop.</p>
+<div class="search"><input placeholder="Search by name, street or vibe…"><select><option>All towns</option><option>Sunland Park</option><option>Chaparral</option><option>Anthony</option><option>Santa Teresa</option></select><select><option>Sort: Featured</option><option>Top sellers</option><option>Highest rated</option></select></div>
+<div class="chips" id="chips"></div>
+<div class="toggle"><button class="chip on">List</button><button class="chip">Map</button></div>
+<div class="split"><div class="side" id="side"></div><div class="mapbox"><div id="map"></div></div></div>
+</div>
+<script>
+const {shops,fmt,esc,mo,salesTxt,stars,traits}=GB;
+document.getElementById('chips').innerHTML=['All','🛋️ Lounge','🚗 Drive-thru','🌙 Open 24h','🔥 Deals','🏥 Medical','💎 Boutique'].map((c,i)=>`<button class="chip${i?'':' on'}">${c}</button>`).join('');
+const list=shops.slice().sort((a,b)=>(b.featured-a.featured)||a.rank-b.rank);
+document.getElementById('side').innerHTML=`<div class="count">${list.length} shops · ${list.filter(s=>s.loc).length} on the map</div>`+
+ `<div class="item" style="background:var(--gb-cream-50)"><div class="icon">✦</div><div><span class="sponsor-badge">Sponsor spot</span><div class="name" style="margin-top:4px">Your shop, pinned first</div><div class="muted">Gold pin and top of the list. <a href="https://greenborder.org/partnerships.html#packages">Get featured →</a></div></div></div>`+
+ list.map(s=>`<div class="item" data-id="${s.id}"><div class="icon">${s.icon}</div><div style="min-width:0"><a class="name" href="${s.profile}">${esc(s.name)}</a><div class="line">${stars(s)}<span class="muted">${s.city}</span></div><div class="line">${salesTxt(s)}${traits(s).slice(0,2).map(t=>`<span class="pill g">${t}</span>`).join('')}</div>
+ <div class="acts"><a class="btn pri" href="${s.map}">Directions</a><a class="btn" href="${s.profile}">Details</a><a class="btn claim" href="${s.claim}">Claim</a></div></div></div>`).join('');
+const map=L.map('map',{scrollWheelZoom:false}).setView([31.86,-106.58],11);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+const marks={};const pts=[];
+list.forEach(s=>(s.loc||[]).forEach(p=>{pts.push(p);const m=L.marker(p,{icon:L.divIcon({className:'',html:`<div class="pin${s.salesRank&&s.salesRank<=5?' big':''}"><span>${s.icon}</span></div>`,iconSize:[30,30],iconAnchor:[15,30]})}).addTo(map).bindPopup(`<b>${esc(s.name)}</b><br>${s.oct?mo+' '+fmt(s.oct):''}`);marks[s.id]=m}));
+if(pts.length)map.fitBounds(pts,{padding:[30,30]});
+document.querySelectorAll('.item[data-id]').forEach(el=>el.onclick=e=>{if(e.target.closest('a'))return;const m=marks[el.dataset.id];document.querySelectorAll('.item.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');if(m){map.setView(m.getLatLng(),15);m.openPopup()}});
+const first=document.querySelector('.item[data-id="sp3"]');if(first)first.click();
+</script></body></html>

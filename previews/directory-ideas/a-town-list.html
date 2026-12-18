@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><title>Idea A: town tabs and a compact list</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../css/brand.css"><link rel="stylesheet" href="shared.css">
+<script src="../../data/dispensaries.js"></script><script src="../../data/shop-sales-links.js"></script>
+<script src="../../sales-data-2026.js"></script><script src="../../data/shop-locations.js"></script><script src="../../data/sponsors.js"></script>
+<script src="shared.js"></script>
+
+<style>
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding:4px 2px 10px;margin:18px 0 8px;scrollbar-width:thin}
+.top{background:#fff;border:1px solid #e6e1c4;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;box-shadow:0 4px 16px rgba(55,83,2,.06)}
+.top .rk{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--gb-cream-700)}
+.label{font:700 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--gb-ink-500);margin:26px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 14px;scrollbar-width:none}
+.tab{flex:none;border:1px solid #e6e1c4;background:#fff;border-radius:16px;padding:10px 14px;text-align:left;cursor:pointer;font:600 14px Inter;color:var(--gb-ink-700)}
+.tab small{display:block;font:500 11px Inter;color:var(--gb-ink-300);margin-top:2px}
+.tab.on{background:var(--gb-green-700);border-color:var(--gb-green-700);color:#fff}.tab.on small{color:var(--gb-green-100)}
+.list{background:#fff;border:1px solid #e6e1c4;border-radius:22px;overflow:hidden}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 16px;border-top:1px solid #f0ebcf}
+.row:first-child{border-top:0}
+.row.sp{background:var(--gb-cream-50)}
+.mid{min-width:0}.mid .line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px}
+.right{display:flex;gap:8px;align-items:center}
+.more{display:block;width:100%;padding:14px;border:0;border-top:1px solid #f0ebcf;background:var(--gb-green-50);font:700 14px Inter;color:var(--gb-green-700);cursor:pointer}
+@media (max-width:640px){.row{grid-template-columns:40px 1fr;padding:12px}.right{grid-column:2;flex-wrap:wrap}.icon{width:40px;height:40px}.hide-sm{display:none}}
+</style></head><body><div class="wrap">
+<span class="mock-tag">Idea A · Town tabs + compact list</span>
+<h2 class="sec">Dispensaries near El Paso</h2>
+<p class="lede">50 licensed shops in four New Mexico towns. Pick a town, filter, and every shop fits on one line.</p>
+<div class="search"><input placeholder="Search by name, street or vibe…"><select><option>Sort: Featured</option><option>Top sellers</option><option>Highest rated</option><option>A–Z</option></select></div>
+<div class="chips" id="chips"></div>
+<p class="label">Top sellers in <span id="mo"></span></p>
+<div class="strip" id="strip"></div>
+<div class="tabs" id="tabs"></div>
+<div class="list" id="list"></div>
+</div>
+<script>
+const {shops,ranked,fmt,spark,esc,mo,TOWNS,salesTxt,stars,traits,sponsors}=GB;
+document.getElementById('mo').textContent=mo;
+document.getElementById('chips').innerHTML=['All','🛋️ Lounge','🚗 Drive-thru','🌙 Open 24h','🔥 Deals','🏥 Medical','💎 Boutique'].map((c,i)=>`<button class="chip${i?'':' on'}">${c}</button>`).join('');
+document.getElementById('strip').innerHTML=`<div class="slot"><span class="sponsor-badge">Sponsor spot</span><b>Your shop here</b><span class="muted">First in line for every visitor.</span><a href="https://greenborder.org/partnerships.html#packages">Get featured →</a></div>`+
+ ranked.slice(0,6).map(s=>`<a class="top" href="${s.profile}"><span class="rk">#${s.salesRank} seller · ${s.city}</span><span class="name">${s.icon} ${esc(s.name.replace(/ Dispensary.*$/,''))}</span>${stars(s)}<span>${salesTxt(s)} ${spark(s.spark)}</span></a>`).join('');
+let town='Sunland Park';
+function drawTabs(){document.getElementById('tabs').innerHTML=[{city:'All',drive:'4 towns',n:shops.length},...TOWNS.map(t=>Object.assign({n:shops.filter(s=>s.city===t.city).length},t))].map(t=>`<button class="tab${t.city===town?' on':''}" data-c="${t.city}">${t.city==='All'?'All shops':t.city} · ${t.n}<small>${t.drive}</small></button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{town=b.dataset.c;drawTabs();drawList(8)})}
+function row(s,sp){return `<div class="row${sp?' sp':''}"><div class="icon">${s.icon}</div><div class="mid"><a class="name" href="${s.profile}">${esc(s.name)}</a> ${sp?'<span class="sponsor-badge">Sponsor</span>':''}
+ <div class="line">${stars(s)}<span class="muted">${esc(s.address.split(',')[0])}</span>${traits(s).slice(0,2).map(t=>`<span class="pill g">${t}</span>`).join('')}</div></div>
+ <div class="right"><span class="hide-sm">${spark(s.spark)}</span>${salesTxt(s)}<a class="btn pri" href="${s.map}">Directions</a><a class="btn" href="${s.profile}">Details</a><a class="btn claim" href="${s.claim}">Claim</a></div></div>`}
+function drawList(n){const items=shops.filter(s=>town==='All'||s.city===town).sort((a,b)=>(b.featured-a.featured)||a.rank-b.rank);
+ const sp=`<div class="row sp"><div class="icon">✦</div><div class="mid"><span class="name">Your shop could be first here</span><div class="line"><span class="muted">Sponsors sit at the top of their town, with a logo and Featured badge.</span></div></div><div class="right"><a class="btn" href="https://greenborder.org/partnerships.html#packages">Get featured</a></div></div>`;
+ document.getElementById('list').innerHTML=sp+items.slice(0,n).map(s=>row(s,sponsors.includes(s.id))).join('')+(items.length>n?`<button class="more" onclick="drawList(999)">Show all ${items.length} in ${town==='All'?'all four towns':town} ↓</button>`:'')}
+drawTabs();drawList(8);
+</script></body></html>

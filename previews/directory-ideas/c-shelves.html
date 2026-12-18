@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><title>Idea C: browse by shelves</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../css/brand.css"><link rel="stylesheet" href="shared.css">
+<script src="../../data/dispensaries.js"></script><script src="../../data/shop-sales-links.js"></script>
+<script src="../../sales-data-2026.js"></script><script src="../../data/shop-locations.js"></script><script src="../../data/sponsors.js"></script>
+<script src="shared.js"></script>
+
+<style>
+.shelf{margin-top:28px}
+.shelf-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.shelf-h h3{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0}
+.shelf-h a{font:700 13px Inter;color:var(--gb-green-700);text-decoration:none;white-space:nowrap}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:232px;gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.card{scroll-snap-align:start;background:#fff;border:1px solid #e6e1c4;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:7px;box-shadow:0 4px 16px rgba(55,83,2,.06)}
+.card .top{display:flex;gap:10px;align-items:center}
+.card .acts{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.card .acts .btn{flex:1;justify-content:center;padding:8px 6px}
+.towns{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.town{border-radius:20px;padding:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--gb-green-700),var(--gb-green-500));min-height:110px;display:flex;flex-direction:column;justify-content:flex-end}
+.town:nth-child(2){background:linear-gradient(135deg,#2f5d6b,#4b8a8f)}.town:nth-child(3){background:linear-gradient(135deg,#6b6224,#b9ab47)}.town:nth-child(4){background:linear-gradient(135deg,#5a3d6b,#8a6aa0)}
+.town b{font-family:Fraunces,Georgia,serif;font-size:21px}.town span{font:500 12px Inter;opacity:.9}
+@media (max-width:640px){.towns{grid-template-columns:1fr 1fr}.row{grid-auto-columns:78%}}
+</style></head><body><div class="wrap">
+<span class="mock-tag">Idea C · Browse by shelves</span>
+<h2 class="sec">Dispensaries near El Paso</h2>
+<p class="lede">Swipe through short rows by what you want: top sellers, lounges, drive-thrus, deals. Each row has “See all”.</p>
+<div class="search"><input placeholder="Search all 50 shops…"><select><option>All towns</option></select></div>
+<div class="towns" id="towns"></div>
+<div id="shelves"></div>
+</div>
+<script>
+const {shops,ranked,esc,mo,TOWNS,salesTxt,stars,traits,sponsors}=GB;
+document.getElementById('towns').innerHTML=TOWNS.map(t=>`<a class="town" href="#"><b>${t.city}</b><span>${shops.filter(s=>s.city===t.city).length} shops · ${t.drive} from downtown</span></a>`).join('');
+const card=s=>`<div class="card"><div class="top"><div class="icon">${s.icon}</div><div style="min-width:0"><a class="name" href="${s.profile}">${esc(s.name.replace(/ Dispensary.*$/,''))}</a><div class="muted">${s.city}</div></div></div>${stars(s)}<div>${salesTxt(s)}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${traits(s).slice(0,2).map(t=>`<span class="pill g">${t}</span>`).join('')}</div><div class="acts"><a class="btn pri" href="${s.map}">Directions</a><a class="btn claim" href="${s.claim}">Claim</a></div></div>`;
+const slot=`<div class="card slot"><span class="sponsor-badge">Sponsor spot</span><b>Your shop here</b><span class="muted">Sponsors lead every shelf they belong on.</span><a href="https://greenborder.org/partnerships.html#packages">Get featured →</a></div>`;
+const byRank=a=>a.slice().sort((x,y)=>(y.featured-x.featured)||x.rank-y.rank);
+const shelves=[
+ ['Featured shops', slot+byRank(shops.filter(s=>s.featured)).map(card).join(''), 3],
+ [`Top sellers in ${mo}`, ranked.slice(0,10).map(s=>card(s)).join(''), ranked.length],
+ ['Consumption lounges', byRank(shops.filter(s=>s.lounge)).map(card).join(''), shops.filter(s=>s.lounge).length],
+ ['Drive-thru and curbside', byRank(shops.filter(s=>s.drive)).slice(0,10).map(card).join(''), shops.filter(s=>s.drive).length],
+ ['Best deals', byRank(shops.filter(s=>s.deals)).slice(0,10).map(card).join(''), shops.filter(s=>s.deals).length],
+ ['Locally owned and boutique', byRank(shops.filter(s=>s.boutique||s.tags.join(' ').includes('Locally Owned'))).slice(0,10).map(card).join(''), shops.filter(s=>s.boutique||s.tags.join(' ').includes('Locally Owned')).length]];
+document.getElementById('shelves').innerHTML=shelves.map(([t,h,n])=>`<section class="shelf"><div class="shelf-h"><h3>${t}</h3><a href="#">See all ${n} →</a></div><div class="row">${h}</div></section>`).join('');
+</script></body></html>
