@@ -781,7 +781,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 }
 .dir-view-toggle button[aria-pressed="true"] { background: var(--gb-green-700); border-color: var(--gb-green-700); color: var(--gb-cream-100); }
 
-.dir-split { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 16px; height: min(720px, calc(100vh - 120px)); min-height: 520px; }
+.dir-split { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 16px; height: min(720px, calc(100vh - 120px)); min-height: 520px; }
 .dir-list-pane, .dir-map-pane {
   background: rgba(255, 255, 255, 0.88); border: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10));
   border-radius: 24px; overflow: hidden; box-shadow: 0 8px 30px rgba(45, 48, 20, 0.08);
@@ -831,10 +831,10 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 .dir-tags .sales-rank-pill { margin-left: 0; color: var(--gb-cream-700); background: var(--gb-cream-100); border-color: var(--gb-cream-300); }
 .dir-tags .formerly-pill { margin-left: 0; }
 .dir-row .card-trend { margin: 7px 0 0; padding: 4px 8px; border-radius: 10px; }
-.dir-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dir-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; }
 .dir-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-  min-height: 34px; padding: 6px 12px; border-radius: 10px; cursor: pointer;
+  min-height: 34px; padding: 6px 10px; border-radius: 10px; cursor: pointer;
   font: 700 12px 'Inter', system-ui, sans-serif; text-decoration: none; white-space: nowrap;
   background: #ffffff; color: var(--gb-ink-900); border: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10));
 }
@@ -842,8 +842,9 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 .dir-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 .dir-btn.is-primary { background: var(--gb-green-700); border-color: var(--gb-green-700); color: var(--gb-cream-100); }
 .dir-btn.is-primary:hover { background: var(--gb-green-800); color: var(--gb-cream-100); }
-.dir-btn.is-claim { border-style: dashed; color: var(--gb-green-700); }
-.dir-btn.is-icon { padding: 6px 9px; }
+.dir-btn.is-claim { margin-left: auto; padding: 6px 4px; border-color: transparent; background: transparent; color: var(--gb-green-700); text-decoration: underline; text-underline-offset: 3px; }
+.dir-btn.is-claim:hover { border-color: transparent; color: var(--gb-green-600); }
+.dir-btn.is-icon { padding: 6px 8px; }
 
 .dir-slot { display: flex; gap: 12px; padding: 14px 16px; background: var(--gb-cream-100); border-bottom: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10)); }
 .dir-slot .dir-ico { background: #ffffff; }
