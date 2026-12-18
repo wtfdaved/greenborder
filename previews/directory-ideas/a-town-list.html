@@ -38,7 +38,7 @@ const {shops,ranked,fmt,spark,esc,mo,TOWNS,salesTxt,stars,traits,sponsors}=GB;
 document.getElementById('mo').textContent=mo;
 document.getElementById('chips').innerHTML=['All','🛋️ Lounge','🚗 Drive-thru','🌙 Open 24h','🔥 Deals','🏥 Medical','💎 Boutique'].map((c,i)=>`<button class="chip${i?'':' on'}">${c}</button>`).join('');
 document.getElementById('strip').innerHTML=`<div class="slot"><span class="sponsor-badge">Sponsor spot</span><b>Your shop here</b><span class="muted">First in line for every visitor.</span><a href="https://greenborder.org/partnerships.html#packages">Get featured →</a></div>`+
- ranked.slice(0,6).map(s=>`<a class="top" href="${s.profile}"><span class="rk">#${s.salesRank} seller · ${s.city}</span><span class="name">${s.icon} ${esc(s.name.replace(/ Dispensary.*$/,''))}</span>${stars(s)}<span>${salesTxt(s)} ${spark(s.spark)}</span></a>`).join('');
+ ranked.slice(0,6).map(s=>`<div class="top"><span class="rk">#${s.salesRank} seller · ${s.city}</span><a class="name" href="${s.profile}">${s.icon} ${esc(s.name.replace(/ Dispensary.*$/,''))}</a>${stars(s)}<span>${salesTxt(s)} ${spark(s.spark)}</span></div>`).join('');
 let town='Sunland Park';
 function drawTabs(){document.getElementById('tabs').innerHTML=[{city:'All',drive:'4 towns',n:shops.length},...TOWNS.map(t=>Object.assign({n:shops.filter(s=>s.city===t.city).length},t))].map(t=>`<button class="tab${t.city===town?' on':''}" data-c="${t.city}">${t.city==='All'?'All shops':t.city} · ${t.n}<small>${t.drive}</small></button>`).join('');
  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{town=b.dataset.c;drawTabs();drawList(8)})}
