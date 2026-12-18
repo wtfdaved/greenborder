@@ -6,6 +6,9 @@
    window.TGB_SPONSORS (data/sponsors.js). Distances are straight-line
    miles from the chosen start point, and the page says so: the road
    distance is always longer.
+
+   The same script runs the Spanish page (/es/mapa-de-dispensarios.html):
+   it reads <html lang> and takes its words from T below.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -14,6 +17,61 @@
   const LOC = window.SHOP_LOCATIONS || {};
   const STARTS = window.MAP_START_POINTS || [];
   const SPONSORS = new Set(window.TGB_SPONSORS || []);
+
+  const ES = document.documentElement.lang === 'es';
+  const mi = (n) => n.toFixed(1);
+  const T = ES
+    ? {
+        myLocation: 'Mi ubicación',
+        none: 'Ninguna tienda coincide con estos filtros.',
+        count: (n) => n + (n === 1 ? ' tienda' : ' tiendas'),
+        from: (l) => ', de la más cercana a la más lejana. Punto de partida: ' + l,
+        about: (n) => 'A unas ' + mi(n) + ' mi',
+        aboutLine: (n) => 'A unas ' + mi(n) + ' mi en línea recta',
+        medical: 'también medicinal',
+        showOnMap: 'Ver en el mapa',
+        directions: 'Cómo llegar',
+        call: 'Llamar',
+        shopPage: 'Página de la tienda',
+        sponsor: 'Patrocinador',
+        lounge: 'Salón',
+        lessBtn: (n) => 'Mostrar solo las ' + n + ' más cercanas',
+        moreBtn: (n) => 'Mostrar las ' + n + ' tiendas',
+        offMap: 'Aún no están en el mapa',
+        startingFrom: 'Punto de partida',
+        noGeo: 'Este navegador no puede compartir tu ubicación. Elige un punto de partida.',
+        finding: 'Buscando tu ubicación…',
+        usingYou: 'Usando tu ubicación. Se queda en tu navegador y no nos llega.',
+        yourLocation: 'tu ubicación',
+        notShared: (l) => 'No se compartió la ubicación, así que las distancias son desde ' + l + '.',
+        theStart: 'el punto de partida',
+      }
+    : {
+        myLocation: 'My location',
+        none: 'No shops match these filters.',
+        count: (n) => n + (n === 1 ? ' shop' : ' shops'),
+        from: (l) => ', nearest first from ' + l,
+        about: (n) => 'About ' + mi(n) + ' mi',
+        aboutLine: (n) => 'About ' + mi(n) + ' mi straight-line',
+        medical: 'medical too',
+        showOnMap: 'Show on map',
+        directions: 'Directions',
+        call: 'Call',
+        shopPage: 'Shop page',
+        sponsor: 'Sponsor',
+        lounge: 'Lounge',
+        lessBtn: (n) => 'Show the nearest ' + n + ' only',
+        moreBtn: (n) => 'Show all ' + n + ' shops',
+        offMap: 'Not on the map yet',
+        startingFrom: 'Starting from',
+        noGeo: 'This browser can’t share your location. Pick a starting point instead.',
+        finding: 'Finding you…',
+        usingYou: 'Using your location. It stays in your browser and isn’t sent to us.',
+        yourLocation: 'your location',
+        notShared: (l) => 'Location wasn’t shared, so distances are from ' + l + '.',
+        theStart: 'the start point',
+      };
+  const labelOf = (s) => (ES && s.labelEs) || s.label;
 
   const LEGACY = {
     custom_1772668487748: '/astro-buds.html',
@@ -79,12 +137,12 @@
   STARTS.forEach((s) => {
     const o = document.createElement('option');
     o.value = s.id;
-    o.textContent = s.label;
+    o.textContent = labelOf(s);
     startSel.appendChild(o);
   });
   const mine = document.createElement('option');
   mine.value = 'mine';
-  mine.textContent = 'My location';
+  mine.textContent = T.myLocation;
   mine.hidden = true;
   startSel.appendChild(mine);
 
@@ -110,9 +168,9 @@
   const popupHtml = (d, dist) =>
     '<div class="tl-popup"><strong>' + esc(d.name) + '</strong>' +
     esc(fullAddress(d)) +
-    (dist != null ? '<br>About ' + dist.toFixed(1) + ' mi straight-line' : '') +
-    '<br><a href="' + esc(profileUrl(d)) + '">Shop page</a> · ' +
-    '<a href="' + esc(directionsUrl(d)) + '" target="_blank" rel="noopener">Directions</a></div>';
+    (dist != null ? '<br>' + T.aboutLine(dist) : '') +
+    '<br><a href="' + esc(profileUrl(d)) + '">' + T.shopPage + '</a> · ' +
+    '<a href="' + esc(directionsUrl(d)) + '" target="_blank" rel="noopener">' + T.directions + '</a></div>';
 
   // ── Render ─────────────────────────────────────────────────────────
   const visible = () =>
@@ -138,46 +196,46 @@
 
     countEl.textContent =
       rows.length === 0
-        ? 'No shops match these filters.'
-        : rows.length + (rows.length === 1 ? ' shop' : ' shops') + (state.start ? ', nearest first from ' + state.start.label : '');
+        ? T.none
+        : T.count(rows.length) + (state.start ? T.from(labelOf(state.start)) : '');
 
     const shown = state.showAll ? pinned : pinned.slice(0, FIRST);
     listEl.innerHTML = shown
       .map((r, i) => {
         const d = r.d;
         const badges =
-          (r.sponsor ? '<span class="tl-badge tl-badge-sponsor">Sponsor</span>' : '') +
-          (d.hasConsumption ? '<span class="tl-badge tl-badge-lounge">Lounge</span>' : '');
+          (r.sponsor ? '<span class="tl-badge tl-badge-sponsor">' + T.sponsor + '</span>' : '') +
+          (d.hasConsumption ? '<span class="tl-badge tl-badge-lounge">' + T.lounge + '</span>' : '');
         const bits = [d.city];
-        if (r.n.dist != null) bits.unshift('About ' + r.n.dist.toFixed(1) + ' mi');
-        if (d.hasMedical) bits.push('medical too');
+        if (r.n.dist != null) bits.unshift(T.about(r.n.dist));
+        if (d.hasMedical) bits.push(T.medical);
         return (
           '<li><div class="tl-shop">' +
           '<span class="tl-rank" aria-hidden="true">' + (i + 1) + '</span>' +
           '<div><a class="tl-shop-name" href="' + esc(profileUrl(d)) + '">' + esc(d.name) + '</a>' + badges +
           '<div class="tl-shop-meta">' + esc(bits.join(' · ')) + '<br>' + esc(fullAddress(d)) + '</div>' +
           '<div class="tl-shop-links">' +
-          '<button type="button" data-show="' + esc(d.id) + '">Show on map</button>' +
-          '<a href="' + esc(directionsUrl(d)) + '" target="_blank" rel="noopener">Directions</a>' +
-          (d.phone ? '<a href="tel:' + esc(String(d.phone).replace(/[^\d+]/g, '')) + '">Call</a>' : '') +
+          '<button type="button" data-show="' + esc(d.id) + '">' + T.showOnMap + '</button>' +
+          '<a href="' + esc(directionsUrl(d)) + '" target="_blank" rel="noopener">' + T.directions + '</a>' +
+          (d.phone ? '<a href="tel:' + esc(String(d.phone).replace(/[^\d+]/g, '')) + '">' + T.call + '</a>' : '') +
           '</div></div></div></li>'
         );
       })
       .join('');
 
     moreBtn.hidden = pinned.length <= FIRST;
-    moreBtn.textContent = state.showAll ? 'Show the nearest ' + FIRST + ' only' : 'Show all ' + pinned.length + ' shops';
+    moreBtn.textContent = state.showAll ? T.lessBtn(FIRST) : T.moreBtn(pinned.length);
 
     offMapEl.innerHTML = unpinned.length
-      ? '<h3 class="tl-legend">Not on the map yet</h3><ul class="tl-list">' +
+      ? '<h3 class="tl-legend">' + T.offMap + '</h3><ul class="tl-list">' +
         unpinned
           .map(
             (r) =>
               '<li><div class="tl-shop"><span class="tl-rank is-none" aria-hidden="true">·</span><div>' +
               '<a class="tl-shop-name" href="' + esc(profileUrl(r.d)) + '">' + esc(r.d.name) + '</a>' +
-              (r.sponsor ? '<span class="tl-badge tl-badge-sponsor">Sponsor</span>' : '') +
+              (r.sponsor ? '<span class="tl-badge tl-badge-sponsor">' + T.sponsor + '</span>' : '') +
               '<div class="tl-shop-meta">' + esc(r.d.city) + '<br>' + esc(fullAddress(r.d)) + '</div>' +
-              '<div class="tl-shop-links"><a href="' + esc(directionsUrl(r.d)) + '" target="_blank" rel="noopener">Directions</a></div>' +
+              '<div class="tl-shop-links"><a href="' + esc(directionsUrl(r.d)) + '" target="_blank" rel="noopener">' + T.directions + '</a></div>' +
               '</div></div></li>'
           )
           .join('') +
@@ -204,8 +262,8 @@
     }
     if (startMarker) startMarker.remove();
     if (state.start) {
-      startMarker = L.marker(state.start.at, { icon: pinIcon('is-start'), title: state.start.label, alt: state.start.label })
-        .bindPopup('<div class="tl-popup"><strong>Starting from</strong>' + esc(state.start.label) + '</div>')
+      startMarker = L.marker(state.start.at, { icon: pinIcon('is-start'), title: labelOf(state.start), alt: labelOf(state.start) })
+        .bindPopup('<div class="tl-popup"><strong>' + T.startingFrom + '</strong>' + esc(labelOf(state.start)) + '</div>')
         .addTo(map);
       bounds.push(state.start.at);
     }
@@ -249,20 +307,20 @@
   const locBtn = el('map-locate');
   locBtn.addEventListener('click', () => {
     if (!('geolocation' in navigator)) {
-      statusEl.textContent = 'This browser can’t share your location. Pick a starting point instead.';
+      statusEl.textContent = T.noGeo;
       return;
     }
-    statusEl.textContent = 'Finding you…';
+    statusEl.textContent = T.finding;
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        state.start = { id: 'mine', label: 'your location', at: [pos.coords.latitude, pos.coords.longitude] };
+        state.start = { id: 'mine', label: T.yourLocation, at: [pos.coords.latitude, pos.coords.longitude] };
         mine.hidden = false;
         startSel.value = 'mine';
-        statusEl.textContent = 'Using your location. It stays in your browser and isn’t sent to us.';
+        statusEl.textContent = T.usingYou;
         render();
       },
       () => {
-        statusEl.textContent = 'Location wasn’t shared, so distances are from ' + (state.start ? state.start.label : 'the start point') + '.';
+        statusEl.textContent = T.notShared(state.start ? labelOf(state.start) : T.theStart);
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
     );

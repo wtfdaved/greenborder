@@ -1,4 +1,5 @@
-/* Consumption lounge hub (/consumption-lounges.html).
+/* Consumption lounge hub (/consumption-lounges.html and the Spanish
+   /es/salones-de-consumo.html).
    The lounge cards are written into the page so search engines see them.
    This only moves shops on the paid sponsor package (window.TGB_SPONSORS,
    data/sponsors.js) to the top of the list and adds a Sponsor badge. */
@@ -15,7 +16,7 @@
     if (shop && !card.querySelector('.tl-badge-sponsor')) {
       const b = document.createElement('span');
       b.className = 'tl-badge tl-badge-sponsor';
-      b.textContent = 'Sponsor';
+      b.textContent = document.documentElement.lang === 'es' ? 'Patrocinador' : 'Sponsor';
       shop.appendChild(b);
     }
     list.prepend(card);

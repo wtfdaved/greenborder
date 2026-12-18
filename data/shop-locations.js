@@ -65,9 +65,10 @@ window.SHOP_LOCATIONS = {
 };
 
 // Starting points for "closest to", also from the Census geocoder.
+// labelEs is the name shown on the Spanish map page.
 window.MAP_START_POINTS = [
-  { id: 'downtown', label: 'Downtown El Paso (City Hall)', at: [31.761282, -106.485250] }, // 300 N Campbell St
-  { id: 'utep',     label: 'UTEP',                         at: [31.770992, -106.503690] }, // 500 W University Ave
-  { id: 'west',     label: 'West El Paso (Sunland Park Mall)', at: [31.817903, -106.545405] }, // 750 Sunland Park Dr
-  { id: 'east',     label: 'East El Paso (Cielo Vista Mall)',  at: [31.775240, -106.384483] }, // 8401 Gateway Blvd W
+  { id: 'downtown', label: 'Downtown El Paso (City Hall)', labelEs: 'Centro de El Paso (Ayuntamiento)', at: [31.761282, -106.485250] }, // 300 N Campbell St
+  { id: 'utep',     label: 'UTEP', labelEs: 'UTEP', at: [31.770992, -106.503690] }, // 500 W University Ave
+  { id: 'west',     label: 'West El Paso (Sunland Park Mall)', labelEs: 'Oeste de El Paso (Sunland Park Mall)', at: [31.817903, -106.545405] }, // 750 Sunland Park Dr
+  { id: 'east',     label: 'East El Paso (Cielo Vista Mall)', labelEs: 'Este de El Paso (Cielo Vista Mall)', at: [31.775240, -106.384483] }, // 8401 Gateway Blvd W
 ];
