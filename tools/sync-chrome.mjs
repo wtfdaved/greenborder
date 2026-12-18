@@ -33,6 +33,9 @@ const STRINGS = {
     L_DATA: 'Sales Data',
     L_SHOPS: 'Dispensaries',
     L_EP_GUIDE: 'Cannabis Near El Paso',
+    L_MAP: 'Dispensary Map',
+    L_DEALS: 'Deals',
+    L_LIMITS: 'How Much Can I Buy?',
     L_EDU: 'Education',
     L_ABOUT: 'About',
     L_PARTNERS: 'Partnerships',
@@ -60,6 +63,9 @@ const STRINGS = {
     L_DATA: 'Datos de Ventas',
     L_SHOPS: 'Dispensarios',
     L_EP_GUIDE: 'Cannabis cerca de El Paso',
+    L_MAP: 'Mapa de Dispensarios',
+    L_DEALS: 'Ofertas',
+    L_LIMITS: '¿Cuánto Puedo Comprar?',
     L_EDU: 'Educación',
     L_ABOUT: 'Acerca de',
     L_PARTNERS: 'Colaboraciones',
@@ -96,7 +102,7 @@ const current = (file) => {
   if (file === 'news.html' || file.startsWith('articles/')) return 'NEWS';
   if (file === 'data.html') return 'DATA';
   if (file.startsWith('education/')) return 'EDU';
-  if (['astro-buds.html', 'old-gods.html', 'mango-cannabis.html'].includes(file)) return 'SHOPS';
+  if (['astro-buds.html', 'old-gods.html', 'mango-cannabis.html', 'dispensary-map.html', 'deals.html'].includes(file)) return 'SHOPS';
   return null;
 };
 

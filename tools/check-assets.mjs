@@ -26,9 +26,13 @@ const ASSETS = [
   'css/liquid-glass.css',
   'css/longform.css',
   'css/sales-dashboard.css',
+  'css/tools.css',
   'js/liquid-glass.js',
   'js/sales-dashboard.js',
   'js/sales-stats.js',
+  'js/shop-map.js',
+  'js/deals.js',
+  'js/limits-calculator.js',
   'js/tailwind-brand.js',
 ];
 

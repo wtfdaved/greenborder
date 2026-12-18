@@ -117,7 +117,7 @@ const files = execSync(
 )
   .split('\n')
   .filter(Boolean)
-  .filter((f) => !f.startsWith('node_modules/') && !f.startsWith('tools/'));
+  .filter((f) => !f.startsWith('node_modules/') && !f.startsWith('tools/') && !f.startsWith('vendor/'));
 
 const toHex = (r, g, b) =>
   '#' + [r, g, b].map((n) => Number(n).toString(16).padStart(2, '0')).join('');

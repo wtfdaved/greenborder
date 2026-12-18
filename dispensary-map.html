@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Brand palette tokens — single source of truth for site color -->
+  <link rel="stylesheet" href="/css/brand.css?v=49849bb7" />
+  <title>Dispensary Map: Weed Shops Near El Paso, NM Side | The Green Border</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Map of 43 licensed dispensaries near El Paso in Sunland Park, Santa Teresa, Chaparral and Anthony, NM. Sort by distance from your spot, filter for lounges and drive-thrus, and get directions." />
+  <meta name="keywords" content="dispensary map el paso, dispensaries near el paso, weed near me el paso, sunland park dispensary map, chaparral dispensary, consumption lounge near el paso, drive thru dispensary el paso" />
+  <meta name="author" content="The Green Border" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://greenborder.org/dispensary-map.html" />
+  <link rel="alternate" type="application/rss+xml" title="The Green Border — Guides &amp; News" href="https://greenborder.org/feed.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://greenborder.org/dispensary-map.html" />
+  <meta property="og:title" content="Dispensary Map: Weed Shops Near El Paso" />
+  <meta property="og:description" content="All 43 border-town dispensaries on one map, sorted by distance from where you are." />
+  <meta property="og:image" content="https://greenborder.org/og-image.jpg" />
+  <meta property="og:image:alt" content="The Green Border — cannabis near El Paso" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dispensary Map: Weed Shops Near El Paso" />
+  <meta name="twitter:description" content="All 43 border-town dispensaries on one map, sorted by distance from where you are." />
+  <meta name="twitter:image" content="https://greenborder.org/og-image.jpg" />
+
+  <meta http-equiv="content-language" content="en-US" />
+  <meta name="theme-color" content="#558203" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "Dispensary Map: Weed Shops Near El Paso",
+  "url": "https://greenborder.org/dispensary-map.html",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How far are the dispensaries from downtown El Paso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a straight line from El Paso City Hall, the Sunland Park shops are about 4.6 to 5.9 miles away, Santa Teresa about 10 to 11 miles, Chaparral about 17.5 to 21.5 miles and Anthony about 18 miles. The road distance is longer, so use the Directions link on each shop for the real drive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which dispensaries near El Paso have a consumption lounge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four shops in our directory list an on-site consumption lounge: Astro Buds and Dispensary Near Me in Sunland Park, and High Valley Cannabis and Stateline Cannabis in Chaparral. Tap the Lounge filter on the map to see them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which dispensaries near El Paso have a drive-thru?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seven shops in our directory list a drive-thru: Astro Buds, Top Crop, Fields of Dreams, Old Gods, Cookies and Apogee in Sunland Park, and House of Flowers in Chaparral. Call ahead, since drive-thru hours can differ from store hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I bring what I buy back into Texas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Cannabis is legal to buy in New Mexico if you are 21 or older, but it is illegal in Texas, and crossing a state line with it breaks federal law. Our New Mexico vs. Texas laws guide covers the details."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://greenborder.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Dispensaries",
+      "item": "https://greenborder.org/dispensaries/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dispensary Map",
+      "item": "https://greenborder.org/dispensary-map.html"
+    }
+  ]
+}
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8626644983261966" crossorigin="anonymous"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=a4fc7565" />
+  <link rel="stylesheet" href="/css/longform.css?v=2caeb3da" />
+  <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css" />
+  <link rel="stylesheet" href="/css/tools.css?v=20706d79" />
+  <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- BEGIN:header — generated from partials/header.html, do not edit here -->
+<header id="tgb-glass-header">
+  <a href="/" class="tgb-logo-container">
+    <span class="tgb-logo-text">The Green Border</span>
+    <span class="tgb-logo-sparkle" aria-hidden="true">✦</span>
+  </a>
+
+  <nav class="tgb-desktop-nav" aria-label="Primary">
+    <a href="/" class="tgb-header-link">Home</a>
+    <a href="/news.html" class="tgb-header-link">News</a>
+    <a href="/data.html" class="tgb-header-link">Sales Data</a>
+    <a href="/#dispensaries" class="tgb-header-link" aria-current="page">Dispensaries</a>
+    <a href="/#education" class="tgb-header-link">Education</a>
+    <a href="/#about" class="tgb-header-link">About</a>
+  </nav>
+
+  <div class="tgb-header-actions">
+    <a href="/#dispensaries" class="tgb-search-icon" aria-label="Search dispensaries">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </a>
+    <a href="/#dispensaries" class="tgb-header-btn">Find Dispensary</a>
+  </div>
+</header>
+<!-- END:header -->
+
+<main class="tl-container" id="main-content" tabindex="-1">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep">›</span>
+    <a href="/dispensaries/">Dispensaries</a>
+    <span class="sep">›</span>
+    <span>Dispensary Map</span>
+  </nav>
+
+  <div class="tl-hero">
+    <h1>Dispensary Map: Weed Shops Near El Paso</h1>
+    <p>Every licensed shop we list in Sunland Park, Santa Teresa, Chaparral and Anthony, on one map. Pick where you're starting from and the list sorts itself, nearest first.</p>
+  </div>
+
+  <section class="tl-panel" aria-labelledby="map-tools-title">
+    <h2 id="map-tools-title" class="tl-sr">Map filters</h2>
+    <div class="tl-controls">
+      <div class="tl-field">
+        <label for="map-start">Starting from</label>
+        <select id="map-start" class="tl-select"></select>
+      </div>
+      <button type="button" id="map-locate" class="tl-btn tl-btn-quiet">Use my location</button>
+      <div class="tl-field">
+        <label for="map-town">Town</label>
+        <select id="map-town" class="tl-select">
+          <option value="all">All four towns</option>
+          <option value="Sunland Park">Sunland Park</option>
+          <option value="Santa Teresa">Santa Teresa</option>
+          <option value="Chaparral">Chaparral</option>
+          <option value="Anthony">Anthony</option>
+        </select>
+      </div>
+      <div class="tl-field">
+        <span class="tl-legend" id="map-filter-label">Only show</span>
+        <div class="tl-chips" role="group" aria-labelledby="map-filter-label">
+          <button type="button" class="tl-chip" data-filter="lounge" aria-pressed="false">Lounge</button>
+          <button type="button" class="tl-chip" data-filter="drive" aria-pressed="false">Drive-thru</button>
+          <button type="button" class="tl-chip" data-filter="medical" aria-pressed="false">Medical</button>
+          <button type="button" class="tl-chip" data-filter="late" aria-pressed="false">Open 24 hours</button>
+        </div>
+      </div>
+    </div>
+    <p class="tl-status" id="map-status" role="status" aria-live="polite"></p>
+
+    <div class="tl-map-layout">
+      <div id="shop-map" class="tl-map" role="region" aria-label="Map of dispensaries"></div>
+      <div>
+        <p class="tl-sub" id="map-count" aria-live="polite"></p>
+        <ol class="tl-list" id="map-list"></ol>
+        <button type="button" id="map-more" class="tl-btn tl-btn-quiet tl-more" hidden></button>
+        <div id="map-offmap"></div>
+      </div>
+    </div>
+    <p class="tl-note">Distances are straight-line miles, so the drive is longer. Pins come from each shop's street address and can be off by a block or two; the Directions link always uses the full address. Hours and features change, so call before a special trip.</p>
+
+    <div class="tl-sponsor-slot">
+      <strong>Own one of these shops?</strong> <a href="/partner.html#claim-form">Claim your listing free</a> to fix your details and send us your deals. Want your pin highlighted and listed first? That's part of the <a href="/partnerships.html#packages">$49/month sponsor package</a>.
+    </div>
+  </section>
+
+  <section class="tl-copy" aria-labelledby="towns-title">
+    <h2 id="towns-title">The four towns, at a glance</h2>
+    <table>
+      <thead><tr><th scope="col">Town</th><th scope="col">Shops</th><th scope="col">From downtown El Paso</th></tr></thead>
+      <tbody>
+        <tr><td>Sunland Park</td><td>24</td><td>About 4.5 to 6 mi straight-line</td></tr>
+        <tr><td>Santa Teresa</td><td>4</td><td>About 10 to 11 mi</td></tr>
+        <tr><td>Chaparral</td><td>11</td><td>About 17 to 22 mi</td></tr>
+        <tr><td>Anthony</td><td>4</td><td>About 18 mi</td></tr>
+      </tbody>
+    </table>
+    <p>From west El Paso, the closest shops are under 2 miles away in Sunland Park. From the east side and Fort Bliss, Chaparral and Sunland Park are about the same distance, so pick by the shop you want.</p>
+
+    <h2 id="faq-title">Questions people ask</h2>
+      <details class="faq-item">
+        <summary>How far are the dispensaries from downtown El Paso?</summary>
+        <div class="faq-answer">In a straight line from El Paso City Hall, the Sunland Park shops are about 4.6 to 5.9 miles away, Santa Teresa about 10 to 11 miles, Chaparral about 17.5 to 21.5 miles and Anthony about 18 miles. The road distance is longer, so use the Directions link on each shop for the real drive.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Which dispensaries near El Paso have a consumption lounge?</summary>
+        <div class="faq-answer">Four shops in our directory list an on-site consumption lounge: Astro Buds and Dispensary Near Me in Sunland Park, and High Valley Cannabis and Stateline Cannabis in Chaparral. Tap the <strong>Lounge</strong> filter on the map to see them.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Which dispensaries near El Paso have a drive-thru?</summary>
+        <div class="faq-answer">Seven shops in our directory list a drive-thru: Astro Buds, Top Crop, Fields of Dreams, Old Gods, Cookies and Apogee in Sunland Park, and House of Flowers in Chaparral. Call ahead, since drive-thru hours can differ from store hours.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I bring what I buy back into Texas?</summary>
+        <div class="faq-answer">No. Cannabis is legal to buy in New Mexico if you are 21 or older, but it is illegal in Texas, and crossing a state line with it breaks federal law. Our <a href="/education/new-mexico-vs-texas-cannabis-laws-border-guide.html">New Mexico vs. Texas laws guide</a> covers the details.</div>
+      </details>
+
+    <div class="tl-related">
+      <a href="/deals.html"><strong>This week's deals</strong><span>Deals shops send us, all in one place.</span></a>
+      <a href="/how-much-can-i-buy.html"><strong>How much can I buy?</strong><span>Check New Mexico's limits and the tax before you go.</span></a>
+      <a href="/education/first-dispensary-visit-checklist-what-to-expect.html"><strong>First visit checklist</strong><span>What to bring and what to expect.</span></a>
+    </div>
+  </section>
+</main>
+
+<!-- BEGIN:footer — generated from partials/footer.html, do not edit here -->
+<footer class="tgb-glass-footer">
+  <div class="tgb-footer-card">
+
+    <!-- Border ridge: the Franklins and the Potrillos, the two ranges
+         this border sits between. Decorative, so it is hidden from
+         assistive tech and drawn from brand tokens rather than raw hex. -->
+    <svg class="tgb-ridge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="tgb-ridge-far" d="M0,0 H1200 V44 L1130,58 L1050,38 L960,60 L870,40 L780,62 L690,38 L600,58 L510,36 L420,60 L330,40 L240,62 L150,42 L70,60 L0,46 Z"/>
+      <path class="tgb-ridge-near" d="M0,0 H1200 V28 L1120,40 L1040,22 L950,44 L860,26 L770,46 L680,24 L590,42 L500,20 L410,44 L320,26 L230,46 L140,28 L60,44 L0,30 Z"/>
+    </svg>
+
+    <div class="tgb-crest">
+      <span class="tgb-crest-mark">The Green Border</span>
+      <span class="tgb-crest-seal" aria-hidden="true">915</span>
+    </div>
+
+    <div class="tgb-footer-cta">
+      <h3 class="tgb-cta-title">Join the Cannabis Club</h3>
+      <p class="tgb-cta-text">Get the inside scoop on new strains, dispensary openings, and members-only discounts near the border.</p>
+      <a href="/news.html" class="tgb-sub-btn">Read the Latest</a>
+    </div>
+
+    <nav class="tgb-footer-nav" aria-label="Footer">
+      <a href="/" class="tgb-footer-link">Home</a>
+      <a href="/dispensaries/" class="tgb-footer-link">Dispensaries</a>
+      <a href="/el-paso-cannabis.html" class="tgb-footer-link">Cannabis Near El Paso</a>
+      <a href="/dispensary-map.html" class="tgb-footer-link">Dispensary Map</a>
+      <a href="/deals.html" class="tgb-footer-link">Deals</a>
+      <a href="/how-much-can-i-buy.html" class="tgb-footer-link">How Much Can I Buy?</a>
+      <a href="/news.html" class="tgb-footer-link">News</a>
+      <a href="/data.html" class="tgb-footer-link">Sales Data</a>
+      <a href="/#education" class="tgb-footer-link">Education</a>
+      <a href="/#about" class="tgb-footer-link">About</a>
+      <a href="/partnerships.html" class="tgb-footer-link">Partnerships</a>
+    </nav>
+
+    <div class="tgb-favorites-section">
+      <span class="tgb-favorites-title">Our Favorites</span>
+      <nav class="tgb-footer-nav" style="margin-bottom: 0;" aria-label="Our Favorites">
+        <a href="https://www.elpasofirewood.com/?srsltid=AfmBOoovKrVNnZy7Utg43c9wAFFamQwoksyNMZ6Z3aBGWCSwvaXBl4Aw" target="_blank" rel="noopener noreferrer" class="tgb-footer-link">El Paso Firewood</a>
+      </nav>
+    </div>
+
+    <div class="tgb-legal-block">
+      <p class="tgb-disclaimer-text"><strong>FDA DISCLAIMER:</strong> The statements made regarding these products have not been evaluated by the Food and Drug Administration. The efficacy of these products has not been confirmed by FDA-approved research. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
+      <p class="tgb-disclaimer-text"><strong>AGE WARNING:</strong> Content on this site is intended for audiences 21+ only. Cannabis products in New Mexico are for use only by adults 21 years of age and older. Keep out of reach of children. It is illegal to drive a motor vehicle while under the influence of cannabis. Crossing state lines with cannabis products is a violation of federal law.</p>
+      <div class="tgb-copyright">
+        Powered by the 915 | Made with ❤ in El Paso, Texas
+        <br />
+        &copy; <span id="tgb-year"></span> The Green Border &nbsp;·&nbsp; El Paso, TX &nbsp;·&nbsp; v0.5
+      </div>
+    </div>
+
+  </div>
+</footer>
+<!-- END:footer -->
+
+<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script src="/data/dispensaries.js"></script>
+<script src="/data/shop-locations.js"></script>
+<script src="/data/sponsors.js"></script>
+<script src="/js/shop-map.js?v=a089ec12"></script>
+<script>
+  window.addEventListener('scroll', () => {
+    document.body.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+</script>
+</body>
+</html>
