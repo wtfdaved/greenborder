@@ -238,6 +238,12 @@
 .sd-compare { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; font-size: 14px; color: var(--sd-text-2); }
 .sd-compare .sd-select { min-width: 200px; flex: 1; max-width: 320px; }
 .sd-dialog-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.sd-same-listing { flex-basis: 100%; margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--gb-ink-500); }
+.sd-linkish {
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+  color: var(--gb-green-700); text-decoration: underline; text-underline-offset: 2px;
+}
+.sd-linkish:hover { color: var(--gb-green-600); }
 
 .sd-visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;

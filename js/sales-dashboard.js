@@ -19,27 +19,11 @@
   const MAY_CHANGE = ['2026-09', '2026-10'];
   const STATE_SWITCH = '2026-09';
 
-  // Sales name -> directory id, checked by hand against address and
-  // town. Shops not listed here have no directory page yet; their claim
-  // link sends the name alone.
-  const DIRECTORY_IDS = {
-    'Apogee': 'sp15', 'Area 54': 'ch6', 'Astro Buds Dispensary': 'ch1',
-    'Astro Buds Dispensary & Lounge': 'custom_1772668487748', 'Black Sheep': 'sp23',
-    'Cookies': 'sp4', 'Dark Matter': 'sp3', 'Dispensary Near Me': 'sp13',
-    'Elevation 3789': 'sp9', 'Empire Garden': 'sp12', 'Everyday Weed': 'sp8',
-    'Field of Dreams': 'sp1', 'Garden of Dreams': 'st4', 'Green Therapy': 'ch3',
-    'Greens': 'sp17', 'Groth': 'ch8', 'Hi Life': 'st2', 'High Valley Cannabis': 'ch2',
-    'House of Flowers': 'custom_1772670316123', 'Mango Cannabis': 'sp2',
-    'Milla Cero': 'an3', 'Milla Cero (New License)': 'an3', 'Obi Wan Cannabis': 'sp19',
-    'Old Gods': 'sp6', 'Prohibition 37': 'sp7', 'Public Affair': 'st3',
-    'Richy Rich': 'ch10', 'Rocky Mountain Cannabis': 'an1', 'Score 420': 'sp11',
-    'Score 420 Appaloosa': 'sp11', 'St. Canapa': 'st1', 'Stateline Cannabis': 'ch5',
-    'Stateline Cannabis (New License)': 'ch5', 'Sunshine Essentials': 'sp22',
-    'Top Crop': 'sp5', 'Top of the Eighth (401 Anthony Dr)': 'an2', 'Ultra Health': 'sp16',
-    'Besos': 'sp14', 'Everest': 'sp10', 'Everest (New License)': 'sp10', 'Green Labs': 'sp18',
-    'Round House Reserve': 'sp20', 'Toke It Up': 'sp21', 'Ganjika Gardens': 'ch7',
-    'Pure Medd': 'ch4', 'Uforia': 'ch9', 'Kushology 101 (1600 E OHara Rd)': 'an4',
-  };
+  // Which directory listing each sales name belongs to lives in
+  // data/shop-sales-links.js, shared with the home page, map and quiz.
+  // Shops with no listing get a claim link with the name alone.
+  const Links = window.ShopSales || { idFor: () => null, namesFor: () => [] };
+
   // Same as index.html: a few shops have a hand-built page.
   const LEGACY_PROFILES = {
     'custom_1772668487748': '/astro-buds.html', 'sp2': '/mango-cannabis.html', 'sp6': '/old-gods.html',
@@ -106,7 +90,7 @@
   // ── Directory links ────────────────────────────────────────────────
   const slugPart = (s) => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   function directoryEntry(name) {
-    const id = DIRECTORY_IDS[name];
+    const id = Links.idFor(name);
     const list = window.DISPENSARIES;
     if (!id || !Array.isArray(list)) return null;
     return list.find((d) => d.id === id) || null;
@@ -115,6 +99,16 @@
     const d = directoryEntry(name);
     if (!d) return null;
     return LEGACY_PROFILES[d.id] || '/dispensaries/' + slugPart(d.name) + '-' + slugPart(d.city) + '.html';
+  }
+  /** The listing's other names in the state data (renames, a second
+   *  store on the same listing), most recently active first. */
+  function sameListingNames(name) {
+    const id = Links.idFor(name);
+    if (!id) return [];
+    return Links.namesFor(id)
+      .map((n) => S.cleanName(n))
+      .filter((n, i, all) => n !== name && all.indexOf(n) === i && M.shop(n))
+      .sort((a, b) => M.keys.indexOf(M.shop(b).last) - M.keys.indexOf(M.shop(a).last));
   }
   function claimUrl(name) {
     const d = directoryEntry(name);
@@ -590,10 +584,20 @@
       M.keys.map((k, i) => '<tr><td>' + esc(S.longLabel(k)) + '</td><td class="num">' + (hist[i] === null ? '–' : money(hist[i])) + '</td>' + (comp ? '<td class="num">' + (comp[i] === null ? '–' : money(comp[i])) + '</td>' : '') + '</tr>').reverse().join('') + '</tbody>';
 
     const links = [];
+    const entry = directoryEntry(name);
     const prof = profileUrl(name);
-    if (prof) links.push('<a class="sd-btn" href="' + esc(prof) + '">See ' + esc(directoryEntry(name).name) + '\'s page</a>');
+    const others = sameListingNames(name);
+    if (entry && others.length) {
+      const span = (n) => S.shortLabel(M.shop(n).first) + (M.shop(n).first !== M.shop(n).last ? ' to ' + S.shortLabel(M.shop(n).last) : '');
+      links.push('<p class="sd-same-listing">The ' + esc(entry.name) + ' listing also covers ' +
+        others.map((n) => '<button type="button" class="sd-linkish" data-open-shop="' + esc(n) + '">' + esc(n) + '</button>, ' + esc(span(n))).join('; ') +
+        '. The state reports each name on its own, so each keeps its own figures.</p>');
+    }
+    if (prof) links.push('<a class="sd-btn" href="' + esc(prof) + '">See the ' + esc(entry.name) + ' listing</a>');
     links.push('<a class="sd-btn" href="' + esc(claimUrl(name)) + '">Own this shop? Claim your free listing</a>');
     $('sd-shop-links').innerHTML = links.join('');
+    $('sd-shop-links').querySelectorAll('[data-open-shop]').forEach((b) =>
+      b.addEventListener('click', () => openShop(b.getAttribute('data-open-shop'))));
 
     if (!hasChart) return;
     const selIdx = M.keys.indexOf(state.month);
@@ -715,8 +719,22 @@
   renderAll();
   renderYoy();
 
+  // Deep link from a directory listing: /data.html?shop=<directory id>
+  // opens that listing's most recently reporting name in the state data.
+  const shopParam = params.get('shop');
+  const fromListing = shopParam
+    ? Links.namesFor(shopParam).map((n) => S.cleanName(n)).filter((n) => M.shop(n))
+      .sort((a, b) => M.keys.indexOf(M.shop(b).last) - M.keys.indexOf(M.shop(a).last) || M.shop(b).lifetime - M.shop(a).lifetime)[0]
+    : null;
+  if (fromListing) {
+    const p = new URLSearchParams(location.search);
+    p.delete('shop');
+    history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
+    openShop(fromListing);
+  }
+
   // Deep link from the home page: /data.html?store=NAME opens that shop.
-  const storeParam = params.get('store');
+  const storeParam = fromListing ? null : params.get('store');
   if (storeParam) {
     let hit = M.findShop(storeParam);
     // Directory spellings differ from the state's ("Fields of Dreams"),
@@ -724,7 +742,7 @@
     if (!hit && Array.isArray(window.DISPENSARIES)) {
       const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, '');
       const target = norm(storeParam);
-      hit = Object.keys(DIRECTORY_IDS).find((n) => M.shop(n) && directoryEntry(n) && norm(directoryEntry(n).name) === target) || null;
+      hit = M.shopNames().find((n) => directoryEntry(n) && norm(directoryEntry(n).name) === target) || null;
     }
     if (hit) openShop(hit);
   }

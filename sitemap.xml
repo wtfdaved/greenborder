@@ -63,7 +63,19 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/dispensaries/calidad-cannabis-anthony.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/dispensaries/cookies-sunland-park.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/dispensaries/couth-anthony.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -159,6 +171,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/dispensaries/hii-experience-sunland-park.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/dispensaries/house-of-flowers-chaparral.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -172,6 +190,12 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/milla-cero-anthony.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/dispensaries/nrg-lyft-sunland-park.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -237,6 +261,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/dispensaries/sun-city-grow-stand-sunland-park.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/dispensaries/sunshine-essentials-sunland-park.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -261,6 +291,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/dispensaries/twisted-cannabis-sunland-park.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/dispensaries/uforia-chaparral.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -273,6 +309,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/dispensaries/urban-wellness-sunland-park.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/astro-buds.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -280,12 +322,6 @@
   </url>
   <url>
     <loc>https://greenborder.org/consumption-lounges.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://greenborder.org/which-dispensary-fits-me.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
@@ -399,6 +435,30 @@
     <priority>0.70</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/es/cuanto-puedo-comprar.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/es/mapa-de-dispensarios.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/es/ofertas.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/es/salones-de-consumo.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/how-much-can-i-buy.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -429,6 +489,12 @@
     <priority>0.70</priority>
   </url>
   <url>
+    <loc>https://greenborder.org/which-dispensary-fits-me.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
     <loc>https://greenborder.org/articles/hemp-ban-2026.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -436,30 +502,6 @@
   </url>
   <url>
     <loc>https://greenborder.org/articles/texas-cannabis-legalization-march-2026.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-  </url>
-  <url>
-    <loc>https://greenborder.org/es/cuanto-puedo-comprar.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-  </url>
-  <url>
-    <loc>https://greenborder.org/es/mapa-de-dispensarios.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-  </url>
-  <url>
-    <loc>https://greenborder.org/es/ofertas.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-  </url>
-  <url>
-    <loc>https://greenborder.org/es/salones-de-consumo.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>

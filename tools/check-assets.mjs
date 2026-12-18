@@ -35,6 +35,7 @@ const ASSETS = [
   'js/limits-calculator.js',
   'js/lounges.js', 'js/shop-quiz.js',
   'js/tailwind-brand.js',
+  'data/shop-sales-links.js',
 ];
 
 const fix = process.argv.includes('--fix');

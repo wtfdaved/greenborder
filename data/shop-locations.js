@@ -15,9 +15,10 @@
 //   sp17 Greens                       101 Maguey
 //   sp18 Green Labs                   245 Derby Rd
 //   sp22 Sunshine Essentials          267 Anapra Rd
-//   ch5  (Chaparral)                  1101 Stephanie
+//   ch5  (Chaparral)                  101 Stephanie
 //   an4  (Anthony)                    1600 E O'Hara Rd (matched far west of I-10; left out)
 //   st1  (Santa Teresa)               no street address on file
+//   sp25 sp26 sp27 sp28 an5 an6       added Dec 18, 2026; not looked up yet
 // To add one: look the address up at geocoding.geo.census.gov, or drop a
 // pin on the building in any map, and add [lat, lng] below.
 
@@ -31,6 +32,7 @@ window.SHOP_LOCATIONS = {
   sp6:  [[31.801576, -106.563956]],                 // 1541 Appaloosa Dr
   sp8:  [[31.801576, -106.563956]],                 // 1541 Appaloosa (same building as Old Gods)
   sp4:  [[31.801800, -106.563485]],                 // 1500 Appaloosa Dr
+  sp24: [[31.801800, -106.563485]],                 // 1500 Appaloosa Dr Bldg A (same street address as Cookies)
   sp13: [[31.795378, -106.560657]],                 // 1290 McNutt Rd
   sp7:  [[31.796896, -106.552210]],                 // 871 McNutt Rd
   sp15: [[31.803354, -106.566325]],                 // 1769 Victory (Census lists it as Victory Dr)
