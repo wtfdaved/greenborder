@@ -1469,6 +1469,12 @@ const slugPart = s => String(s)
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-+|-+$/g, '');
 
+// Claim buttons send owners to the dispensary listing plans on partner.html,
+// carrying the listing id so checkout can tie the payment to the right shop.
+function claimUrl(d) {
+  return `/partner.html?claim=${encodeURIComponent(d.id)}#pricing`;
+}
+
 function profileUrl(d) {
   return LEGACY_PROFILES[d.id] || `/dispensaries/${slugPart(d.name)}-${slugPart(d.city)}.html`;
 }
@@ -1598,7 +1604,7 @@ function card(d) {
             Directions
           </a>
           ${callBtn}
-          <a href="/partnerships.html"
+          <a href="${claimUrl(d)}"
              class="flex items-center justify-center text-emerald-500/60 hover:text-emerald-400 text-[11px] font-bold transition-colors px-3 py-2 border border-white/10 hover:border-emerald-500/30 hover:bg-emerald-500/10 rounded-xl whitespace-nowrap shrink-0">
             Claim
           </a>
@@ -1813,7 +1819,7 @@ function openDetail(id) {
            class="block px-4 py-2 bg-emerald-900/90 hover:bg-emerald-700 text-white font-semibold rounded-xl transition text-center">
           Full profile, hours &amp; directions →
         </a>
-        <a href="/partnerships.html"
+        <a href="${escapeHtml(claimUrl(d))}"
            class="block px-4 py-2 bg-gold-500 hover:bg-gold-400 text-green-900 font-semibold rounded-xl transition text-center">
           ✓ Is this your dispensary? Claim the listing
         </a>
