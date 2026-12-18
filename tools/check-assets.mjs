@@ -33,7 +33,7 @@ const ASSETS = [
   'js/shop-map.js',
   'js/deals.js',
   'js/limits-calculator.js',
-  'js/lounges.js',
+  'js/lounges.js', 'js/shop-quiz.js',
   'js/tailwind-brand.js',
 ];
 
