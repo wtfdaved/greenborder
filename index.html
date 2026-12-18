@@ -1224,7 +1224,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
         Explore the Full Sales Dashboard
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       </a>
-      <p class="text-gray-500 text-xs mt-3">19 months of history · every dispensary · city-by-city breakdowns</p>
+      <p class="text-gray-500 text-xs mt-3">22 months of history · every dispensary · city-by-city breakdowns</p>
     </div>
   </section>
 
@@ -2501,7 +2501,7 @@ render();
     }
 
     // ── Year over year (same month, previous year) ──
-    // Enabled by the full Jan 2025 – Jul 2026 window in salesTotalsByMonth.
+    // Enabled by the full Jan 2025 – Oct 2026 window in salesTotalsByMonth.
     const series = (typeof salesTotalsByMonth !== 'undefined' && Array.isArray(salesTotalsByMonth) && salesTotalsByMonth.length > 1)
       ? salesTotalsByMonth
       : months.map(m => ({ month: m, total: total(m) }));
@@ -2946,7 +2946,8 @@ render();
           ' · Data through <strong class="text-gray-400">' + monthName + '</strong>' +
           (released ? ' · published ' + released.when : '') +
           ' · ' + nextName + ' numbers expected mid-' + expected +
-          ' — <a href="#follow-the-border" class="text-emerald-400 hover:underline">follow along</a> and they show up here.';
+          ' — <a href="#follow-the-border" class="text-emerald-400 hover:underline">follow along</a> and they show up here.' +
+          (release && release.note ? '<br><span class="text-amber-300">' + release.note + '</span>' : '');
         provEl.hidden = false;
       }
       storyEl.hidden = false;

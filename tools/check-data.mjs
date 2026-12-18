@@ -88,7 +88,13 @@ ok.push(`sales-data-2026.js: ${stores.length} store rows, ${totals.length} month
 // ── source CSVs ────────────────────────────────────────────────────
 // The exports end with an unlabeled grand-total row; that is the number
 // the site must reproduce.
-const CSV_MONTHS = { 'June 2026.csv': '2026-06', 'July 2026.csv': '2026-07' };
+const CSV_MONTHS = {
+  'June 2026.csv': '2026-06',
+  'July 2026.csv': '2026-07',
+  'August 2026.csv': '2026-08',
+  'September 2026.csv': '2026-09',
+  'October 2026.csv': '2026-10',
+};
 
 for (const [file, month] of Object.entries(CSV_MONTHS)) {
   if (!existsSync(file)) continue;
