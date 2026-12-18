@@ -38,6 +38,33 @@
   if (typeof document === 'undefined') return;
 
   const $ = (id) => document.getElementById(id);
+
+  // The Spanish page (/es/cuanto-puedo-comprar.html) runs this same
+  // script; it reads <html lang> and takes its words from T.
+  const ES = document.documentElement.lang === 'es';
+  const T = ES
+    ? {
+        locale: 'es-MX',
+        of: ' de ',
+        names: { flower: 'cannabis', concentrate: 'extracto', edibles: 'comestibles' },
+        and: ' y ',
+        over: (w) => 'Eso pasa el límite de uso adulto en ' + w + '. Una tienda no debería venderlo en una sola visita, y llevarlo encima supera la cantidad legal.',
+        within: 'Eso está dentro de los límites de uso adulto de Nuevo México.',
+        medicalTax: 'Impuesto especial (las compras medicinales están exentas)',
+        tax: (p) => 'Impuesto especial al cannabis (' + p + '%)',
+        next: (p, d) => 'El impuesto especial sube a ' + p + '% el ' + d + '.',
+      }
+    : {
+        locale: 'en-US',
+        of: ' of ',
+        names: { flower: 'flower', concentrate: 'concentrate', edibles: 'edibles' },
+        and: ' and ',
+        over: (w) => 'That’s over the adult-use limit for ' + w + '. A shop shouldn’t sell it in one visit, and carrying it is over the legal amount.',
+        within: 'That’s within New Mexico’s adult-use limits.',
+        medicalTax: 'Excise tax (medical purchases are exempt)',
+        tax: (p) => 'Cannabis excise tax (' + p + '%)',
+        next: (p, d) => 'The excise tax goes to ' + p + '% on ' + d + '.',
+      };
   const todayIso = () => {
     const d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -52,7 +79,7 @@
     const v = parseFloat(String(el.value).replace(/[^\d.]/g, ''));
     return Number.isFinite(v) && v > 0 ? v : 0;
   };
-  const fmt = (n, digits) => (Math.round(n * 10 ** digits) / 10 ** digits).toLocaleString();
+  const fmt = (n, digits) => (Math.round(n * 10 ** digits) / 10 ** digits).toLocaleString(T.locale);
 
   const flowerEl = $('calc-flower');
   const flowerUnit = $('calc-flower-unit');
@@ -86,17 +113,17 @@
     $('calc-medical-note').hidden = !medical;
 
     const over = [
-      meter('flower', g, maxFlowerG, fmt(g, 1) + ' g of ' + fmt(maxFlowerG, 1) + ' g (2 oz)') && 'flower',
-      meter('conc', num(concEl), L.concentrateG, fmt(num(concEl), 1) + ' g of ' + L.concentrateG + ' g') && 'concentrate',
-      meter('edibles', num(edEl), L.ediblesMg, fmt(num(edEl), 0) + ' mg of ' + L.ediblesMg + ' mg THC') && 'edibles',
+      meter('flower', g, maxFlowerG, fmt(g, 1) + ' g' + T.of + fmt(maxFlowerG, 1) + ' g (2 oz)') && T.names.flower,
+      meter('conc', num(concEl), L.concentrateG, fmt(num(concEl), 1) + ' g' + T.of + L.concentrateG + ' g') && T.names.concentrate,
+      meter('edibles', num(edEl), L.ediblesMg, fmt(num(edEl), 0) + ' mg' + T.of + L.ediblesMg + ' mg THC') && T.names.edibles,
     ].filter(Boolean);
 
     const v = $('calc-verdict');
     if (!medical) {
       v.classList.toggle('is-over', over.length > 0);
       v.textContent = over.length
-        ? 'That’s over the adult-use limit for ' + over.join(' and ') + '. A shop shouldn’t sell it in one visit, and carrying it is over the legal amount.'
-        : 'That’s within New Mexico’s adult-use limits.';
+        ? T.over(over.join(T.and))
+        : T.within;
     }
 
     const price = num(priceEl);
@@ -105,8 +132,8 @@
     const rate = medical ? 0 : r ? r.rate : 0;
     const excise = price * rate;
     $('calc-rate-label').textContent = medical
-      ? 'Excise tax (medical purchases are exempt)'
-      : 'Cannabis excise tax (' + Math.round(rate * 100) + '%)';
+      ? T.medicalTax
+      : T.tax(Math.round(rate * 100));
     $('calc-sub').textContent = money(price);
     $('calc-excise').textContent = money(excise);
     $('calc-total').textContent = money(price + excise);
@@ -114,8 +141,8 @@
     const next = RULES.exciseRates.find((x) => x.from > iso);
     $('calc-next').textContent =
       !medical && next
-        ? 'The excise tax goes to ' + Math.round(next.rate * 100) + '% on ' +
-          new Date(next.from + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.'
+        ? T.next(Math.round(next.rate * 100),
+            new Date(next.from + 'T12:00:00').toLocaleDateString(T.locale, { month: 'long', day: 'numeric', year: 'numeric' }))
         : '';
   }
 

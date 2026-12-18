@@ -104,7 +104,7 @@ const current = (file) => {
   if (file === 'news.html' || file.startsWith('articles/')) return 'NEWS';
   if (file === 'data.html') return 'DATA';
   if (file.startsWith('education/')) return 'EDU';
-  if (['astro-buds.html', 'old-gods.html', 'mango-cannabis.html', 'dispensary-map.html', 'deals.html', 'consumption-lounges.html'].includes(file)) return 'SHOPS';
+  if (['astro-buds.html', 'old-gods.html', 'mango-cannabis.html', 'dispensary-map.html', 'deals.html', 'consumption-lounges.html', 'es/mapa-de-dispensarios.html', 'es/ofertas.html', 'es/salones-de-consumo.html'].includes(file)) return 'SHOPS';
   return null;
 };
 
@@ -117,7 +117,7 @@ const skip = (f) => SKIP.has(f) || f.startsWith('partials/');
 const NAV_KEYS = ['HOME', 'NEWS', 'DATA', 'SHOPS', 'EDU', 'ABOUT'];
 
 const render = (template, file) => {
-  const lang = file.startsWith('education/es/') ? 'es' : 'en';
+  const lang = file.startsWith('education/es/') || file.startsWith('es/') ? 'es' : 'en';
   const vars = { ...STRINGS[lang], ...(CTA[file] || {}) };
   const cur = current(file);
 

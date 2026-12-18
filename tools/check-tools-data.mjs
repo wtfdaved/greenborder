@@ -12,7 +12,8 @@
      3. Every deal has a title and real dates, and ends after it starts.
      4. The calculator's limits and tax rates match the figures checked
         against the state's own pages (see js/limits-calculator.js).
-     5. The lounge hub (consumption-lounges.html) lists exactly the shops
+     5. The lounge hub (consumption-lounges.html, and its Spanish twin
+        es/salones-de-consumo.html) lists exactly the shops
         marked hasConsumption in dispensaries.js. Its cards are written
         into the page, so when a shop opens or closes a lounge, copy or
         remove a card there too.
@@ -81,14 +82,16 @@ else {
 }
 
 // ── 5. lounge hub ──────────────────────────────────────────────────
-const lounge = readFileSync('consumption-lounges.html', 'utf8');
-const listHtml = (lounge.split('id="lounge-list"')[1] || '').split('\n    </div>')[0];
-const onPage = new Set([...listHtml.matchAll(/data-shop="([^"]+)"/g)].map((m) => m[1]));
 const lounges = w.DISPENSARIES.filter((d) => d.hasConsumption);
-for (const d of lounges)
-  if (!onPage.has(d.id)) fail.push(`consumption-lounges.html: ${d.name} (${d.id}) has a lounge but no card in #lounge-list`);
-for (const id of onPage)
-  if (!lounges.some((d) => d.id === id)) fail.push(`consumption-lounges.html: card "${id}" is not a shop with hasConsumption`);
+let onPage = new Set();
+for (const page of ['consumption-lounges.html', 'es/salones-de-consumo.html']) {
+  const listHtml = (readFileSync(page, 'utf8').split('id="lounge-list"')[1] || '').split('\n    </div>')[0];
+  onPage = new Set([...listHtml.matchAll(/data-shop="([^"]+)"/g)].map((m) => m[1]));
+  for (const d of lounges)
+    if (!onPage.has(d.id)) fail.push(`${page}: ${d.name} (${d.id}) has a lounge but no card in #lounge-list`);
+  for (const id of onPage)
+    if (!lounges.some((d) => d.id === id)) fail.push(`${page}: card "${id}" is not a shop with hasConsumption`);
+}
 
 if (fail.length) {
   console.error(`\n✖ ${fail.length} utility-page data problem(s):\n`);
