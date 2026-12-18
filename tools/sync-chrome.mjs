@@ -86,8 +86,8 @@ const CTA = {
   'astro-buds.html': { CTA_LABEL: 'Back Home', CTA_HREF: '/' },
   'old-gods.html': { CTA_LABEL: 'Back Home', CTA_HREF: '/' },
   'mango-cannabis.html': { CTA_LABEL: 'Back Home', CTA_HREF: '/' },
-  'partnerships.html': { CTA_LABEL: 'Become a Partner', CTA_HREF: '#contact' },
-  'partner.html': { CTA_LABEL: 'Claim Your Listing', CTA_HREF: '#plans' },
+  'partnerships.html': { CTA_LABEL: 'Become a Partner', CTA_HREF: '#packages' },
+  'partner.html': { CTA_LABEL: 'Claim Your Listing', CTA_HREF: '#claim-form' },
 };
 
 // Which nav item is the page you are on.

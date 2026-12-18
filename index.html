@@ -1234,7 +1234,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
     <h3 class="font-display text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">Get In Front of Thousands<br class="hidden sm:block"> of Border-Area Shoppers</h3>
     <p class="text-gray-400 text-base leading-relaxed max-w-xl mx-auto mb-8">Dispensaries, cultivators, manufacturers, and service brands all reach the same audience here — the #1 resource for El Paso locals crossing to shop. Claim your listing, run featured placements, and drive measurable foot traffic.</p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a href="/partnerships.html"
+      <a href="/partnerships.html#packages"
          class="btn-primary btn-pill inline-flex items-center justify-center gap-2 px-8 py-4 text-white text-sm font-bold shadow-lg">
         Become a Partner
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -1469,6 +1469,12 @@ const slugPart = s => String(s)
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-+|-+$/g, '');
 
+// Claim buttons send owners to the free claim form on partner.html,
+// carrying the listing id and name so the form is filled in for them.
+function claimUrl(d) {
+  return `/partner.html?claim=${encodeURIComponent(d.id)}&name=${encodeURIComponent(d.name)}#claim-form`;
+}
+
 function profileUrl(d) {
   return LEGACY_PROFILES[d.id] || `/dispensaries/${slugPart(d.name)}-${slugPart(d.city)}.html`;
 }
@@ -1598,7 +1604,7 @@ function card(d) {
             Directions
           </a>
           ${callBtn}
-          <a href="/partnerships.html"
+          <a href="${claimUrl(d)}"
              class="flex items-center justify-center text-emerald-500/60 hover:text-emerald-400 text-[11px] font-bold transition-colors px-3 py-2 border border-white/10 hover:border-emerald-500/30 hover:bg-emerald-500/10 rounded-xl whitespace-nowrap shrink-0">
             Claim
           </a>
@@ -1618,7 +1624,7 @@ function adCard() {
     <div class="w-14 h-14 bg-white/10 border border-white/20 rounded-2xl flex items-center justify-center text-2xl mb-5">✦</div>
     <h4 class="font-display text-xl font-bold text-emerald-900 mb-2 leading-tight">Your Brand Here</h4>
     <p class="text-sm text-emerald-400/70 leading-relaxed mb-6 max-w-[240px]">Dispensary, grower, manufacturer, or service brand — put your name in front of thousands of active cannabis shoppers along the border.</p>
-    <a href="/partnerships.html"
+    <a href="/partnerships.html#packages"
        class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-6 py-3 rounded-xl transition-all shadow-md hover:-translate-y-0.5">
       Get Featured →
     </a>
@@ -1813,9 +1819,9 @@ function openDetail(id) {
            class="block px-4 py-2 bg-emerald-900/90 hover:bg-emerald-700 text-white font-semibold rounded-xl transition text-center">
           Full profile, hours &amp; directions →
         </a>
-        <a href="/partnerships.html"
+        <a href="${escapeHtml(claimUrl(d))}"
            class="block px-4 py-2 bg-gold-500 hover:bg-gold-400 text-green-900 font-semibold rounded-xl transition text-center">
-          ✓ Is this your dispensary? Claim the listing
+          ✓ Is this your dispensary? Claim it free
         </a>
       </div>
     </div>`;
