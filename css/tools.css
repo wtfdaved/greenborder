@@ -231,6 +231,30 @@
 .tl-total.is-big { font-size: 1.15rem; font-weight: 700; color: var(--gb-ink-900); }
 .tl-toggle { display: flex; gap: 8px; flex-wrap: wrap; }
 
+/* ── Shop quiz ────────────────────────────────────────────────────── */
+.tl-q { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+.tl-q legend { font-weight: 600; color: var(--gb-ink-900); margin-bottom: 8px; padding: 0; }
+.tl-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.tl-opt { position: relative; }
+.tl-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tl-opt span {
+  display: inline-flex; align-items: center;
+  font-size: 0.9rem; font-weight: 500;
+  color: var(--gb-ink-700);
+  background: var(--gb-cream-50);
+  border: 1px solid var(--gb-cream-400);
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.tl-opt input:checked + span { color: var(--gb-on-brand); background: var(--gb-green-600); border-color: var(--gb-green-600); }
+.tl-opt input:focus-visible + span { outline: 3px solid var(--gb-green-300); outline-offset: 2px; }
+.tl-list .tl-why li { border-top: 0; }
+.tl-why { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--gb-ink-700); line-height: 1.5; }
+.tl-results { margin-top: 18px; }
+.tl-results .tl-list { max-height: none; overflow: visible; }
+
 /* ── Sponsor slot ─────────────────────────────────────────────────── */
 .tl-sponsor-slot {
   margin-top: 18px;

@@ -36,6 +36,7 @@ const STRINGS = {
     L_MAP: 'Dispensary Map',
     L_DEALS: 'Deals',
     L_LOUNGES: 'Consumption Lounges',
+    L_QUIZ: 'Which Shop Fits You?',
     L_LIMITS: 'How Much Can I Buy?',
     L_EDU: 'Education',
     L_ABOUT: 'About',
@@ -67,6 +68,7 @@ const STRINGS = {
     L_MAP: 'Mapa de Dispensarios',
     L_DEALS: 'Ofertas',
     L_LOUNGES: 'Salones de Consumo',
+    L_QUIZ: '¿Qué tienda te conviene?',
     L_LIMITS: '¿Cuánto Puedo Comprar?',
     L_EDU: 'Educación',
     L_ABOUT: 'Acerca de',
@@ -104,7 +106,7 @@ const current = (file) => {
   if (file === 'news.html' || file.startsWith('articles/')) return 'NEWS';
   if (file === 'data.html') return 'DATA';
   if (file.startsWith('education/')) return 'EDU';
-  if (['astro-buds.html', 'old-gods.html', 'mango-cannabis.html', 'dispensary-map.html', 'deals.html', 'consumption-lounges.html', 'es/mapa-de-dispensarios.html', 'es/ofertas.html', 'es/salones-de-consumo.html'].includes(file)) return 'SHOPS';
+  if (['astro-buds.html', 'old-gods.html', 'mango-cannabis.html', 'dispensary-map.html', 'deals.html', 'consumption-lounges.html', 'which-dispensary-fits-me.html', 'es/mapa-de-dispensarios.html', 'es/ofertas.html', 'es/salones-de-consumo.html'].includes(file)) return 'SHOPS';
   return null;
 };
 
