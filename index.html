@@ -830,7 +830,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 .dir-tags .sales-rank-pill { margin-left: 0; color: var(--gb-cream-700); background: var(--gb-cream-100); border-color: var(--gb-cream-300); }
 .dir-tags .formerly-pill { margin-left: 0; }
 .dir-row .card-trend { margin: 7px 0 0; padding: 4px 8px; border-radius: 10px; }
-.dir-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; }
+.dir-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 10px; }
 .dir-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   min-height: 34px; padding: 6px 10px; border-radius: 10px; cursor: pointer;
@@ -841,9 +841,9 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 .dir-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 .dir-btn.is-primary { background: var(--gb-green-700); border-color: var(--gb-green-700); color: var(--gb-cream-100); }
 .dir-btn.is-primary:hover { background: var(--gb-green-800); color: var(--gb-cream-100); }
-.dir-btn.is-claim { margin-left: auto; padding: 6px 4px; border-color: transparent; background: transparent; color: var(--gb-green-700); text-decoration: underline; text-underline-offset: 3px; }
+.dir-btn.is-claim { margin-left: auto; padding: 6px 2px; border-color: transparent; background: transparent; color: var(--gb-green-700); text-decoration: underline; text-underline-offset: 3px; }
 .dir-btn.is-claim:hover { border-color: transparent; color: var(--gb-green-600); }
-.dir-btn.is-icon { padding: 6px 8px; }
+.dir-btn.is-icon { padding: 6px 7px; }
 
 .dir-slot { display: flex; gap: 12px; padding: 14px 16px; background: var(--gb-cream-100); border-bottom: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10)); }
 .dir-slot .dir-ico { background: #ffffff; }
@@ -865,7 +865,8 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 .dir-pop { font: 13px/1.4 'Inter', system-ui, sans-serif; color: var(--gb-ink-900); min-width: 180px; }
 .dir-pop b { font: 700 15px 'Fraunces', Georgia, serif; display: block; margin-bottom: 2px; }
 .dir-pop .dir-acts { margin-top: 8px; }
-.leaflet-popup-content .dir-pop a.dir-btn.is-primary { color: var(--gb-cream-100); }
+.leaflet-container .dir-pop a.dir-btn { color: var(--gb-ink-900); }
+.leaflet-container .dir-pop a.dir-btn.is-primary { color: var(--gb-cream-100); }
 
 @media (max-width: 1023px) {
   .dir-view-toggle { display: flex; }
