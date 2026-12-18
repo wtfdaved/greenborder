@@ -128,7 +128,7 @@ fatal once the goal became ranking for `El Paso cannabis`,
 it, and they have to stay in step:
 
 1. **A real page per dispensary.** `tools/build-dispensary-pages.mjs`
-   writes `dispensaries/<name>-<city>.html` for all 43 shops (the three
+   writes `dispensaries/<name>-<city>.html` for all 50 shops (the three
    hand-built profiles keep their original URLs and are linked, not
    duplicated) plus the static `dispensaries/index.html` hub. Each page
    carries `Store`, `BreadcrumbList` and `FAQPage` JSON-LD.

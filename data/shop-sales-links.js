@@ -10,7 +10,9 @@
 // Rules for adding a link (checked by hand, never by name alone):
 //   - same store name AND same street address, or
 //   - the same state license at the same address under a new name, or
-//   - the listing itself names the old name ("formerly R. Greenleaf").
+//   - the listing itself names the old name ("formerly R. Greenleaf"), or
+//   - David confirmed the new company runs the same shop (Dec 18, 2026:
+//     Wax House, District 2, PSM Legacy, TenTen).
 // A new company at an old shop's address is NOT a link until someone
 // confirms it; it goes in NOT_IN_DIRECTORY with the reason.
 //
@@ -51,27 +53,36 @@
     'sp8': ['Everyday Weed', 'R Greenleaf'],                         // listing: "formerly R. Greenleaf"
     'sp21': ['Toke It Up'],                                          // 1999 Futurity Dr
     'sp19': ['Obi Wan Cannabis'],                                    // 2167 McNutt Rd Ste A
-    'sp23': ['Black Sheep'],                                         // 1925 Appaloosa Ste 6
+    // TenTen reported here until Jul 2025; Black Sheep from Sep 2025. Same shop (David).
+    'sp23': ['Black Sheep', 'TenTen'],                               // 1925 Appaloosa Ste 6
     'sp14': ['Besos'],                                               // 1805 Futurity Dr
     'sp17': ['Greens'],                                              // 101 Maguey Ste 4
     'sp10': ['Everest', 'Everest (New License)'],                    // 1580 Appaloosa Ste 320
     'sp12': ['Empire Garden'],                                       // 1144 McNutt Rd
     'sp16': ['Ultra Health'],                                        // 1155 McNutt Rd
     'sp18': ['Green Labs'],                                          // 245 Derby Rd
-    'sp20': ['Round House Reserve'],                                 // 1165 McNutt Unit C5
+    // Round House Reserve reported until May 2026; Wax House from Sep 2026. Same shop (David).
+    'sp20': ['Wax House', 'Round House Reserve'],                    // 1165 McNutt Unit C5 / Suite C4
     'sp22': ['Sunshine Essentials'],                                 // 267 Anapra Rd
+    'sp24': ['Urban Wellness'],                                      // 1500 Appaloosa Bldg A Ste 140
+    'sp25': ['Hii Experience'],                                      // 1920 Appaloosa Dr
+    'sp26': ['NRG LYFT'],                                            // 875 McNutt Rd
+    'sp27': ['Sun City Grow Stand'],                                 // 1845 McNutt Rd
+    'sp28': ['Twisted Cannabis'],                                    // 1979 Victory Dr Ste 9
 
     // ── Chaparral ──
     'ch1': ['Astro Buds Dispensary'],                                // 308 McCombs Rd
     'ch3': ['Green Therapy'],                                        // 460 County Line Dr Ste F
     'ch2': ['High Valley Cannabis'],                                 // 100 Arch Angel Way
-    'ch4': ['Pure Medd'],                                            // 170 McCombs
+    // Pure Medd reported until Mar 2026; PSM Legacy from Jun 2026. Same shop (David).
+    'ch4': ['PSM Legacy', 'Pure Medd'],                              // 170 McCombs
     'custom_1772670316123': ['House of Flowers', 'House of Flowers (Manufacturing)'], // 1042 State Line, same company
-    'ch7': ['Ganjika Gardens'],                                      // 1245 Riley Way
+    // Ganjika Gardens reported until May 2026; District 2 from Jun 2026. Same shop (David).
+    'ch7': ['District 2', 'Ganjika Gardens'],                        // 1245 Riley Way
     'ch6': ['Area 54'],                                              // 764 Angelina Blvd
     'ch8': ['Groth'],                                                // 140 Schneberger Dr
     'ch10': ['Richy Rich'],
-    'ch5': ['Stateline Cannabis', 'Stateline Cannabis (New License)'],
+    'ch5': ['Stateline Cannabis', 'Stateline Cannabis (New License)'], // 101 Stephanie
     'ch9': ['Uforia', 'UFORIA'],                                     // 305 S County Line
 
     // ── Santa Teresa ──
@@ -85,27 +96,17 @@
     'an2': ['Top of the Eighth (401 Anthony Dr)'],
     'an3': ['Milla Cero', 'Milla Cero (New License)'],               // 103 Miller St
     'an4': ['Kushology 101 (1600 E OHara Rd)'],
+    'an5': ['Calidad Cannabis'],                                     // 138 Anthony Dr
+    'an6': ['Couth'],                                                // 132 Anthony Dr
   };
 
   // State sales names with no directory listing, and why. Kept so a new
   // name in next month's data is noticed instead of silently unlinked.
   const NOT_IN_DIRECTORY = {
-    // Possibly the next shop at a listed shop's address, but a different
-    // company. Not linked until confirmed.
-    'Wax House': 'Different company at 1165 McNutt (Suite C4) after Round House Reserve (sp20, Unit C5) stopped reporting. Not confirmed as the same shop.',
-    'District 2': 'Different company at 1245 Riley Way after Ganjika Gardens (ch7) stopped reporting. Not confirmed as the same shop.',
-    'PSM Legacy': 'Different company at 170 McCombs after Pure Medd (ch4) stopped reporting. Not confirmed as the same shop.',
-    'TenTen': 'Different company at 1925 Appaloosa before Black Sheep (sp23) opened there; the listing mentions "Ten Ten X Black Sheep". Not confirmed as the same shop.',
-
-    // Shops reporting sales with no listing yet.
-    'Urban Wellness': 'Sunland Park, 1500 Appaloosa Dr Bldg A. No listing.',
-    'Hii Experience': 'Sunland Park, 1920 Appaloosa Dr. No listing.',
-    'NRG LYFT': 'Sunland Park, 875 McNutt Rd. No listing.',
-    'Sun City Grow Stand': 'Sunland Park, 1845 McNutt Rd. No listing.',
-    'Twisted Cannabis': 'Sunland Park, 1979 Victory Dr Ste 9. No listing.',
-    'Calidad Cannabis': 'Anthony, 138 Anthony Dr. No listing.',
-    'Couth': 'Anthony, 132 Anthony Dr. No listing.',
-    'PurLife': '900 Country Club Rd. No listing.',
+    // Reported Dec 2025 to Mar 2026, nothing Apr to Aug 2026, $9 in Sep
+    // 2026 and nothing in Oct. Leafly shows it closed. Not listed until it
+    // is confirmed open.
+    'PurLife': 'Santa Teresa, 900 Country Club Rd. Looks closed: no real sales since March 2026.',
 
     // Stopped reporting; no listing.
     'Cardiel Cannabis (1685 McNutt)': 'Sunland Park. Last reported April 2025.',
