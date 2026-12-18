@@ -1950,9 +1950,11 @@ function updateMap(shops) {
   const off = shops.filter(d => !hasPin(d)).length;
   const note = document.getElementById('dir-map-note');
   if (note) {
-    note.textContent = shops.length === 0 ? ''
-      : off === 0 ? `All ${shops.length} shops in the list are on the map.`
-      : `${shops.length - off} of ${shops.length} shops are on the map. The other ${off} are in the list.`;
+    const n = shops.length, on = n - off;
+    note.textContent = n === 0 ? ''
+      : off === 0 ? (n === 1 ? 'This shop is on the map.' : `All ${n} shops in the list are on the map.`)
+      : on === 0 ? (n === 1 ? 'This shop isn\'t on the map yet.' : `None of these ${n} shops are on the map yet.`)
+      : `${on} of ${n} shops are on the map. ` + (off === 1 ? 'The other one is in the list.' : `The other ${off} are in the list.`);
   }
   drawPins(shops, true);
 }
