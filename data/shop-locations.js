@@ -1,72 +1,81 @@
 // ============================================
 // SHOP MAP COORDINATES
 // ============================================
-// Map pins for /dispensary-map.html, keyed by the shop id in
-// data/dispensaries.js. Each point comes from the U.S. Census Bureau
-// geocoder (Public_AR_Current benchmark), looked up on Dec 18, 2026
-// from the street address in data/dispensaries.js. The geocoder places
-// a number along the street's address range, so a pin can be off by a
-// block or two; the page says so and every shop has a Directions link
-// that uses the full address.
+// Map pins for /dispensary-map.html, the home page map and the shop quiz,
+// keyed by the shop id in data/dispensaries.js. Each point is the shop's
+// own place on Google Maps, read on Dec 18, 2026 (the place's coordinates,
+// or its plus code where Google showed only that). Every shop in the
+// directory has a pin.
 //
-// A shop with no entry here is still listed on the map page, under
-// "Not on the map yet". These had no Census match (or an unsure one):
-//   custom_1772668487748 Astro Buds   1650 Appaloosa Dr
-//   sp17 Greens                       101 Maguey
-//   sp18 Green Labs                   245 Derby Rd
-//   sp22 Sunshine Essentials          267 Anapra Rd
-//   ch5  (Chaparral)                  101 Stephanie
-//   an4  (Anthony)                    1600 E O'Hara Rd (matched far west of I-10; left out)
-//   st1  (Santa Teresa)               no street address on file
-//   sp25 sp26 sp27 sp28 an5 an6       added Dec 18, 2026; not looked up yet
-// To add one: look the address up at geocoding.geo.census.gov, or drop a
-// pin on the building in any map, and add [lat, lng] below.
+// Two pins are not from a Google place of the shop itself:
+//   ch4  Pure Medd   Google Maps has no listing for 170 McCombs Rd, so the
+//                    pin is where that number falls along McCombs Rd,
+//                    between Richy Rich (100) and Astro Buds (308).
+//   an6  Couth       Google Maps lists the shop at 132 S Anthony Dr as
+//                    "Flower Boy Dispensary"; the pin is that storefront.
+//
+// To add a shop: open it on Google Maps, copy the numbers from its
+// address bar (the part after "!3d" is lat, after "!4d" is lng) or
+// right-click the building, and add [lat, lng] below.
 
 window.SHOP_LOCATIONS = {
   // Sunland Park
-  sp2:  [[31.795602, -106.556632]],                 // 1051 McNutt Rd
-  sp3:  [[31.803068, -106.571959]],                 // 1615 Appaloosa Dr
-  sp5:  [[31.803081, -106.572018]],                 // 1621 Appaloosa Dr
-  sp11: [[31.799724, -106.578017], [31.803158, -106.572374]], // 2355 McNutt Rd; 1925 Appaloosa Dr
-  sp1:  [[31.803385, -106.563547]],                 // 159 Sunland Park Dr
-  sp6:  [[31.801576, -106.563956]],                 // 1541 Appaloosa Dr
-  sp8:  [[31.801576, -106.563956]],                 // 1541 Appaloosa (same building as Old Gods)
-  sp4:  [[31.801800, -106.563485]],                 // 1500 Appaloosa Dr
-  sp24: [[31.801800, -106.563485]],                 // 1500 Appaloosa Dr Bldg A (same street address as Cookies)
-  sp13: [[31.795378, -106.560657]],                 // 1290 McNutt Rd
-  sp7:  [[31.796896, -106.552210]],                 // 871 McNutt Rd
-  sp15: [[31.803354, -106.566325]],                 // 1769 Victory (Census lists it as Victory Dr)
-  sp9:  [[31.803954, -106.561752]],                 // 1999 Futurity Dr
-  sp21: [[31.803954, -106.561752]],                 // 1999 Futurity Dr (same building as Elevation)
-  sp19: [[31.798718, -106.575317]],                 // 2167 McNutt Rd
-  sp23: [[31.803158, -106.572374]],                 // 1925 Appaloosa
-  sp14: [[31.804122, -106.562265]],                 // 1805 Futurity Dr
-  sp10: [[31.801706, -106.565531]],                 // 1580 Appaloosa Dr
-  sp12: [[31.795636, -106.557189]],                 // 1144 McNutt Rd
-  sp16: [[31.795345, -106.558620]],                 // 1155 McNutt Rd
-  sp20: [[31.795325, -106.558890]],                 // 1165 McNutt Rd
+  custom_1772668487748: [[31.802018, -106.565475]], // 1650 Appaloosa Dr (Astro Buds)
+  sp2:  [[31.794797, -106.556853]],                 // 1051 McNutt Rd
+  sp3:  [[31.801421, -106.565359]],                 // 1615 Appaloosa Dr
+  sp5:  [[31.801267, -106.565921]],                 // 1621 Appaloosa Dr
+  sp11: [[31.799489, -106.578186], [31.802549, -106.570282]], // 2355 McNutt Rd; 1925 Appaloosa Dr
+  sp1:  [[31.802768, -106.564130]],                 // 159 Sunland Park Dr
+  sp6:  [[31.801262, -106.564483]],                 // 1541 Appaloosa Dr
+  sp8:  [[31.801149, -106.563869]],                 // 1541 Appaloosa Dr, Units 1 & 2
+  sp4:  [[31.801887, -106.564427]],                 // 1500 Appaloosa Dr Ste B
+  sp24: [[31.802252, -106.564245]],                 // 1500 Appaloosa Dr Ste A140
+  sp13: [[31.795707, -106.560847]],                 // 1290 McNutt Rd
+  sp7:  [[31.795845, -106.554199]],                 // 871 McNutt Rd
+  sp15: [[31.803189, -106.566364]],                 // 1769 Victory Ln
+  sp9:  [[31.806168, -106.570057]],                 // 1999 Futurity Dr, Unit A
+  sp21: [[31.805851, -106.570133]],                 // 1999 Futurity Dr, Building A
+  sp19: [[31.798241, -106.575488]],                 // 2167 McNutt Rd, Suite A
+  sp23: [[31.802402, -106.570331]],                 // 1925 Appaloosa Dr, Unit 6
+  sp14: [[31.805312, -106.566688]],                 // 1805 Futurity Dr (plus code RC4M+48)
+  sp17: [[31.810973, -106.592966]],                 // 101 Maguey Ct, Suite 4
+  sp10: [[31.801937, -106.564937]],                 // 1580 Appaloosa Dr, Ste 320 (plus code RC2P+Q2)
+  sp12: [[31.795995, -106.558200]],                 // 1144 McNutt Rd
+  sp16: [[31.794982, -106.557690]],                 // 1155 McNutt Rd, Suites 106 & 107
+  sp18: [[31.804437, -106.567062]],                 // 245 Derby Rd (plus code RC3M+Q5)
+  sp20: [[31.794795, -106.559180]],                 // 1165 McNutt Rd, Units C4/C5
+  sp22: [[31.793812, -106.556312]],                 // 267 Anapra Rd (plus code QCVV+GF)
+  sp25: [[31.803176, -106.569746]],                 // 1920 Appaloosa Dr
+  sp26: [[31.795653, -106.554493]],                 // 875 McNutt Rd
+  sp27: [[31.796545, -106.570284]],                 // 1845 McNutt Rd
+  sp28: [[31.804895, -106.569111]],                 // 1979 Victory Ln, Suite 9
   // Chaparral
-  ch1:  [[32.017370, -106.409168]],                 // 308 McCombs Rd
-  ch3:  [[32.028674, -106.377320]],                 // 460 County Line Dr
-  ch2:  [[32.001995, -106.355110]],                 // 100 Archangel Way
-  ch4:  [[32.006769, -106.409071]],                 // 170 McCombs Rd
-  custom_1772670316123: [[32.001953, -106.358988]], // 1042 State Line Dr
-  ch7:  [[32.013069, -106.325277]],                 // 1245 Riley Way
-  ch6:  [[32.041017, -106.320734]],                 // 764 Angelina Blvd
-  ch8:  [[32.005732, -106.389910]],                 // 140 Schneberger Dr
-  ch10: [[32.001750, -106.338779]],                 // 101 Angelina Blvd
-  ch9:  [[32.017604, -106.377186]],                 // 305 S County Line Dr
+  ch1:  [[32.017911, -106.409475]],                 // 308 McCombs Rd
+  ch3:  [[32.031825, -106.377765]],                 // 460 S County Line Dr, Space F
+  ch2:  [[32.002243, -106.355451]],                 // 100 Archangel Way
+  ch4:  [[32.006769, -106.409071]],                 // 170 McCombs Rd (estimated; see note above)
+  custom_1772670316123: [[32.002321, -106.345681]], // 1042 State Line Dr (House of Flowers)
+  ch7:  [[32.012959, -106.324696]],                 // 1245 Riley Way
+  ch6:  [[32.042745, -106.307609]],                 // 764 Angelina Blvd, Suite E
+  ch8:  [[32.007923, -106.390484]],                 // 140 Schneberger Dr
+  ch10: [[32.001611, -106.408594]],                 // 100 McCombs Rd
+  ch5:  [[32.002011, -106.334836]],                 // 101 Stephanie Dr
+  ch9:  [[32.016831, -106.376839]],                 // 305 S County Line Dr
   // Santa Teresa
-  st3:  [[31.847954, -106.625255]],                 // 5325 McNutt Rd
-  st2:  [[31.856667, -106.636522]],                 // 5620 McNutt Rd
-  st4:  [[31.849360, -106.626712]],                 // 5300 McNutt Rd
+  st3:  [[31.848312, -106.626188]],                 // 5325 McNutt Rd (plus code R9XF+8G)
+  st2:  [[31.858852, -106.638824]],                 // 5620 McNutt Rd
+  st4:  [[31.849119, -106.624727]],                 // 5300 McNutt Rd, Suite 12
+  st1:  [[31.847539, -106.625439]],                 // 5305 McNutt Rd
   // Anthony
-  an1:  [[32.007270, -106.606488]],                 // 816 S Anthony Dr
-  an2:  [[32.004001, -106.606428]],                 // 401 Anthony Dr (Census: 401 S Anthony Dr)
-  an3:  [[32.003743, -106.605724]],                 // 103 Miller St
+  an1:  [[32.007323, -106.606153]],                 // 816 S Anthony Dr
+  an2:  [[32.002839, -106.607026]],                 // 401 Anthony Dr, Suite B
+  an3:  [[32.003845, -106.606574]],                 // 103 Miller St
+  an4:  [[32.020239, -106.585047]],                 // 1600 E O'Hara Rd, Building B
+  an5:  [[32.001064, -106.605883]],                 // 138 Anthony Dr
+  an6:  [[32.000935, -106.605883]],                 // 132 Anthony Dr (see note above)
 };
 
-// Starting points for "closest to", also from the Census geocoder.
+// Starting points for "closest to", from the U.S. Census Bureau geocoder.
 // labelEs is the name shown on the Spanish map page.
 window.MAP_START_POINTS = [
   { id: 'downtown', label: 'Downtown El Paso (City Hall)', labelEs: 'Centro de El Paso (Ayuntamiento)', at: [31.761282, -106.485250] }, // 300 N Campbell St
