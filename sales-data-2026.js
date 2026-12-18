@@ -1,4 +1,4 @@
-// Generated from the NM CCD monthly sales exports (through "July 2026.csv") —
+// Generated from the NM CCD monthly sales exports (through "October 2026.csv") —
 // standardized DBA names. Consumed by the home page Border Market Pulse
 // section: per-store records for 2026, plus whole-window monthly totals
 // for the trend chart and year-over-year comparison, plus detected
@@ -8,9 +8,13 @@
 // show a "just published" badge and to date the provenance note, instead
 // of anyone hand-editing month names into the markup.
 const dataRelease = {
-  latestMonth: "2026-07",
-  publishedOn: "2026-08-07",
-  addedMonths: ["2026-06", "2026-07"],
+  latestMonth: "2026-10",
+  publishedOn: "2026-12-18",
+  addedMonths: ["2026-08", "2026-09", "2026-10"],
+  // Shown under the pulse while the state is still collecting sales from
+  // its September 2026 tracking-system switch. Drop it once CCD says the
+  // transition uploads are complete.
+  note: "New Mexico switched sales-tracking systems in September 2026, and some shops have not uploaded all their sales from the switch yet. September and October totals may rise when the state updates them.",
   source: "New Mexico Cannabis Control Division monthly retailer reports"
 };
 
@@ -3304,6 +3308,1386 @@ const newSalesData2026 = [
     "medical": 8008.04,
     "city": "Sunland Park",
     "address": "1500 Appaloosa Dr Bldg A Ste 140"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "APOGEE THERAPEUTICS LLC - RETAIL",
+    "dba": "Apogee",
+    "total": 37984.08,
+    "adultUse": 36601.58,
+    "medical": 1382.5,
+    "city": "Sunland Park",
+    "address": "1769 Victory Ln"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "AREA 54 DISPENSARY LLC- ANGELINA BLVD RETAIL",
+    "dba": "Area 54",
+    "total": 30993.12,
+    "adultUse": 26603.3,
+    "medical": 4389.82,
+    "city": "Chaparral",
+    "address": "764 Angelina blvd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "ASTRO BUDS LLC - MCCOMBS RD RETAIL",
+    "dba": "Astro Buds Dispensary",
+    "total": 111926.46,
+    "adultUse": 106795.31,
+    "medical": 5131.15,
+    "city": "Chaparral",
+    "address": "308 McCombs Rd Spc 2"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "ASTRO BUDS LLC - APPALOOSA DRIVE CONSUMPTION / RETAIL",
+    "dba": "Astro Buds Dispensary & Lounge",
+    "total": 235958.91,
+    "adultUse": 223203.73,
+    "medical": 12755.18,
+    "city": "Sunland Park",
+    "address": "1650 Appaloosa Drive"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "DIABLO BUDS GROW 1 LLC - APPALOOSA STE 6",
+    "dba": "Black Sheep",
+    "total": 12586.95,
+    "adultUse": 12537.95,
+    "medical": 49.0,
+    "city": "Sunland Park",
+    "address": "1925 Appaloosa Ste 6"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "HEAVENLY SCENT - ANTHONY DR - RETAIL",
+    "dba": "Calidad Cannabis",
+    "total": 26803.88,
+    "adultUse": 24133.18,
+    "medical": 2670.7,
+    "city": "Anthony",
+    "address": "138 Anthony Dr."
+  },
+  {
+    "month": "2026-08",
+    "licensee": "BLUE WHALE SUNLAND - APPALOOSA ST RETAIL",
+    "dba": "Cookies",
+    "total": 729500.29,
+    "adultUse": 680315.42,
+    "medical": 49184.87,
+    "city": "Sunland Park",
+    "address": "1500 Appaloosa St Suite B"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "COUTH FARMS LLC - ANTHONY DR RETAIL",
+    "dba": "Couth",
+    "total": 12446.83,
+    "adultUse": 10861.94,
+    "medical": 1584.89,
+    "city": "Anthony",
+    "address": "132 Anthony Dr"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "CHADCOR HOLDINGS NM, LLC",
+    "dba": "Dark Matter",
+    "total": 750090.99,
+    "adultUse": 723018.74,
+    "medical": 27072.25,
+    "city": "Sunland Park",
+    "address": "1615 Appaloosa Dr"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "DISPENSARY NEAR ME SUNLAND PARK LLC- MCNUTT RETAIL/CONSUMPTION",
+    "dba": "Dispensary Near Me",
+    "total": 77881.77,
+    "adultUse": 71892.64,
+    "medical": 5989.13,
+    "city": "Sunland Park",
+    "address": "1290 McNutt Rd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "DISTRICT 2 LLC - RILEY WAY RETAILER",
+    "dba": "District 2",
+    "total": 10217.99,
+    "adultUse": 9221.04,
+    "medical": 996.95,
+    "city": "Chaparral",
+    "address": "1245 Riley Way"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "NEBRO 2 LLC-  FUTURITY DRIVE RETAIL",
+    "dba": "Elevation 3789",
+    "total": 59527.88,
+    "adultUse": 58021.38,
+    "medical": 1506.5,
+    "city": "Sunland Park",
+    "address": "1999 Futurity Drive"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "J AND J LOAN COMPANY- MCNUTT RETAIL",
+    "dba": "Empire Garden",
+    "total": 35066.74,
+    "adultUse": 34717.8,
+    "medical": 348.94,
+    "city": "Sunland Park",
+    "address": "1144 McNutt"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "VIREO HEALTH OF LC - APPALOOSA - RETAILER",
+    "dba": "Everest",
+    "total": 54478.46,
+    "adultUse": 51923.49,
+    "medical": 2554.97,
+    "city": "Sunland Park",
+    "address": "1580 Appaloosa Dr., Suite 320"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "VIREO OF SANTA FE - APPALOOSA - RETAIL",
+    "dba": "Everyday Weed",
+    "total": 86027.57,
+    "adultUse": 81097.72,
+    "medical": 4929.85,
+    "city": "Sunland Park",
+    "address": "1541 Appaloosa Dr., Unit 2"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "FIELDS OF DREAMS - SUNLAND PARK RETAIL",
+    "dba": "Field of Dreams",
+    "total": 1137141.31,
+    "adultUse": 1125125.41,
+    "medical": 12015.9,
+    "city": "Sunland Park",
+    "address": "159 Sunland Park Dr"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "GARDEN OF DREAMS CANNABIS LLC",
+    "dba": "Garden of Dreams",
+    "total": 37484.41,
+    "adultUse": 32793.77,
+    "medical": 4690.64,
+    "city": "Santa Teresa",
+    "address": "5300 Mcnutt Rd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "GREEN THERAPY DISPENSARY, LLC",
+    "dba": "Green Therapy",
+    "total": 633633.97,
+    "adultUse": 594958.97,
+    "medical": 38675.0,
+    "city": "Chaparral",
+    "address": "460 County Line Drive, Space F"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "NUVES LLC - RANCH ROAD RETAIL",
+    "dba": "Greens",
+    "total": 18993.53,
+    "adultUse": 18977.53,
+    "medical": 16.0,
+    "city": "Sunland Park",
+    "address": "101 Maguey Suite 4"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "GROTH INDUSTRIES LLC - SCHNEBERGER DR RETIAL",
+    "dba": "Groth",
+    "total": 39508.71,
+    "adultUse": 36718.48,
+    "medical": 2790.23,
+    "city": "Chaparral",
+    "address": "140 Schneberger Dr"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "HI LIFE DISPENSARY LLC - MCNUTT RD - RETAIL",
+    "dba": "Hi Life",
+    "total": 81031.24,
+    "adultUse": 68629.21,
+    "medical": 12402.03,
+    "city": "Santa Teresa",
+    "address": "5620 McNutt Rd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "STATELINE CANNABIS NM LLC - ARCH ANGEL WAY RETAILER/CONSUMPTION",
+    "dba": "High Valley Cannabis",
+    "total": 216114.46,
+    "adultUse": 212684.23,
+    "medical": 3430.23,
+    "city": "Chaparral",
+    "address": "100 Arch Angel Way"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "ELEVATED SOCIETY LLC/ RETAIL APPALOOSA DR",
+    "dba": "Hii Experience",
+    "total": 22204.87,
+    "adultUse": 21855.48,
+    "medical": 349.39,
+    "city": "Sunland Park",
+    "address": "1920 Appaloosa Dr"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "HOUSE OF FLOWERS ON THE BORDER LLC - RETAIL",
+    "dba": "House of Flowers",
+    "total": 110580.79,
+    "adultUse": 104425.71,
+    "medical": 6155.08,
+    "city": "Chapparal",
+    "address": "1042 State Line"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "SUNLAND MCNUTT GROUP LLC- MCNUTT RD RETAIL",
+    "dba": "Mango Cannabis",
+    "total": 1213770.25,
+    "adultUse": 1167069.66,
+    "medical": 46700.59,
+    "city": "Sunland Park",
+    "address": "1051 McNutt Rd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "MCMC - MILLER - RETAILER",
+    "dba": "Milla Cero",
+    "total": 20684.79,
+    "adultUse": 19171.34,
+    "medical": 1513.45,
+    "city": "Anthony",
+    "address": "103 Miller Street"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "NRG LYFT LLC",
+    "dba": "NRG LYFT",
+    "total": 8545.08,
+    "adultUse": 8460.08,
+    "medical": 85.0,
+    "city": "Sunland Park",
+    "address": "875 McNutt Rd."
+  },
+  {
+    "month": "2026-08",
+    "licensee": "OBI WAN CANNABIS LLC",
+    "dba": "Obi Wan Cannabis",
+    "total": 16386.1,
+    "adultUse": 15976.8,
+    "medical": 409.3,
+    "city": "Sunland Park",
+    "address": "2167 McNutt Rd suite A"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "OLD GODS CANNABIS INC/ RETAIL APPALOOSA UNIT7",
+    "dba": "Old Gods",
+    "total": 128885.69,
+    "adultUse": 125333.69,
+    "medical": 3552.0,
+    "city": "Sunland Park",
+    "address": "1541 Appaloosa Unit 7"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "PROHIBITION 37 - MCNUTT RD RETAIL",
+    "dba": "Prohibition 37",
+    "total": 97586.94,
+    "adultUse": 87039.61,
+    "medical": 10547.33,
+    "city": "Sunland Park",
+    "address": "871 McNutt Rd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "PSM LEGACY - MCCOMBS - RETAILER",
+    "dba": "PSM Legacy",
+    "total": 19852.54,
+    "adultUse": 19003.54,
+    "medical": 849.0,
+    "city": "Chaparral",
+    "address": "170 MCCOMBS DR"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "FRESHIES LLC/ RETAIL MCNUTT RD",
+    "dba": "Public Affair",
+    "total": 54959.11,
+    "adultUse": 50228.36,
+    "medical": 4730.75,
+    "city": "Santa Teresa",
+    "address": "5325 McNutt Rd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "R R HEMPIRE LLC - MCCOMBS RETAIL",
+    "dba": "Richy Rich",
+    "total": 23301.87,
+    "adultUse": 22856.43,
+    "medical": 445.44,
+    "city": "Chaparral",
+    "address": "100 Mccombs"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "RMC NM, INC - ANTHONY RETAIL",
+    "dba": "Rocky Mountain Cannabis",
+    "total": 49800.51,
+    "adultUse": 42208.38,
+    "medical": 7592.13,
+    "city": "Anthony",
+    "address": "816 Anthony Dr"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "SCORE 420 - MCNUTT RETAIL",
+    "dba": "Score 420",
+    "total": 25154.74,
+    "adultUse": 23194.01,
+    "medical": 1960.73,
+    "city": "Sunland Park",
+    "address": "2355 McNutt Road"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "SCORE 420 - APPALOOSA - RETAIL",
+    "dba": "Score 420 Appaloosa",
+    "total": 10204.84,
+    "adultUse": 9468.0,
+    "medical": 736.84,
+    "city": "Sunland Park",
+    "address": "1925 Appaloosa Dr"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "LEAFORO LLC- 5305 MCNUTT RETAIL",
+    "dba": "St. Canapa",
+    "total": 5721.24,
+    "adultUse": 5721.24,
+    "medical": 0.0,
+    "city": "Santa Teresa",
+    "address": "5305 McNutt Road"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "STATELINE CANNABIS NM LLC- STEPHANIE RETAIL",
+    "dba": "Stateline Cannabis",
+    "total": 43099.79,
+    "adultUse": 41312.63,
+    "medical": 1787.16,
+    "city": "Chaparral",
+    "address": "101 Stephanie"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "NEWBERRY FARMS LLC - MCNUTT RD. RETAIL",
+    "dba": "Sun City Grow Stand",
+    "total": 10117.96,
+    "adultUse": 9346.43,
+    "medical": 771.53,
+    "city": "Sunland Park",
+    "address": "1845 McNutt Rd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "SUNSHINE ESSENTIALS/ANAPRA RD RETAIL",
+    "dba": "Sunshine Essentials",
+    "total": 3604.86,
+    "adultUse": 3155.06,
+    "medical": 449.8,
+    "city": "Sunland Park",
+    "address": "267 Anapra Rd"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "TOKE IT UP DISPENSARY AND LOUNGE LLC- FUTURITY DRIVE RETAIL",
+    "dba": "Toke It Up",
+    "total": 23147.91,
+    "adultUse": 20927.83,
+    "medical": 2220.08,
+    "city": "Sunland Park",
+    "address": "1999 Futurity Drive"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "CHADCOR HOLDINGS NM- RETAIL",
+    "dba": "Top Crop",
+    "total": 242912.33,
+    "adultUse": 233329.62,
+    "medical": 9582.71,
+    "city": "Sunland Park",
+    "address": "1621 Appaloosa Dr"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "TOP OF THE 8TH LLC - ANTHONY DRIVE RETAIL",
+    "dba": "Top of the Eighth (401 Anthony Dr)",
+    "total": 62540.68,
+    "adultUse": 51669.04,
+    "medical": 10871.64,
+    "city": "Anthony",
+    "address": "401 Anthony Dr Ste B"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "NEW MEXICO TOP ORGANICS ULTRA HEALTH INC  SUNLAND PARK RETAIL",
+    "dba": "Ultra Health",
+    "total": 24473.88,
+    "adultUse": 19885.81,
+    "medical": 4588.07,
+    "city": "Sunland Park",
+    "address": "1155 McNutt Road"
+  },
+  {
+    "month": "2026-08",
+    "licensee": "URBAN WELLNESS - APPALOOSA DR RETAILER",
+    "dba": "Urban Wellness",
+    "total": 101165.77,
+    "adultUse": 93786.01,
+    "medical": 7379.76,
+    "city": "Sunland Park",
+    "address": "1500 Appaloosa Dr Bldg A Ste 140"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "APOGEE THERAPEUTICS LLC - 1769 VICTORY LN",
+    "dba": "Apogee",
+    "total": 37504.94,
+    "adultUse": 36239.63,
+    "medical": 1265.31,
+    "city": "Sunland Park",
+    "address": "1769 VICTORY LN"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "AREA 54 DISPENSARY LLC - 764 ANGELINA BLVD SUITE E",
+    "dba": "Area 54",
+    "total": 33579.12,
+    "adultUse": 29489.08,
+    "medical": 4090.04,
+    "city": "Chaparral",
+    "address": "764 ANGELINA BLVD SUITE E"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "ASTRO BUDS LLC - 308 MCCOMBS RD SPACE 2",
+    "dba": "Astro Buds Dispensary",
+    "total": 87105.48,
+    "adultUse": 83095.18,
+    "medical": 4010.3,
+    "city": "Chaparral",
+    "address": "308 MCCOMBS RD SPACE 2"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "ASTRO BUDS LLC - 1650 APPALOOSA DRIVE",
+    "dba": "Astro Buds Dispensary & Lounge",
+    "total": 194968.31,
+    "adultUse": 184116.11,
+    "medical": 10852.2,
+    "city": "Sunland Park",
+    "address": "1650 APPALOOSA DRIVE"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "DIABLO BUDS GROW 1, L.L.C - 1925 APPALOOSA SUITE 6",
+    "dba": "Black Sheep",
+    "total": 2585.97,
+    "adultUse": 2546.97,
+    "medical": 39.0,
+    "city": "Sunland Park",
+    "address": "1925 APPALOOSA SUITE 6"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "HEAVENLY SCENT, LLC - 138 ANTHONY DR.",
+    "dba": "Calidad Cannabis",
+    "total": 29354.54,
+    "adultUse": 27528.03,
+    "medical": 1826.51,
+    "city": "Anthony",
+    "address": "138 ANTHONY DR."
+  },
+  {
+    "month": "2026-09",
+    "licensee": "BLUE WHALE SUNLAND - 1500 APPALOOSA ST SUITE B",
+    "dba": "Cookies",
+    "total": 462350.58,
+    "adultUse": 431019.93,
+    "medical": 31330.65,
+    "city": "Sunland Park",
+    "address": "1500 APPALOOSA ST SUITE B"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "COUTH FARMS LLC - 132 ANTHONY DR",
+    "dba": "Couth",
+    "total": 10648.6,
+    "adultUse": 9574.97,
+    "medical": 1073.63,
+    "city": "Anthony",
+    "address": "132 ANTHONY DR"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "CHADCOR HOLDINGS NM, LLC - 1615 APPALOOSA DR",
+    "dba": "Dark Matter",
+    "total": 650216.62,
+    "adultUse": 632752.33,
+    "medical": 17464.29,
+    "city": "Sunland Park",
+    "address": "1615 APPALOOSA DR"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "DISPENSARY NEAR ME SUNLAND PARK LLC - 1290 MCNUTT RD",
+    "dba": "Dispensary Near Me",
+    "total": 46102.16,
+    "adultUse": 43247.15,
+    "medical": 2855.01,
+    "city": "Sunland Park",
+    "address": "1290 MCNUTT RD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "DISTRICT 2, LLC - 1245 RILEY WAY",
+    "dba": "District 2",
+    "total": 6230.11,
+    "adultUse": 5814.35,
+    "medical": 415.76,
+    "city": "Chaparral",
+    "address": "1245 RILEY WAY"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "NEBRO 2 LLC - 1999 FUTURITY DR",
+    "dba": "Elevation 3789",
+    "total": 56123.41,
+    "adultUse": 54938.7,
+    "medical": 1184.71,
+    "city": "Sunland Park",
+    "address": "1999 FUTURITY DR"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "J AND J LOAN COMPANY - 1144 MCNUTT",
+    "dba": "Empire Garden",
+    "total": 22664.04,
+    "adultUse": 22053.03,
+    "medical": 611.01,
+    "city": "Sunland Park",
+    "address": "1144 MCNUTT"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "VIREO HEALTH OF LAS CRUCES LLC - 1580 APPALOOSA DR., SUITE 320",
+    "dba": "Everest",
+    "total": 23025.48,
+    "adultUse": 22125.1,
+    "medical": 900.38,
+    "city": "Sunland Park",
+    "address": "1580 APPALOOSA DR., SUITE 320"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "VIREO HEALTH OF SANTA FE LLC - 1541 APPALOOSA DR., UNIT 2",
+    "dba": "Everyday Weed",
+    "total": 121482.38,
+    "adultUse": 115955.83,
+    "medical": 5526.55,
+    "city": "Sunland Park",
+    "address": "1541 APPALOOSA DR., UNIT 2"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "FIELDS OF DREAMS - 159 SUNLAND PARK",
+    "dba": "Field of Dreams",
+    "total": 795027.17,
+    "adultUse": 786872.39,
+    "medical": 8154.78,
+    "city": "Sunland Park",
+    "address": "159 SUNLAND PARK"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "GARDEN OF DREAMS CANNABIS LLC - 5300 MCNUTT RD, SUITE 12",
+    "dba": "Garden of Dreams",
+    "total": 29027.77,
+    "adultUse": 25212.48,
+    "medical": 3815.29,
+    "city": "Santa Teresa",
+    "address": "5300 MCNUTT RD, SUITE 12"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "GREEN THERAPY DISPENSARY, LLC - 460 S COUNTY LINE DR STE F",
+    "dba": "Green Therapy",
+    "total": 217320.81,
+    "adultUse": 204999.47,
+    "medical": 12321.34,
+    "city": "Chaparral",
+    "address": "460 S COUNTY LINE DR STE F"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "NUVES, LLC - 101 MAGUEY CT. SUITE 4",
+    "dba": "Greens",
+    "total": 10552.82,
+    "adultUse": 10471.76,
+    "medical": 81.06,
+    "city": "Sunland Park",
+    "address": "101 MAGUEY CT. SUITE 4"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "GROTH INDUSTRIES LLC - 140 SCHNEBERGER",
+    "dba": "Groth",
+    "total": 20351.6,
+    "adultUse": 19253.7,
+    "medical": 1097.9,
+    "city": "Chaparral",
+    "address": "140 SCHNEBERGER"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "HI LIFE DISPENSARY LLC - 5620 MCNUTT",
+    "dba": "Hi Life",
+    "total": 7838.55,
+    "adultUse": 5836.96,
+    "medical": 2001.59,
+    "city": "Santa Teresa",
+    "address": "5620 MCNUTT"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "STATELINE CANNABIS NM LLC - 100 ARCH ANGEL WAY",
+    "dba": "High Valley Cannabis",
+    "total": 186686.77,
+    "adultUse": 185618.66,
+    "medical": 1068.11,
+    "city": "Chaparral",
+    "address": "100 ARCH ANGEL WAY"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "ELEVATED SOCIETY LLC - 1920 APPALOOSA DR",
+    "dba": "Hii Experience",
+    "total": 29056.53,
+    "adultUse": 28694.25,
+    "medical": 362.28,
+    "city": "Sunland Park",
+    "address": "1920 APPALOOSA DR"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "HOUSE OF FLOWERS ON THE BORDER LLC - 1042 STATE LINE DRIVE",
+    "dba": "House of Flowers",
+    "total": 112725.85,
+    "adultUse": 108952.37,
+    "medical": 3773.48,
+    "city": "Chaparral",
+    "address": "1042 STATE LINE DRIVE"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "SUNLAND MCNUTT GROUP LLC - 1051 MCNUTT ROAD",
+    "dba": "Mango Cannabis",
+    "total": 961336.23,
+    "adultUse": 925609.38,
+    "medical": 35726.85,
+    "city": "Sunland Park",
+    "address": "1051 MCNUTT ROAD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "MCMC LLC - 103 MILLER STREET",
+    "dba": "Milla Cero",
+    "total": 19833.29,
+    "adultUse": 17703.44,
+    "medical": 2129.85,
+    "city": "Anthony",
+    "address": "103 MILLER STREET"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "NRG LYFT - 875 MCNUTT ROAD",
+    "dba": "NRG LYFT",
+    "total": 9001.86,
+    "adultUse": 8907.86,
+    "medical": 94.0,
+    "city": "Sunland Park",
+    "address": "875 MCNUTT ROAD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "OBI WAN CANNABIS LLC - 2167 MCNUTT RD",
+    "dba": "Obi Wan Cannabis",
+    "total": 12538.89,
+    "adultUse": 12512.89,
+    "medical": 26.0,
+    "city": "Sunland Park",
+    "address": "2167 MCNUTT RD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "OLD GOD'S CANNABIS INC - 1541 APPALOOSA UNIT 7",
+    "dba": "Old Gods",
+    "total": 87285.36,
+    "adultUse": 85944.45,
+    "medical": 1340.91,
+    "city": "Sunland Park",
+    "address": "1541 APPALOOSA UNIT 7"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "PROHIBITION 37 - 871 MCNUTT RD",
+    "dba": "Prohibition 37",
+    "total": 91445.63,
+    "adultUse": 81568.03,
+    "medical": 9877.6,
+    "city": "Sunland Park",
+    "address": "871 MCNUTT RD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "PSM LEGACY LLC - 170 MCCOMBS DR",
+    "dba": "PSM Legacy",
+    "total": 18567.63,
+    "adultUse": 17825.35,
+    "medical": 742.28,
+    "city": "Chaparral",
+    "address": "170 MCCOMBS DR"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "FRESHIES LLC - 5323 MC NUTT RD",
+    "dba": "Public Affair",
+    "total": 43195.32,
+    "adultUse": 39589.8,
+    "medical": 3605.52,
+    "city": "Santa Teresa",
+    "address": "5323 MC NUTT RD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "PURLIFE HOLDINGS LLC - 900 COUNTRY CLUB RD",
+    "dba": "PurLife",
+    "total": 9.0,
+    "adultUse": 9.0,
+    "medical": 0.0,
+    "city": "Santa Teresa",
+    "address": "900 COUNTRY CLUB RD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "RR HEMPIRE LLC - 100 MC COMBS",
+    "dba": "Richy Rich",
+    "total": 23287.99,
+    "adultUse": 22936.79,
+    "medical": 351.2,
+    "city": "Chaparral",
+    "address": "100 MC COMBS"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "RMC NM, INC. - 816 ANTHONY DRIVE",
+    "dba": "Rocky Mountain Cannabis",
+    "total": 49479.6,
+    "adultUse": 42475.88,
+    "medical": 7003.72,
+    "city": "Anthony",
+    "address": "816 ANTHONY DRIVE"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "SCORE 420 - 2355 MCNUTT ROAD",
+    "dba": "Score 420",
+    "total": 23050.75,
+    "adultUse": 21409.75,
+    "medical": 1641.0,
+    "city": "Sunland Park",
+    "address": "2355 MCNUTT ROAD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "SCORE 420 - 1925 APPALOOSA DR",
+    "dba": "Score 420 Appaloosa",
+    "total": 12814.42,
+    "adultUse": 12252.37,
+    "medical": 562.05,
+    "city": "Sunland Park",
+    "address": "1925 APPALOOSA DR"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "LEAFORO LLC - 5305 MCNUTT ROAD",
+    "dba": "St. Canapa",
+    "total": 4677.88,
+    "adultUse": 4677.88,
+    "medical": 0.0,
+    "city": "Santa Teresa",
+    "address": "5305 MCNUTT ROAD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "STATELINE CANNABIS NM LLC - 101 STEPHANIE",
+    "dba": "Stateline Cannabis",
+    "total": 19178.85,
+    "adultUse": 19054.15,
+    "medical": 124.7,
+    "city": "Chaparral",
+    "address": "101 STEPHANIE"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "NEWBERRY FARMS, LLC - 1845 MCNUTT RD",
+    "dba": "Sun City Grow Stand",
+    "total": 4829.52,
+    "adultUse": 4645.91,
+    "medical": 183.61,
+    "city": "Sunland Park",
+    "address": "1845 MCNUTT RD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "SUNSHINE ESSENTIALS - 267 ANAPRA RD",
+    "dba": "Sunshine Essentials",
+    "total": 1834.97,
+    "adultUse": 1413.67,
+    "medical": 421.3,
+    "city": "Sunland Park",
+    "address": "267 ANAPRA RD"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "TOKE IT UP DISPENSARY AND LOUNGE LLC - 1999 FUTURITY DRIVE",
+    "dba": "Toke It Up",
+    "total": 1927.29,
+    "adultUse": 1815.83,
+    "medical": 111.46,
+    "city": "Sunland Park",
+    "address": "1999 FUTURITY DRIVE"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "CHADCOR HOLDINGS NM, LLC - 1621 APPALOOSA DR",
+    "dba": "Top Crop",
+    "total": 209053.2,
+    "adultUse": 203285.82,
+    "medical": 5767.38,
+    "city": "Sunland Park",
+    "address": "1621 APPALOOSA DR"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "TOP OF THE 8TH LLC - 401 ANTHONY DR STE B",
+    "dba": "Top of the Eighth (401 Anthony Dr)",
+    "total": 30871.95,
+    "adultUse": 26356.02,
+    "medical": 4515.93,
+    "city": "Anthony",
+    "address": "401 ANTHONY DR STE B"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "TWISTED CANNABIS - 1979 VICTORY DR STE 9",
+    "dba": "Twisted Cannabis",
+    "total": 9799.46,
+    "adultUse": 9770.96,
+    "medical": 28.5,
+    "city": "Sunland Park",
+    "address": "1979 VICTORY DR STE 9"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "NEW MEXICO TOP ORGANICS ULTRA HEALTH INC - 1155 MCNUTT BUILDING II SUITE 106 & 107",
+    "dba": "Ultra Health",
+    "total": 23024.35,
+    "adultUse": 19285.36,
+    "medical": 3738.99,
+    "city": "Sunland Park",
+    "address": "1155 MCNUTT BUILDING II SUITE 106 & 107"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "URBAN WELLNESS - 1500 APPALOOSA DR. BUILDING A, STE 140",
+    "dba": "Urban Wellness",
+    "total": 117144.85,
+    "adultUse": 110503.23,
+    "medical": 6641.62,
+    "city": "Sunland Park",
+    "address": "1500 APPALOOSA DR. BUILDING A, STE 140"
+  },
+  {
+    "month": "2026-09",
+    "licensee": "WAX HOUSE LLC - 1165 MCNUTT ROAD SUITE C4",
+    "dba": "Wax House",
+    "total": 1607.13,
+    "adultUse": 1420.07,
+    "medical": 187.06,
+    "city": "Sunland Park",
+    "address": "1165 MCNUTT ROAD SUITE C4"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "APOGEE THERAPEUTICS LLC - 1769 VICTORY LN",
+    "dba": "Apogee",
+    "total": 48024.22,
+    "adultUse": 46343.33,
+    "medical": 1680.89,
+    "city": "Sunland Park",
+    "address": "1769 VICTORY LN"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "AREA 54 DISPENSARY LLC - 764 ANGELINA BLVD SUITE E",
+    "dba": "Area 54",
+    "total": 37504.29,
+    "adultUse": 34338.94,
+    "medical": 3165.35,
+    "city": "Chaparral",
+    "address": "764 ANGELINA BLVD SUITE E"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "ASTRO BUDS LLC - 308 MCCOMBS RD SPACE 2",
+    "dba": "Astro Buds Dispensary",
+    "total": 98316.91,
+    "adultUse": 94498.72,
+    "medical": 3818.19,
+    "city": "Chaparral",
+    "address": "308 MCCOMBS RD SPACE 2"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "ASTRO BUDS LLC - 1650 APPALOOSA DRIVE",
+    "dba": "Astro Buds Dispensary & Lounge",
+    "total": 207421.76,
+    "adultUse": 195282.0,
+    "medical": 12139.76,
+    "city": "Sunland Park",
+    "address": "1650 APPALOOSA DRIVE"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "DIABLO BUDS GROW 1, L.L.C - 1925 APPALOOSA SUITE 6",
+    "dba": "Black Sheep",
+    "total": 5120.57,
+    "adultUse": 5039.57,
+    "medical": 81.0,
+    "city": "Sunland Park",
+    "address": "1925 APPALOOSA SUITE 6"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "HEAVENLY SCENT, LLC - 138 ANTHONY DR.",
+    "dba": "Calidad Cannabis",
+    "total": 42368.82,
+    "adultUse": 38943.8,
+    "medical": 3425.02,
+    "city": "Anthony",
+    "address": "138 ANTHONY DR."
+  },
+  {
+    "month": "2026-10",
+    "licensee": "BLUE WHALE SUNLAND - 1500 APPALOOSA ST SUITE B",
+    "dba": "Cookies",
+    "total": 522738.22,
+    "adultUse": 489593.37,
+    "medical": 33144.85,
+    "city": "Sunland Park",
+    "address": "1500 APPALOOSA ST SUITE B"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "COUTH FARMS LLC - 132 ANTHONY DR",
+    "dba": "Couth",
+    "total": 19422.8,
+    "adultUse": 18152.82,
+    "medical": 1269.98,
+    "city": "Anthony",
+    "address": "132 ANTHONY DR"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "CHADCOR HOLDINGS NM, LLC - 1615 APPALOOSA DR",
+    "dba": "Dark Matter",
+    "total": 744377.12,
+    "adultUse": 720706.24,
+    "medical": 23670.88,
+    "city": "Sunland Park",
+    "address": "1615 APPALOOSA DR"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "DISPENSARY NEAR ME SUNLAND PARK LLC - 1290 MCNUTT RD",
+    "dba": "Dispensary Near Me",
+    "total": 71798.06,
+    "adultUse": 67878.36,
+    "medical": 3919.7,
+    "city": "Sunland Park",
+    "address": "1290 MCNUTT RD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "DISTRICT 2, LLC - 1245 RILEY WAY",
+    "dba": "District 2",
+    "total": 17768.24,
+    "adultUse": 15706.63,
+    "medical": 2061.61,
+    "city": "Chaparral",
+    "address": "1245 RILEY WAY"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "NEBRO 2 LLC - 1999 FUTURITY DR",
+    "dba": "Elevation 3789",
+    "total": 48288.16,
+    "adultUse": 47341.81,
+    "medical": 946.35,
+    "city": "Sunland Park",
+    "address": "1999 FUTURITY DR"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "J AND J LOAN COMPANY - 1144 MCNUTT",
+    "dba": "Empire Garden",
+    "total": 30445.38,
+    "adultUse": 30149.58,
+    "medical": 295.8,
+    "city": "Sunland Park",
+    "address": "1144 MCNUTT"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "VIREO HEALTH OF SANTA FE LLC - 1541 APPALOOSA DR., UNIT 2",
+    "dba": "Everyday Weed",
+    "total": 151196.95,
+    "adultUse": 145756.63,
+    "medical": 5440.32,
+    "city": "Sunland Park",
+    "address": "1541 APPALOOSA DR., UNIT 2"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "FIELDS OF DREAMS - 159 SUNLAND PARK",
+    "dba": "Field of Dreams",
+    "total": 1167999.9,
+    "adultUse": 1156476.11,
+    "medical": 11523.79,
+    "city": "Sunland Park",
+    "address": "159 SUNLAND PARK"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "GARDEN OF DREAMS CANNABIS LLC - 5300 MCNUTT RD, SUITE 12",
+    "dba": "Garden of Dreams",
+    "total": 37689.06,
+    "adultUse": 34570.47,
+    "medical": 3118.59,
+    "city": "Santa Teresa",
+    "address": "5300 MCNUTT RD, SUITE 12"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "GREEN THERAPY DISPENSARY, LLC - 460 S COUNTY LINE DR STE F",
+    "dba": "Green Therapy",
+    "total": 204223.17,
+    "adultUse": 193144.63,
+    "medical": 11078.54,
+    "city": "Chaparral",
+    "address": "460 S COUNTY LINE DR STE F"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "NUVES, LLC - 101 MAGUEY CT. SUITE 4",
+    "dba": "Greens",
+    "total": 14286.67,
+    "adultUse": 14075.51,
+    "medical": 211.16,
+    "city": "Sunland Park",
+    "address": "101 MAGUEY CT. SUITE 4"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "GROTH INDUSTRIES LLC - 140 SCHNEBERGER",
+    "dba": "Groth",
+    "total": 39194.31,
+    "adultUse": 36357.23,
+    "medical": 2837.08,
+    "city": "Chaparral",
+    "address": "140 SCHNEBERGER"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "HI LIFE DISPENSARY LLC - 5620 MCNUTT",
+    "dba": "Hi Life",
+    "total": 134.4,
+    "adultUse": 134.4,
+    "medical": 0.0,
+    "city": "Santa Teresa",
+    "address": "5620 MCNUTT"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "STATELINE CANNABIS NM LLC - 100 ARCH ANGEL WAY",
+    "dba": "High Valley Cannabis",
+    "total": 191278.28,
+    "adultUse": 188536.93,
+    "medical": 2741.35,
+    "city": "Chaparral",
+    "address": "100 ARCH ANGEL WAY"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "ELEVATED SOCIETY LLC - 1920 APPALOOSA DR",
+    "dba": "Hii Experience",
+    "total": 33950.38,
+    "adultUse": 32825.21,
+    "medical": 1125.17,
+    "city": "Sunland Park",
+    "address": "1920 APPALOOSA DR"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "HOUSE OF FLOWERS ON THE BORDER LLC - 1042 STATE LINE DRIVE",
+    "dba": "House of Flowers",
+    "total": 125673.91,
+    "adultUse": 120720.32,
+    "medical": 4953.59,
+    "city": "Chaparral",
+    "address": "1042 STATE LINE DRIVE"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "SUNLAND MCNUTT GROUP LLC - 1051 MCNUTT ROAD",
+    "dba": "Mango Cannabis",
+    "total": 969960.86,
+    "adultUse": 937841.81,
+    "medical": 32119.05,
+    "city": "Sunland Park",
+    "address": "1051 MCNUTT ROAD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "MCMC LLC - 103 MILLER STREET",
+    "dba": "Milla Cero",
+    "total": 27876.57,
+    "adultUse": 25473.89,
+    "medical": 2402.68,
+    "city": "Anthony",
+    "address": "103 MILLER STREET"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "NRG LYFT - 875 MCNUTT ROAD",
+    "dba": "NRG LYFT",
+    "total": 8465.2,
+    "adultUse": 8432.8,
+    "medical": 32.4,
+    "city": "Sunland Park",
+    "address": "875 MCNUTT ROAD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "OBI WAN CANNABIS LLC - 2167 MCNUTT RD",
+    "dba": "Obi Wan Cannabis",
+    "total": 24013.51,
+    "adultUse": 23957.51,
+    "medical": 56.0,
+    "city": "Sunland Park",
+    "address": "2167 MCNUTT RD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "OLD GOD'S CANNABIS INC - 1541 APPALOOSA UNIT 7",
+    "dba": "Old Gods",
+    "total": 102130.37,
+    "adultUse": 101024.81,
+    "medical": 1105.56,
+    "city": "Sunland Park",
+    "address": "1541 APPALOOSA UNIT 7"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "PROHIBITION 37 - 871 MCNUTT RD",
+    "dba": "Prohibition 37",
+    "total": 88466.38,
+    "adultUse": 80517.7,
+    "medical": 7948.68,
+    "city": "Sunland Park",
+    "address": "871 MCNUTT RD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "PSM LEGACY LLC - 170 MCCOMBS DR",
+    "dba": "PSM Legacy",
+    "total": 15365.84,
+    "adultUse": 15070.13,
+    "medical": 295.71,
+    "city": "Chaparral",
+    "address": "170 MCCOMBS DR"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "FRESHIES LLC - 5323 MC NUTT RD",
+    "dba": "Public Affair",
+    "total": 45729.37,
+    "adultUse": 42071.54,
+    "medical": 3657.83,
+    "city": "Santa Teresa",
+    "address": "5323 MC NUTT RD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "RR HEMPIRE LLC - 100 MC COMBS",
+    "dba": "Richy Rich",
+    "total": 37915.1,
+    "adultUse": 37148.62,
+    "medical": 766.48,
+    "city": "Chaparral",
+    "address": "100 MC COMBS"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "RMC NM, INC. - 816 ANTHONY DRIVE",
+    "dba": "Rocky Mountain Cannabis",
+    "total": 1037.94,
+    "adultUse": 600.35,
+    "medical": 437.59,
+    "city": "Anthony",
+    "address": "816 ANTHONY DRIVE"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "SCORE 420 - 2355 MCNUTT ROAD",
+    "dba": "Score 420",
+    "total": 25526.72,
+    "adultUse": 24139.0,
+    "medical": 1387.72,
+    "city": "Sunland Park",
+    "address": "2355 MCNUTT ROAD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "SCORE 420 - 1925 APPALOOSA DR",
+    "dba": "Score 420 Appaloosa",
+    "total": 13809.27,
+    "adultUse": 13395.29,
+    "medical": 413.98,
+    "city": "Sunland Park",
+    "address": "1925 APPALOOSA DR"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "LEAFORO LLC - 5305 MCNUTT ROAD",
+    "dba": "St. Canapa",
+    "total": 3805.97,
+    "adultUse": 3757.91,
+    "medical": 48.06,
+    "city": "Santa Teresa",
+    "address": "5305 MCNUTT ROAD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "STATELINE CANNABIS NM LLC - 101 STEPHANIE",
+    "dba": "Stateline Cannabis",
+    "total": 40844.56,
+    "adultUse": 40104.77,
+    "medical": 739.79,
+    "city": "Chaparral",
+    "address": "101 STEPHANIE"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "NEWBERRY FARMS, LLC - 1845 MCNUTT RD",
+    "dba": "Sun City Grow Stand",
+    "total": 9474.61,
+    "adultUse": 8922.15,
+    "medical": 552.46,
+    "city": "Sunland Park",
+    "address": "1845 MCNUTT RD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "SUNSHINE ESSENTIALS - 267 ANAPRA RD",
+    "dba": "Sunshine Essentials",
+    "total": 1680.86,
+    "adultUse": 1289.98,
+    "medical": 390.88,
+    "city": "Sunland Park",
+    "address": "267 ANAPRA RD"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "CHADCOR HOLDINGS NM, LLC - 1621 APPALOOSA DR",
+    "dba": "Top Crop",
+    "total": 251503.63,
+    "adultUse": 242326.48,
+    "medical": 9177.15,
+    "city": "Sunland Park",
+    "address": "1621 APPALOOSA DR"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "TOP OF THE 8TH LLC - 401 ANTHONY DR STE B",
+    "dba": "Top of the Eighth (401 Anthony Dr)",
+    "total": 68726.44,
+    "adultUse": 58719.23,
+    "medical": 10007.21,
+    "city": "Anthony",
+    "address": "401 ANTHONY DR STE B"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "TWISTED CANNABIS - 1979 VICTORY DR STE 9",
+    "dba": "Twisted Cannabis",
+    "total": 14308.63,
+    "adultUse": 14308.63,
+    "medical": 0.0,
+    "city": "Sunland Park",
+    "address": "1979 VICTORY DR STE 9"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "NEW MEXICO TOP ORGANICS ULTRA HEALTH INC - 1155 MCNUTT BUILDING II SUITE 106 & 107",
+    "dba": "Ultra Health",
+    "total": 21559.89,
+    "adultUse": 17795.12,
+    "medical": 3764.77,
+    "city": "Sunland Park",
+    "address": "1155 MCNUTT BUILDING II SUITE 106 & 107"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "URBAN WELLNESS - 1500 APPALOOSA DR. BUILDING A, STE 140",
+    "dba": "Urban Wellness",
+    "total": 123493.23,
+    "adultUse": 114874.91,
+    "medical": 8618.32,
+    "city": "Sunland Park",
+    "address": "1500 APPALOOSA DR. BUILDING A, STE 140"
+  },
+  {
+    "month": "2026-10",
+    "licensee": "WAX HOUSE LLC - 1165 MCNUTT ROAD SUITE C4",
+    "dba": "Wax House",
+    "total": 15036.76,
+    "adultUse": 14047.99,
+    "medical": 988.77,
+    "city": "Sunland Park",
+    "address": "1165 MCNUTT ROAD SUITE C4"
   }
 ];
 const salesTotalsByMonth = [
@@ -3401,9 +4785,31 @@ const salesTotalsByMonth = [
     "month": "2026-07",
     "total": 7338513.66,
     "locations": 46
+  },
+  {
+    "month": "2026-08",
+    "total": 6754102.09,
+    "locations": 45
+  },
+  {
+    "month": "2026-09",
+    "total": 4968325.03,
+    "locations": 48
+  },
+  {
+    "month": "2026-10",
+    "total": 5769953.29,
+    "locations": 45
   }
 ];
 const brandTransitions = [
+  {
+    "month": "2026-09",
+    "city": "Sunland Park",
+    "from": "Round House Reserve",
+    "to": "Wax House",
+    "address": "1165 McNutt Rd"
+  },
   {
     "month": "2026-06",
     "city": "Chaparral",
