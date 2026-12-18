@@ -17,6 +17,9 @@
         marked hasConsumption in dispensaries.js. Its cards are written
         into the page, so when a shop opens or closes a lounge, copy or
         remove a card there too.
+     6. The town table on the dispensary map (and its Spanish twin)
+        gives each town's count of open shops in dispensaries.js, so
+        adding, removing or closing a shop means updating that table.
    ═══════════════════════════════════════════════════════════════════ */
 
 import { readFileSync } from 'node:fs';
@@ -91,6 +94,17 @@ for (const page of ['consumption-lounges.html', 'es/salones-de-consumo.html']) {
     if (!onPage.has(d.id)) fail.push(`${page}: ${d.name} (${d.id}) has a lounge but no card in #lounge-list`);
   for (const id of onPage)
     if (!lounges.some((d) => d.id === id)) fail.push(`${page}: card "${id}" is not a shop with hasConsumption`);
+}
+
+// ── 6. map page town table ─────────────────────────────────────────
+for (const page of ['dispensary-map.html', 'es/mapa-de-dispensarios.html']) {
+  const table = (readFileSync(page, 'utf8').split('id="towns-title"')[1] || '').split('</table>')[0];
+  const rows = [...table.matchAll(/<tr><td>([^<]+)<\/td><td>(\d+)<\/td>/g)];
+  if (rows.length !== 4) fail.push(`${page}: town table not found`);
+  for (const [, town, n] of rows) {
+    const open = w.DISPENSARIES.filter((d) => d.city === town && !d.closed).length;
+    if (Number(n) !== open) fail.push(`${page}: town table says ${n} open shops in ${town}, dispensaries.js has ${open}`);
+  }
 }
 
 if (fail.length) {
