@@ -752,6 +752,135 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
   .card-actions { flex-direction: column; }
   .card-actions a { width: 100%; text-align: center; justify-content: center; }
 }
+
+/* ── Directory: list beside a map ──────────────────────────
+   The directory used to be 50 tall cards. It is now a compact list
+   with a map beside it on wide screens, and a List / Map switch on
+   phones. Colors come from the shared brand tokens. */
+
+.dir-towns { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; margin-bottom: 1.25rem; }
+.dir-towns::-webkit-scrollbar { display: none; }
+.dir-town-tab {
+  flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  padding: 9px 16px; border-radius: 16px; cursor: pointer; text-align: left;
+  background: rgba(255, 255, 255, 0.75); border: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10));
+  color: var(--gb-ink-900); font: 700 14px/1.2 'Inter', system-ui, sans-serif;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.dir-town-tab small { font-weight: 500; font-size: 11px; color: var(--gb-ink-300); }
+.dir-town-tab:hover { border-color: var(--gb-green-400); }
+.dir-town-tab[aria-pressed="true"] { background: var(--gb-green-700); border-color: var(--gb-green-700); color: var(--gb-cream-100); }
+.dir-town-tab[aria-pressed="true"] small { color: var(--gb-green-200); }
+
+.dir-view-toggle { display: none; gap: 6px; margin-bottom: 12px; }
+.dir-view-toggle button {
+  flex: 1; padding: 10px 14px; border-radius: 14px; cursor: pointer;
+  font: 700 14px 'Inter', system-ui, sans-serif; color: var(--gb-ink-900);
+  background: rgba(255, 255, 255, 0.75); border: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10));
+}
+.dir-view-toggle button[aria-pressed="true"] { background: var(--gb-green-700); border-color: var(--gb-green-700); color: var(--gb-cream-100); }
+
+.dir-split { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 16px; height: min(720px, calc(100vh - 120px)); min-height: 520px; }
+.dir-list-pane, .dir-map-pane {
+  background: rgba(255, 255, 255, 0.88); border: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10));
+  border-radius: 24px; overflow: hidden; box-shadow: 0 8px 30px rgba(45, 48, 20, 0.08);
+}
+.dir-list-pane { overflow-y: auto; overscroll-behavior: contain; }
+.dir-map-pane { position: relative; display: flex; flex-direction: column; }
+#dir-map { flex: 1; min-height: 0; background: var(--gb-cream-100); }
+.dir-map-note { margin: 0; padding: 8px 14px; font-size: 12px; color: var(--gb-ink-300); border-top: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10)); }
+.dir-map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--gb-ink-300); pointer-events: none; }
+
+.dir-town {
+  position: sticky; top: 0; z-index: 3; padding: 10px 16px;
+  background: var(--gb-cream-50); border-bottom: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10));
+}
+.dir-town h3 { margin: 0; font: 700 1.05rem/1.2 'Fraunces', Georgia, serif; color: var(--gb-ink-900); }
+.dir-town p { margin: 2px 0 0; font-size: 11px; color: var(--gb-ink-300); }
+
+.dir-row {
+  display: flex; gap: 12px; padding: 14px 16px; cursor: pointer;
+  border-bottom: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10));
+  transition: background 0.15s ease;
+}
+.dir-row:hover { background: var(--gb-green-50); }
+.dir-row.is-active { background: var(--gb-green-50); box-shadow: inset 4px 0 0 var(--gb-green-500); }
+.dir-row.is-sponsor { background: var(--gb-cream-100); box-shadow: inset 4px 0 0 var(--gb-cream-600); }
+.dir-ico {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gb-cream-100); border: 1px solid var(--gb-cream-300);
+}
+.dir-body { min-width: 0; flex: 1; }
+.dir-name { margin: 0; font: 700 1.05rem/1.25 'Fraunces', Georgia, serif; color: var(--gb-ink-900); }
+.dir-name a { color: inherit; text-decoration: none; }
+.dir-name a:hover { color: var(--gb-green-600); text-decoration: underline; }
+.dir-flag {
+  display: inline-block; margin-left: 6px; vertical-align: 2px; padding: 2px 7px; border-radius: 999px;
+  font: 700 10px/1.4 'Inter', system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--gb-green-100); color: var(--gb-green-800);
+}
+.dir-flag.is-sponsor { background: var(--gb-cream-300); color: var(--gb-cream-900, #34300f); }
+.dir-meta { margin-top: 3px; font-size: 12px; color: var(--gb-ink-300); line-height: 1.4; }
+.dir-meta .dir-stars { color: var(--gb-green-700); font-weight: 700; }
+.dir-meta a { color: inherit; text-decoration: none; }
+.dir-meta a:hover { color: var(--gb-green-600); text-decoration: underline; }
+.dir-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.dir-tags .tag-pill { font-size: 10px; padding: 3px 8px; min-height: 0; background: var(--gb-green-50); color: var(--gb-green-800); border: 1px solid var(--gb-green-100); }
+.dir-tags .sales-rank-pill { margin-left: 0; color: var(--gb-cream-700); background: var(--gb-cream-100); border-color: var(--gb-cream-300); }
+.dir-tags .formerly-pill { margin-left: 0; }
+.dir-row .card-trend { margin: 7px 0 0; padding: 4px 8px; border-radius: 10px; }
+.dir-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 10px; }
+.dir-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 34px; padding: 6px 10px; border-radius: 10px; cursor: pointer;
+  font: 700 12px 'Inter', system-ui, sans-serif; text-decoration: none; white-space: nowrap;
+  background: #ffffff; color: var(--gb-ink-900); border: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10));
+}
+.dir-btn:hover { border-color: var(--gb-green-400); color: var(--gb-green-700); }
+.dir-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+.dir-btn.is-primary { background: var(--gb-green-700); border-color: var(--gb-green-700); color: var(--gb-cream-100); }
+.dir-btn.is-primary:hover { background: var(--gb-green-800); color: var(--gb-cream-100); }
+.dir-btn.is-claim { margin-left: auto; padding: 6px 2px; border-color: transparent; background: transparent; color: var(--gb-green-700); text-decoration: underline; text-underline-offset: 3px; }
+.dir-btn.is-claim:hover { border-color: transparent; color: var(--gb-green-600); }
+.dir-btn.is-icon { padding: 6px 7px; }
+
+.dir-slot { display: flex; gap: 12px; padding: 14px 16px; background: var(--gb-cream-100); border-bottom: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10)); }
+.dir-slot .dir-ico { background: #ffffff; }
+.dir-slot p { margin: 2px 0 0; font-size: 12px; color: var(--gb-ink-500); }
+.dir-slot a { color: var(--gb-green-700); font-weight: 700; }
+
+.dir-more { display: none; width: 100%; padding: 12px 16px; cursor: pointer; border: 0; border-bottom: 1px solid var(--lg-line, rgba(28, 42, 1, 0.10)); background: var(--gb-green-50); color: var(--gb-green-800); font: 700 13px 'Inter', system-ui, sans-serif; }
+
+/* Map pins */
+.dir-pin {
+  width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--gb-green-600); border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(45, 48, 20, 0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.dir-pin span { transform: rotate(45deg); font-size: 14px; line-height: 1; }
+.dir-pin.is-top { background: var(--gb-green-800); }
+.dir-pin.is-sponsor { background: var(--gb-cream-600); width: 36px; height: 36px; }
+.dir-pin.is-active { background: var(--gb-green-500); width: 38px; height: 38px; }
+.dir-pop { font: 13px/1.4 'Inter', system-ui, sans-serif; color: var(--gb-ink-900); min-width: 180px; }
+.dir-pop b { font: 700 15px 'Fraunces', Georgia, serif; display: block; margin-bottom: 2px; }
+.dir-pop .dir-acts { margin-top: 8px; }
+.leaflet-container .dir-pop a.dir-btn { color: var(--gb-ink-900); }
+.leaflet-container .dir-pop a.dir-btn.is-primary { color: var(--gb-cream-100); }
+
+@media (max-width: 1023px) {
+  .dir-view-toggle { display: flex; }
+  .dir-split { display: block; height: auto; min-height: 0; }
+  .dir-list-pane { overflow: visible; }
+  .dir-map-pane { display: none; height: 68vh; min-height: 380px; }
+  .dir-split.show-map .dir-list-pane { display: none; }
+  .dir-split.show-map .dir-map-pane { display: flex; }
+  .dir-town { top: 0; position: static; }
+  .dir-row.is-extra { display: none; }
+  .dir-group.is-open .dir-row.is-extra { display: flex; }
+  .dir-more { display: block; }
+  .dir-group.is-open .dir-more { display: none; }
+}
   </style>
 
   <!-- Liquid Glass design system (must load after the inline styles above) -->
@@ -1035,23 +1164,26 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
       <a href="/el-paso-cannabis.html" class="text-emerald-400 hover:text-emerald-300 underline">Read the full cannabis near El Paso guide →</a>
     </p>
     <div class="flex flex-wrap justify-center gap-2">
-      <a href="/dispensaries/" class="tag-pill bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all">All 50 dispensaries</a>
-      <a href="/dispensaries/#sunland-park" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Sunland Park (24) · ~15 min</a>
-      <a href="/dispensaries/#chaparral" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Chaparral (11) · ~30 min</a>
-      <a href="/dispensaries/#santa-teresa" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Santa Teresa (4) · ~20 min</a>
-      <a href="/dispensaries/#anthony" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Anthony (4) · ~25 min</a>
+      <a href="/dispensaries/" class="tag-pill bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all">All <span data-town-count="All">50</span> dispensaries</a>
+      <a href="/dispensaries/#sunland-park" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Sunland Park (<span data-town-count="Sunland Park">29</span>) · ~15 min</a>
+      <a href="/dispensaries/#chaparral" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Chaparral (<span data-town-count="Chaparral">11</span>) · ~30 min</a>
+      <a href="/dispensaries/#santa-teresa" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Santa Teresa (<span data-town-count="Santa Teresa">4</span>) · ~20 min</a>
+      <a href="/dispensaries/#anthony" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Anthony (<span data-town-count="Anthony">6</span>) · ~25 min</a>
     </div>
   </div>
 
   <!-- Directory -->
   <div id="dispensary-dir">
 
-  <!-- Quick-jump regions -->
-  <div class="flex flex-wrap justify-center gap-2 mb-8">
-    <a href="#region-sunland"   class="tag-pill bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> Sunland Park</a>
-    <a href="#region-chaparral" class="tag-pill bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-all"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> Chaparral</a>
-    <a href="#region-st"        class="tag-pill bg-violet-500/15 text-violet-400 border border-violet-500/30 hover:bg-violet-500/25 transition-all"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> Santa Teresa</a>
-    <a href="#region-anthony"   class="tag-pill bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-all"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> Anthony</a>
+  <!-- Town tabs: one tap narrows the list and the map to a town.
+       They drive the same filter as the town dropdown below; counts
+       are filled from the data so they can't go stale. -->
+  <div class="dir-towns" role="group" aria-label="Choose a town">
+    <button type="button" class="dir-town-tab" data-town="All" aria-pressed="true">All towns <small><span data-town-count="All">50</span> shops</small></button>
+    <button type="button" class="dir-town-tab" data-town="Sunland Park" aria-pressed="false">Sunland Park <small><span data-town-count="Sunland Park">29</span> · ~15 min</small></button>
+    <button type="button" class="dir-town-tab" data-town="Chaparral" aria-pressed="false">Chaparral <small><span data-town-count="Chaparral">11</span> · ~30 min</small></button>
+    <button type="button" class="dir-town-tab" data-town="Santa Teresa" aria-pressed="false">Santa Teresa <small><span data-town-count="Santa Teresa">4</span> · ~20 min</small></button>
+    <button type="button" class="dir-town-tab" data-town="Anthony" aria-pressed="false">Anthony <small><span data-town-count="Anthony">6</span> · ~25 min</small></button>
   </div>
 
   <!-- ── BORDER NOTICE ──────────────────────────────
@@ -1141,9 +1273,24 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
     <button onclick="gbReset()" class="text-sm font-bold text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 px-6 py-2.5 rounded-xl border border-emerald-500/20">Clear filters</button>
   </div>
 
-    <!-- ── CARD GRID ──────────────────────────────────── -->
-  <!-- Set to exactly 2 columns on desktop to widen cards and prevent text squishing/stretching -->
-  <div id="gb-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"></div>
+    <!-- ── LIST + MAP ─────────────────────────────────
+       A compact list beside a map on wide screens. On phones the two
+       share the space, with a List / Map switch. The list keeps the
+       id gb-grid so the sales badges and detail buttons still find it. -->
+  <div class="dir-view-toggle" role="group" aria-label="Show the list or the map">
+    <button type="button" data-view="list" aria-pressed="true">☰ List</button>
+    <button type="button" data-view="map" aria-pressed="false">📍 Map</button>
+  </div>
+  <div id="dir-split" class="dir-split">
+    <div class="dir-list-pane" id="dir-list-pane">
+      <div id="gb-grid" class="dir-list"></div>
+    </div>
+    <div class="dir-map-pane">
+      <div id="dir-map" role="region" aria-label="Map of the dispensaries in the list"></div>
+      <div class="dir-map-loading" id="dir-map-loading">Loading the map…</div>
+      <p class="dir-map-note" id="dir-map-note"></p>
+    </div>
+  </div>
 
   <!-- ── MARKET PULSE ────────────────────────────────── -->
   <section id="market-pulse" class="mt-20" hidden>
@@ -1257,6 +1404,8 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 
 <script src="/data/dispensaries.js"></script>
 <script src="/data/shop-sales-links.js?v=3d7f4737"></script>
+<script src="/data/shop-locations.js"></script>
+<script src="/data/sponsors.js"></script>
 <script>
 (function(){
 
@@ -1481,179 +1630,101 @@ function profileUrl(d) {
 }
 
 /* ══════════════════════════════════════════════════════════
-   CARD TEMPLATE
+   LIST ROW
+   One compact row per shop. The name links to the shop's own page;
+   Details opens the same page or the detail modal, as the old cards
+   did; Claim keeps the free claim form one tap away.
    ══════════════════════════════════════════════════════════ */
-function card(d) {
-  const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name+' '+d.address+' '+d.city+' NM')}`;
-  const tagBg = d.tagColor === 'gold'    ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
-              : d.tagColor === 'green'   ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-              :                            'bg-white/10 text-gray-300 border-white/20';
-  const badgeHtml = d.badge
-    ? `<div class="ribbon ${d.tagColor === 'gold' ? 'bg-amber-500/90' : d.tagColor === 'green' ? 'bg-emerald-600/90' : 'bg-slate-700/90'}">${d.badge}</div>`
-    : '';
-  const featBorder = d.featured ? 'border-emerald-500/40 ring-[3px] ring-emerald-400/20 shadow-[0_8px_30px_rgba(85,130,3,0.28)]' : 'border-white/10 hover:border-white/25';
-  
-  // Adjusted button classes for flex-1 sharing to prevent squishing out of bounds
-  const detailsLinks = LEGACY_PROFILES;
-  const detailsBtn = detailsLinks[d.id]
-    ? `<a href="${detailsLinks[d.id]}"
-          class="flex-1 flex items-center justify-center gap-2 bg-violet-900/90 hover:bg-violet-700 text-white text-[13px] font-bold py-3 px-4 rounded-xl transition-colors whitespace-nowrap shadow-sm">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          View Details
-       </a>`
-    : '';
+const SPONSORS = new Set(Array.isArray(window.TGB_SPONSORS) ? window.TGB_SPONSORS : []);
+const LOCATIONS = window.SHOP_LOCATIONS || {};
+const isSponsor = (d) => SPONSORS.has(d.id);
+const hasPin = (d) => Array.isArray(LOCATIONS[d.id]) && LOCATIONS[d.id].length > 0;
 
-  // Stores without a hand-built profile page get the detail modal, so
-  // every card has a way in rather than only these three.
-  const detailsModalBtn = detailsLinks[d.id]
-    ? ''
-    : `<button type="button" data-detail="${escapeHtml(d.id)}"
-          class="flex-1 flex items-center justify-center gap-2 bg-violet-900/90 hover:bg-violet-700 text-white text-[13px] font-bold py-3 px-4 rounded-xl transition-colors whitespace-nowrap shadow-sm">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          Details
-       </button>`;
+const ICONS = {
+  info: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+  route: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6-10l6-3m0 13l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4"/></svg>',
+  pin: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>',
+  site: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>',
+  call: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>'
+};
 
+function row(d, extra) {
+  const name = escapeHtml(d.name);
+  const details = LEGACY_PROFILES[d.id]
+    ? `<a class="dir-btn is-primary" href="${LEGACY_PROFILES[d.id]}">${ICONS.info}Details</a>`
+    : `<button type="button" class="dir-btn is-primary" data-detail="${escapeHtml(d.id)}">${ICONS.info}Details</button>`;
   const site = safeUrl(d.website);
-  const websiteBtn = site
-    ? `<a href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer"
-          class="flex-1 flex items-center justify-center gap-2 bg-emerald-900/90 hover:bg-emerald-700 text-white text-[13px] font-bold py-3 px-4 rounded-xl transition-colors whitespace-nowrap shadow-sm">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          Visit Site
-       </a>`
+  const siteBtn = site
+    ? `<a class="dir-btn is-icon" href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${name}'s website" title="Website">${ICONS.site}</a>`
     : '';
-
   const callBtn = d.phone
-    ? `<a href="tel:${escapeHtml(String(d.phone).replace(/[^\d+]/g, ''))}"
-          class="flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-[13px] font-bold py-3 px-4 rounded-xl transition-colors whitespace-nowrap shrink-0"
-          aria-label="Call ${escapeHtml(d.name)}">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          Call
-       </a>`
+    ? `<a class="dir-btn is-icon" href="tel:${escapeHtml(String(d.phone).replace(/[^\d+]/g, ''))}" aria-label="Call ${name}" title="Call">${ICONS.call}</a>`
     : '';
-
-  const ratingBlock = hasRealRating(d)
-    ? `<div class="flex items-center gap-2 mt-2">
-         ${starRating(d.rating, d.isPremium)}
-         <span class="text-[11px] text-gray-500 leading-none">${d.rating.toFixed(1)} · ${escapeHtml(formatReviewCount(d.reviewCount))}</span>
-       </div>`
+  const mapBtn = hasPin(d)
+    ? `<button type="button" class="dir-btn" data-show-on-map="${escapeHtml(d.id)}">${ICONS.pin}Map</button>`
+    : '';
+  const rating = hasRealRating(d)
+    ? `<span class="dir-stars">★ ${d.rating.toFixed(1)}</span> (${Number(d.reviewCount).toLocaleString()}) · `
+    : '';
+  const flag = isSponsor(d)
+    ? '<span class="dir-flag is-sponsor">Sponsor</span>'
+    : (d.featured ? '<span class="dir-flag">Top pick</span>' : '');
+  const pills = d.features.slice(0, 2)
+    .map(f => `<span class="tag-pill">${escapeHtml(String(f).replace(/[^a-zA-Z0-9\s\/&'-]/g, '').trim())}</span>`).join('');
+  const formerly = d.formerly
+    ? `<span class="tag-pill formerly-pill" title="Renamed — same location and license">🔁 Formerly ${escapeHtml(d.formerly)}</span>`
     : '';
 
   return `
-  <div class="relative bg-white/5 backdrop-blur-xl rounded-[2rem] border ${featBorder} flex flex-col h-full overflow-hidden card-hover lg-sheen" data-id="${d.id}" data-city="${d.city}">
-    ${badgeHtml}
-    <div class="p-5 sm:p-6 flex flex-col flex-1">
-
-      <!-- Head -->
-      <div class="flex items-start gap-4 mb-5">
-        <div class="shrink-0 w-14 h-14 bg-white/10 border border-white/20 rounded-2xl flex items-center justify-center text-3xl">
-          ${d.icon}
-        </div>
-        <div class="min-w-0 flex-1 pt-1">
-          <!-- Added break-words whitespace-normal to guarantee it wraps fully -->
-          <!-- The name links to the store's own page. The directory is
-               rendered in the browser, so without a real anchor here
-               nothing but the home page was crawlable. -->
-          <h3 class="font-display text-[1.25rem] font-bold text-white leading-tight mb-1 break-words whitespace-normal">
-            <a href="${escapeHtml(profileUrl(d))}" class="hover:text-emerald-400 transition-colors">${d.name}</a>
-          </h3>
-          <a href="${map}" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-start gap-1 mt-1 text-[11px] text-gray-500 hover:text-emerald-400 transition-colors leading-snug">
-            <svg class="w-3 h-3 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
-            <span>${d.address}</span>
-          </a>
-          ${ratingBlock}
-        </div>
+  <article class="dir-row${isSponsor(d) ? ' is-sponsor' : ''}${extra ? ' is-extra' : ''}" data-id="${escapeHtml(d.id)}" data-city="${escapeHtml(d.city)}">
+    <div class="dir-ico" aria-hidden="true">${d.icon}</div>
+    <div class="dir-body">
+      <h3 class="dir-name"><a href="${escapeHtml(profileUrl(d))}">${name}</a>${flag}</h3>
+      <div class="dir-meta">${rating}<a href="${mapUrl(d)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.address)}</a></div>
+      <div class="dir-tags">${pills}${formerly}</div>
+      <div class="dir-acts">
+        ${details}
+        <a class="dir-btn" href="${mapUrl(d)}" target="_blank" rel="noopener noreferrer">${ICONS.route}Directions</a>
+        ${mapBtn}${siteBtn}${callBtn}
+        <a class="dir-btn is-claim" href="${claimUrl(d)}">Claim</a>
       </div>
+    </div>
+  </article>`;
+}
 
-      <!-- Tag -->
-      <div class="mb-5">
-        <span class="tag-pill border ${tagBg}">${d.tag}</span>${d.formerly ? `<span class="tag-pill formerly-pill" title="Renamed — same location and license">🔁 Formerly ${d.formerly}</span>` : ''}
-      </div>
-
-      <!-- Vibe (Tightened spacing to reduce vertical bloat) -->
-      <div class="space-y-3 mb-5">
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-          <div class="flex items-center gap-1.5 mb-1.5">
-            <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-            <span class="text-[9px] text-emerald-400 uppercase tracking-widest font-bold">The Vibe</span>
-          </div>
-          <p class="text-[13px] text-gray-300 leading-relaxed">${d.vibe}</p>
-        </div>
-        <div class="px-2">
-          <div class="flex items-center gap-1.5 mb-1">
-            <svg class="w-3.5 h-3.5 text-rose-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
-            <span class="text-[9px] text-rose-400 uppercase tracking-widest font-bold">Why We Love It</span>
-          </div>
-          <p class="text-[13px] text-gray-400 leading-relaxed">${d.love}</p>
-        </div>
-      </div>
-
-      <!-- Bottom wrapper that cleanly pushes tags and actions to the bottom together -->
-      <div class="mt-auto flex flex-col gap-5 pt-2">
-        <!-- Features -->
-        <div class="flex flex-wrap gap-2">
-          ${d.features.map(f=>`<span class="tag-pill bg-white/5 text-gray-400 border border-white/10">${f}</span>`).join('')}
-        </div>
-
-        <!-- Actions: flex-wrap + flex-1 so buttons nicely sit next to each other -->
-        <div class="flex flex-wrap gap-2 sm:gap-3 card-actions pt-4 border-t border-white/10">
-          ${detailsBtn || detailsModalBtn}
-          ${websiteBtn}
-          <a href="${map}" target="_blank" rel="noopener noreferrer"
-             class="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-[13px] font-bold py-3 px-4 rounded-xl transition-colors whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6-10l6-3m0 13l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4"/></svg>
-            Directions
-          </a>
-          ${callBtn}
-          <a href="${claimUrl(d)}"
-             class="flex items-center justify-center text-emerald-500/60 hover:text-emerald-400 text-[11px] font-bold transition-colors px-3 py-2 border border-white/10 hover:border-emerald-500/30 hover:bg-emerald-500/10 rounded-xl whitespace-nowrap shrink-0">
-            Claim
-          </a>
-        </div>
-      </div>
-
+/* ══════════════════════════════════════════════════════════
+   SPONSOR SLOT
+   Sponsors (data/sponsors.js) are listed first in their town with a
+   gold pin. Until someone sponsors, this slot sells the spot.
+   ══════════════════════════════════════════════════════════ */
+function sponsorSlot() {
+  return `
+  <div class="dir-slot">
+    <div class="dir-ico" aria-hidden="true">✦</div>
+    <div class="dir-body">
+      <span class="dir-flag is-sponsor" style="margin-left:0">Sponsor spot</span>
+      <h3 class="dir-name" style="margin-top:4px">Your shop, listed first</h3>
+      <p>Top of your town's list and a gold pin on the map. <a href="/partnerships.html#packages">Get featured →</a></p>
     </div>
   </div>`;
 }
 
 /* ══════════════════════════════════════════════════════════
-   AD CARD
+   TOWN HEADER
+   Keeps the region-* ids: the sales script adds each town's monthly
+   total to the first <p> inside them.
    ══════════════════════════════════════════════════════════ */
-function adCard() {
+function townHeader(r, count) {
   return `
-  <div class="relative bg-gradient-to-br from-emerald-900/20 to-teal-900/10 rounded-[2rem] border border-dashed border-emerald-500/30 flex flex-col items-center justify-center text-center p-8">
-    <div class="w-14 h-14 bg-white/10 border border-white/20 rounded-2xl flex items-center justify-center text-2xl mb-5">✦</div>
-    <h4 class="font-display text-xl font-bold text-emerald-900 mb-2 leading-tight">Your Brand Here</h4>
-    <p class="text-sm text-emerald-400/70 leading-relaxed mb-6 max-w-[240px]">Dispensary, grower, manufacturer, or service brand — put your name in front of thousands of active cannabis shoppers along the border.</p>
-    <a href="/partnerships.html#packages"
-       class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-6 py-3 rounded-xl transition-all shadow-md hover:-translate-y-0.5">
-      Get Featured →
-    </a>
+  <div id="${r.anchor}" class="dir-town">
+    <h3>${escapeHtml(r.label)}</h3>
+    <p>${count} shop${count === 1 ? '' : 's'} · ${escapeHtml(r.meta)}</p>
   </div>`;
 }
 
-/* ══════════════════════════════════════════════════════════
-   REGION HEADER
-   ══════════════════════════════════════════════════════════ */
-function regionHeader(r, expanded) {
-  const c = REGION_COLORS[r.color];
-  const cardsId = `cards-${r.id}`;
-  return `
-  <div id="${r.anchor}" class="col-span-full scroll-mt-32">
-    <button class="region-header-btn ${c.header} rounded-[2rem] px-6 py-5 border w-full transition-colors hover:bg-white/[0.08]${expanded ? '' : ' collapsed'}" aria-expanded="${expanded}" data-region-id="${cardsId}" onclick="toggleRegionCollapse('${cardsId}')">
-      <div class="region-header-content">
-        <div class="${c.dot} w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"></div>
-        <div class="min-w-0 flex-1">
-          <h2 class="font-display text-2xl font-bold leading-tight">${r.label}</h2>
-          <p class="${c.meta} font-mono text-[10px] tracking-wider uppercase mt-1 font-semibold">${r.meta}</p>
-        </div>
-      </div>
-      <div class="region-collapse-icon">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-      </div>
-    </button>
-  </div>`;
-}
+// On phones a long town shows its first few shops and a button for the rest.
+const PHONE_PREVIEW = 6;
+const openTowns = new Set();
 
 /* ══════════════════════════════════════════════════════════
    RENDER
@@ -1690,7 +1761,10 @@ function render() {
   resetBtn.classList.toggle('hidden', !filterActive);
   noRes.classList.toggle('hidden', total > 0);
 
-  if (total === 0) { grid.innerHTML = ''; return; }
+  paintTownTabs();
+
+  document.getElementById('dir-split').style.display = total === 0 ? 'none' : '';
+  if (total === 0) { grid.innerHTML = ''; updateMap([]); return; }
 
   let html = '';
 
@@ -1704,17 +1778,24 @@ function render() {
       const val = (d) => { const v = window.getCardSales(d.id); return v === null ? -1 : v; };
       return [...items].sort((a,b) => (val(b) - val(a)) || (a.rank - b.rank));
     }
-    // default: featured first, then rank
+    // default: sponsors first, then featured, then rank
     return [...items].sort((a,b) => {
+      if (isSponsor(b) !== isSponsor(a)) return (isSponsor(b) ? 1 : 0) - (isSponsor(a) ? 1 : 0);
       if (b.featured !== a.featured) return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
       return a.rank - b.rank;
     });
   }
 
-  if (!filterActive || cityVal !== 'All') {
-    // Show by region with headers. REGIONS is a curated order, not the set
-    // of cities that exist — any city the data carries but the list doesn't
-    // name gets appended alphabetically rather than silently dropped.
+  // The sponsor slot sits at the top of the full list while nobody is
+  // sponsoring, and drops to the bottom once someone is.
+  const showSlot = !searchVal && !(chipVal || vibeVal !== 'All');
+  const slotOnTop = showSlot && SPONSORS.size === 0;
+  if (slotOnTop) html += sponsorSlot();
+
+  if (sortVal === 'default' || cityVal !== 'All') {
+    // Group by town. REGIONS is a curated order, not the set of cities
+    // that exist — any city the data carries but the list doesn't name
+    // gets appended alphabetically rather than silently dropped.
     const named = new Set(REGIONS.map(r => r.city));
     const extraRegions = [...new Set(filtered.map(d => d.city))]
       .filter(c => c && !named.has(c))
@@ -1724,35 +1805,267 @@ function render() {
         city: c, emoji: '📍', label: c, meta: 'Borderland area',
         color: 'emerald', anchor: 'region-' + c.toLowerCase().replace(/[^a-z0-9]+/g, '-')
       }));
-    const allRegions = [...REGIONS, ...extraRegions];
-
-    const regionsToShow = cityVal === 'All' ? allRegions : allRegions.filter(r => r.city === cityVal);
-    regionsToShow.forEach((r, ri) => {
-      const regionItems = filtered.filter(d => d.city === r.city);
-      if (regionItems.length === 0) return;
-
-      // Keep the page inviting: the first region is always open, and any
-      // active filter opens its results instead of hiding them.
-      const expanded = filterActive || ri === 0;
-      html += regionHeader(r, expanded);
-      html += `<div id="cards-${r.id}" class="region-container${expanded ? '' : ' collapsed'}">`;
-      sortItems(regionItems).forEach(d => { html += card(d); });
-      html += `</div>`;
+    [...REGIONS, ...extraRegions].forEach(r => {
+      const items = sortItems(filtered.filter(d => d.city === r.city));
+      if (items.length === 0) return;
+      // Phones get a short preview of a long town; a search or a filter
+      // already narrows things, so it shows everything it found.
+      const preview = !filterActive && items.length > PHONE_PREVIEW + 2;
+      html += `<section class="dir-group${!preview || openTowns.has(r.city) ? ' is-open' : ''}" data-town-group="${escapeHtml(r.city)}">`;
+      html += townHeader(r, items.length);
+      items.forEach((d, i) => { html += row(d, preview && i >= PHONE_PREVIEW); });
+      if (preview) {
+        html += `<button type="button" class="dir-more" data-more-town="${escapeHtml(r.city)}">Show all ${items.length} in ${escapeHtml(r.city)}</button>`;
+      }
+      html += `</section>`;
     });
-    // Insert ad card at the end of all regions (only in full view)
-    if (cityVal === 'All') html += adCard();
   } else {
-    // Flat filtered list
-    sortItems(filtered).forEach(d => { html += card(d); });
+    // A sitewide sort (A–Z, top sellers) reads best as one list.
+    sortItems(filtered).forEach(d => { html += row(d, false); });
   }
+
+  if (showSlot && !slotOnTop) html += sponsorSlot();
 
   grid.innerHTML = html;
 
-  // Re-attach the live sales extras (rank chips, region totals) that the
-  // Market Pulse script layers onto freshly rendered cards and headers.
+  // Re-attach the live sales extras (rank chips, sparklines, town totals)
+  // that the Market Pulse script layers onto freshly rendered rows.
   if (window.applySalesBadges) window.applySalesBadges();
   if (window.applyRegionSales) window.applyRegionSales();
+
+  updateMap(filtered);
 }
+
+/* ══════════════════════════════════════════════════════════
+   MAP
+   Leaflet (self-hosted in /vendor) loads only when the directory
+   comes near the screen, or when a phone user opens the Map view,
+   so the page doesn't pay for it up front. Pins follow the list's
+   filters. Coordinates come from data/shop-locations.js; shops
+   without them stay in the list and the note under the map says so.
+   ══════════════════════════════════════════════════════════ */
+const LEAFLET = '/vendor/leaflet-1.9.4/';
+let dirMap = null, pinLayer = null, leafletLoading = null;
+let lastShown = [];
+const markersById = {};
+let activeId = null;
+
+const isPhone = () => window.matchMedia('(max-width: 1023px)').matches;
+
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  if (leafletLoading) return leafletLoading;
+  leafletLoading = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = LEAFLET + 'leaflet.css';
+    document.head.appendChild(css);
+    const js = document.createElement('script');
+    js.src = LEAFLET + 'leaflet.js';
+    js.onload = () => resolve();
+    js.onerror = reject;
+    document.head.appendChild(js);
+  });
+  return leafletLoading;
+}
+
+function ensureMap() {
+  return loadLeaflet().then(() => {
+    if (dirMap) return dirMap;
+    dirMap = L.map('dir-map', { scrollWheelZoom: false, tap: true }).setView([31.86, -106.58], 11);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(dirMap);
+    pinLayer = L.layerGroup().addTo(dirMap);
+    const loading = document.getElementById('dir-map-loading');
+    if (loading) loading.remove();
+    drawPins(lastShown, true);
+    return dirMap;
+  });
+}
+
+function topSellerIds() {
+  if (!window.getCardSales) return new Set();
+  return new Set(DATA
+    .map(d => [d.id, window.getCardSales(d.id)])
+    .filter(([, v]) => v !== null && v > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([id]) => id));
+}
+
+function pinIcon(d, top) {
+  const cls = isSponsor(d) ? ' is-sponsor' : (d.id === activeId ? ' is-active' : (top.has(d.id) ? ' is-top' : ''));
+  const size = isSponsor(d) || d.id === activeId ? 38 : 30;
+  return L.divIcon({
+    className: '',
+    html: `<div class="dir-pin${cls}"><span>${d.icon}</span></div>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size],
+    popupAnchor: [0, -size + 4]
+  });
+}
+
+function popupHtml(d) {
+  const sales = window.getCardSales ? window.getCardSales(d.id) : null;
+  const rating = hasRealRating(d) ? `★ ${d.rating.toFixed(1)} (${Number(d.reviewCount).toLocaleString()})` : '';
+  const salesTxt = sales ? `${rating ? ' · ' : ''}$${sales >= 1e6 ? (sales / 1e6).toFixed(2) + 'M' : Math.round(sales / 1e3) + 'K'} last month` : '';
+  return `<div class="dir-pop">
+    <b>${escapeHtml(d.name)}</b>${isSponsor(d) ? '<span class="dir-flag is-sponsor" style="margin-left:0">Sponsor</span>' : ''}
+    <div>${escapeHtml(d.city)}${rating || salesTxt ? ' · ' : ''}${rating}${salesTxt}</div>
+    <div class="dir-acts">
+      <a class="dir-btn is-primary" href="${escapeHtml(profileUrl(d))}">Details</a>
+      <a class="dir-btn" href="${mapUrl(d)}" target="_blank" rel="noopener noreferrer">Directions</a>
+    </div>
+  </div>`;
+}
+
+function drawPins(shops, fit) {
+  if (!dirMap) return;
+  pinLayer.clearLayers();
+  Object.keys(markersById).forEach(k => delete markersById[k]);
+  const top = topSellerIds();
+  const points = [];
+  shops.forEach(d => {
+    (LOCATIONS[d.id] || []).forEach(p => {
+      const m = L.marker(p, {
+        icon: pinIcon(d, top),
+        title: d.name,
+        alt: d.name,
+        zIndexOffset: isSponsor(d) ? 1000 : (top.has(d.id) ? 500 : 0)
+      }).bindPopup(popupHtml(d));
+      m.on('click', () => selectShop(d.id, { fromMap: true }));
+      m.addTo(pinLayer);
+      (markersById[d.id] = markersById[d.id] || []).push(m);
+      points.push(p);
+    });
+  });
+  if (fit && points.length) dirMap.fitBounds(points, { padding: [36, 36], maxZoom: 15 });
+}
+
+function updateMap(shops) {
+  lastShown = shops;
+  const off = shops.filter(d => !hasPin(d)).length;
+  const note = document.getElementById('dir-map-note');
+  if (note) {
+    const n = shops.length, on = n - off;
+    note.textContent = n === 0 ? ''
+      : off === 0 ? (n === 1 ? 'This shop is on the map.' : `All ${n} shops in the list are on the map.`)
+      : on === 0 ? (n === 1 ? 'This shop isn\'t on the map yet.' : `None of these ${n} shops are on the map yet.`)
+      : `${on} of ${n} shops are on the map. ` + (off === 1 ? 'The other one is in the list.' : `The other ${off} are in the list.`);
+  }
+  drawPins(shops, true);
+}
+
+// Highlight a shop in both places. From the list, the map flies to the
+// pin; from a pin, the list scrolls to the row.
+function selectShop(id, opts) {
+  opts = opts || {};
+  const prev = activeId;
+  activeId = id;
+  document.querySelectorAll('#gb-grid .dir-row.is-active').forEach(el => el.classList.remove('is-active'));
+  const rowEl = document.querySelector(`#gb-grid .dir-row[data-id="${CSS.escape(id)}"]`);
+  if (rowEl) rowEl.classList.add('is-active');
+
+  if (dirMap) {
+    const top = topSellerIds();
+    [prev, id].forEach(x => {
+      const d = DATA.find(s => s.id === x);
+      (markersById[x] || []).forEach(m => d && m.setIcon(pinIcon(d, top)));
+    });
+  }
+
+  if (opts.fromMap) {
+    if (rowEl && !isPhone()) {
+      const pane = document.getElementById('dir-list-pane');
+      pane.scrollTo({ top: rowEl.offsetTop - pane.offsetTop - 56, behavior: 'smooth' });
+    }
+    return;
+  }
+  const ms = markersById[id];
+  if (dirMap && ms && ms.length) {
+    dirMap.setView(ms[0].getLatLng(), Math.max(dirMap.getZoom(), 15), { animate: true });
+    ms[0].openPopup();
+  }
+}
+
+function setView(view) {
+  const split = document.getElementById('dir-split');
+  split.classList.toggle('show-map', view === 'map');
+  document.querySelectorAll('.dir-view-toggle [data-view]').forEach(b =>
+    b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false'));
+  if (view === 'map') {
+    return ensureMap().then(() => { dirMap.invalidateSize(); return dirMap; });
+  }
+  return Promise.resolve(dirMap);
+}
+
+document.querySelectorAll('.dir-view-toggle [data-view]').forEach(b =>
+  b.addEventListener('click', () => setView(b.dataset.view)));
+
+// Clicks inside the list: a row selects its shop, "Map" shows its pin,
+// "Show all" opens a town on phones. Links and other buttons keep
+// their own behavior.
+document.getElementById('gb-grid').addEventListener('click', (e) => {
+  const more = e.target.closest('[data-more-town]');
+  if (more) {
+    openTowns.add(more.dataset.moreTown);
+    const group = more.closest('.dir-group');
+    if (group) group.classList.add('is-open');
+    return;
+  }
+  const onMap = e.target.closest('[data-show-on-map]');
+  if (onMap) {
+    const id = onMap.dataset.showOnMap;
+    const go = isPhone()
+      ? setView('map').then(() => setTimeout(() => selectShop(id), 60))
+      : ensureMap().then(() => selectShop(id));
+    if (!isPhone()) document.getElementById('dir-split').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return go;
+  }
+  if (e.target.closest('a, button')) return;
+  const rowEl = e.target.closest('.dir-row');
+  if (!rowEl) return;
+  if (isPhone()) { selectShop(rowEl.dataset.id); return; }
+  ensureMap().then(() => selectShop(rowEl.dataset.id));
+});
+
+// Wide screens: start loading the map as the directory approaches.
+(function () {
+  const target = document.getElementById('dir-split');
+  if (!('IntersectionObserver' in window)) { if (!isPhone()) ensureMap(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some(en => en.isIntersecting) && !isPhone()) { ensureMap(); io.disconnect(); }
+  }, { rootMargin: '600px 0px' });
+  io.observe(target);
+  window.addEventListener('resize', () => { if (dirMap) dirMap.invalidateSize(); }, { passive: true });
+})();
+
+/* ══════════════════════════════════════════════════════════
+   TOWN TABS + COUNTS
+   ══════════════════════════════════════════════════════════ */
+function paintTownTabs() {
+  document.querySelectorAll('.dir-town-tab').forEach(t =>
+    t.setAttribute('aria-pressed', t.dataset.town === cityVal ? 'true' : 'false'));
+}
+
+(function fillTownCounts() {
+  const counts = { All: DATA.length };
+  DATA.forEach(d => { counts[d.city] = (counts[d.city] || 0) + 1; });
+  document.querySelectorAll('[data-town-count]').forEach(el => {
+    const n = counts[el.dataset.townCount];
+    if (n !== undefined) el.textContent = String(n);
+  });
+})();
+
+document.querySelectorAll('.dir-town-tab').forEach(t => t.addEventListener('click', () => {
+  const sel = document.getElementById('gb-city');
+  if ([...sel.options].some(o => o.value === t.dataset.town)) {
+    sel.value = t.dataset.town;
+    sel.dispatchEvent(new Event('change'));
+  }
+}));
 
 /* ══════════════════════════════════════════════════════════
    DETAIL MODAL
@@ -2138,37 +2451,6 @@ document.querySelectorAll('.gb-faq-btn').forEach(btn => {
     ico.style.transform = open ? '' : 'rotate(180deg)';
     this.parentElement.classList.toggle('border-emerald-500/30', !open);
     this.parentElement.classList.toggle('bg-white/8', !open);
-  });
-});
-
-/* ══════════════════════════════════════════════════════════
-   REGION COLLAPSE STATE MANAGEMENT
-   ══════════════════════════════════════════════════════════ */
-function toggleRegionCollapse(cardsId) {
-  const container = document.getElementById(cardsId);
-  const btn = document.querySelector(`[data-region-id="${cardsId}"]`);
-  if (!container || !btn) return;
-
-  const isCollapsed = container.classList.contains('collapsed');
-  container.classList.toggle('collapsed', !isCollapsed);
-  btn.classList.toggle('collapsed', !isCollapsed);
-  btn.setAttribute('aria-expanded', String(isCollapsed));
-}
-window.toggleRegionCollapse = toggleRegionCollapse;
-
-/* Quick-jump pills expand their target region before scrolling to it */
-document.querySelectorAll('a[href^="#region-"]').forEach(a => {
-  a.addEventListener('click', () => {
-    const regionId = a.getAttribute('href').slice(1).replace('region-', '');
-    const container = document.getElementById(`cards-${regionId}`);
-    const btn = document.querySelector(`[data-region-id="cards-${regionId}"]`);
-    if (container && container.classList.contains('collapsed')) {
-      container.classList.remove('collapsed');
-      if (btn) {
-        btn.classList.remove('collapsed');
-        btn.setAttribute('aria-expanded', 'true');
-      }
-    }
   });
 });
 
