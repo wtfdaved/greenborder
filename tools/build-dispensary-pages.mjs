@@ -246,7 +246,9 @@ const dispensaryPage = (d, siblings) => {
   const offers = offerings(d);
   const address = cityAddress(d);
   const title = `${d.name} — ${d.city}, NM Dispensary Near El Paso`;
-  const description = `${d.name} is a licensed ${offers[0] || 'cannabis'} dispensary at ${address}, ${city.drive}. Hours, address, phone, offerings and what to expect.`;
+  const description = d.closed
+    ? `${d.name} at ${address} has closed. See the open dispensaries nearby in ${d.city}, ${city.drive}.`
+    : `${d.name} is a licensed ${offers[0] || 'cannabis'} dispensary at ${address}, ${city.drive}. Hours, address, phone, offerings and what to expect.`;
   const keywords = [
     d.name,
     `${d.name} ${d.city}`,
@@ -335,7 +337,7 @@ const dispensaryPage = (d, siblings) => {
     })),
   };
 
-  const others = siblings.filter((s) => s.id !== d.id).slice(0, 6);
+  const others = siblings.filter((s) => s.id !== d.id && !s.closed).slice(0, 6);
 
   return (
     head({
@@ -374,11 +376,13 @@ const dispensaryPage = (d, siblings) => {
     </div>
 
     <div class="article-content">
-      <p><strong>${esc(d.name)}</strong> is a licensed New Mexico cannabis dispensary in ${esc(d.city)}, ${esc(city.drive)}. It is licensed for ${esc(andList(offers))}${d.hasConsumption ? ' — one of the few shops on the border where you can legally consume on site' : ''}. If you are searching for weed near El Paso, this is one of the closest legal options to the 915.</p>
+      ${d.closed ? `<p><strong>This shop has closed.</strong> ${esc(d.name)} at ${esc(address)} is no longer open. The open shops nearby are listed below.</p>
+      ` : ''}<p><strong>${esc(d.name)}</strong> is a licensed New Mexico cannabis dispensary in ${esc(d.city)}, ${esc(city.drive)}. It is licensed for ${esc(andList(offers))}${d.hasConsumption ? ' — one of the few shops on the border where you can legally consume on site' : ''}. If you are searching for weed near El Paso, this is one of the closest legal options to the 915.</p>
 
       <h2 id="quick-facts">${esc(d.name)} at a Glance</h2>
       <table class="measurements-table">
         <tbody>
+          ${d.closed ? '<tr><td><strong>Status</strong></td><td>Closed</td></tr>' : ''}
           <tr><td><strong>Address</strong></td><td>${esc(address)}</td></tr>
           ${d.phone ? `<tr><td><strong>Phone</strong></td><td><a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a></td></tr>` : ''}
           <tr><td><strong>Town</strong></td><td>${esc(d.city)}, New Mexico</td></tr>
@@ -533,7 +537,7 @@ const hubPage = (byCity) => {
               (d) => `<tr>
             <td><a href="${urlFor(d)}">${esc(d.name)}</a></td>
             <td>${esc(d.address)}</td>
-            <td>${esc(andList(offerings(d)))}</td>
+            <td>${d.closed ? 'Closed' : esc(andList(offerings(d)))}</td>
             <td>${d.rating ? `${d.rating} ★` : '—'}</td>
           </tr>`
             )
