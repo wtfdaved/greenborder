@@ -48,6 +48,10 @@ if (!Array.isArray(ALL) || !ALL.length) {
   process.exit(1);
 }
 
+// Which listings have state sales data, and the dashboard link for
+// each, from the shared directory-sales key.
+const ShopSales = require('../data/shop-sales-links.js');
+
 // ── Pages that already exist by hand, keyed by dispensary id ───────
 const LEGACY = {
   custom_1772668487748: '/astro-buds.html',
@@ -384,6 +388,7 @@ const dispensaryPage = (d, siblings) => {
           <tr><td><strong>Consumption lounge</strong></td><td>${d.hasConsumption ? 'Yes' : 'No'}</td></tr>
           ${d.rating ? `<tr><td><strong>Rating</strong></td><td>${d.rating} ★ across ${d.reviewCount.toLocaleString()} public reviews</td></tr>` : ''}
           ${d.website ? `<tr><td><strong>Website</strong></td><td><a href="${esc(d.website)}" target="_blank" rel="noopener nofollow">Visit ${esc(d.name)} →</a></td></tr>` : ''}
+          ${ShopSales.hasSales(d.id) ? `<tr><td><strong>Monthly sales</strong></td><td><a href="${esc(ShopSales.salesUrl(d.id))}">Month-by-month sales reported to New Mexico →</a></td></tr>` : ''}
         </tbody>
       </table>
 

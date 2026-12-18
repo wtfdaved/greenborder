@@ -125,6 +125,8 @@
           el('a', { href: profile(d), text: 'Shop page' }),
           el('a', { href: dirs, rel: 'noopener', text: 'Directions' }),
           ph ? el('a', { href: 'tel:' + ph[1], text: 'Call ' + ph[0] }) : null,
+          // Sales history, from the shared directory-sales key.
+          window.ShopSales && window.ShopSales.hasSales(d.id) ? el('a', { href: window.ShopSales.salesUrl(d.id), text: 'Monthly sales' }) : null,
         ]);
         const why = el('ul', { class: 'tl-why' }, r.why.map((w) => el('li', { text: w })));
         const body = el('div', {}, [

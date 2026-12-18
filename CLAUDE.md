@@ -13,7 +13,8 @@ numbers; nothing is estimated or smoothed.
 |------|-----|
 | `data.html` | Holds the data: `rawData` (one row per shop per month), `monthLabels`, `monthKeys`, then sets `window.TGB_SALES`. No dashboard logic lives in the page. |
 | `js/sales-stats.js` | Pure math (no DOM). Builds the model: month totals, towns, rankings, changes vs. last month and last year, movers, shop histories, `?store=` lookup. Runs in Node for tests. |
-| `js/sales-dashboard.js` | Draws the page from that model with Chart.js 4.5.1 (pinned). Also holds the hand-checked sales-name → directory-id map used for profile and claim links. |
+| `js/sales-dashboard.js` | Draws the page from that model with Chart.js 4.5.1 (pinned). Links each shop to its directory listing through `data/shop-sales-links.js`. |
+| `data/shop-sales-links.js` | The one shared key between the directory and the sales data: directory id → the state's sales names. Read by the dashboard, home page cards, map, quiz and generated shop pages. Sales names with no listing sit in `NOT_IN_DIRECTORY` with the reason. |
 | `css/sales-dashboard.css` | All dashboard styling, `sd-` prefix, palette tokens only. |
 | `tests/sales-stats.test.mjs` | Part of `npm test`. Checks every kind of figure against plain sums of `rawData` and against the state CSV grand totals and town sums. |
 
@@ -28,7 +29,12 @@ numbers; nothing is estimated or smoothed.
    `CSV_MONTHS` in `tools/check-data.mjs`, and update
    `sales-data-2026.js`. (`tests/sales-stats.test.mjs` finds the CSV by
    its name on its own.)
-4. `npm test`.
+4. `npm test`. `tools/check-shop-links.mjs` fails if the new month has
+   a sales name that is in neither list of `data/shop-sales-links.js`.
+   Link it to a listing only if it meets a rule at the top of that file
+   (same name and address, same license, or the listing names the old
+   name). If you can't be sure, add it to `NOT_IN_DIRECTORY` with the
+   reason and flag it for David. Never guess a link.
 
 Nothing else on the page needs editing: the month picker, hero badges,
 headline, charts, town cards, rankings and year-over-year view all read
@@ -43,8 +49,10 @@ once the state finalizes it.
   `sales-stats.js` merges two spellings that never report in the same
   month (`St Canapa`, `UFORIA`). Renamed shops and new licenses stay
   separate, so no history is invented.
-- **Deep links.** `/data.html?store=NAME` opens that shop (the home page
-  links here); `?month=YYYY-MM` opens a month. Matching is exact, then
+- **Deep links.** `/data.html?shop=<directory id>` opens a listing's
+  most recently reporting sales name (directory cards, map, quiz and
+  shop pages link here). `/data.html?store=NAME` opens a sales name;
+  `?month=YYYY-MM` opens a month. Matching is exact, then
   starts-with, then contains, most recently active shop first, then the
   directory's spelling.
 - **Charts.** Single series in `--gb-green-600`; the only two-series
@@ -67,6 +75,7 @@ the build when a page drifts from them.
 | `js/liquid-glass.js` | Mobile bottom nav, back-to-top, scroll reveals, header state, footer year |
 | `partials/header.html`, `partials/footer.html` | The header and footer markup, for every page |
 | `data/dispensaries.js` | Every dispensary — the pages in `dispensaries/` are generated from it |
+| `data/shop-sales-links.js` | Which directory listing each state sales name belongs to (`npm run check:links`) |
 | `js/sales-stats.js`, `js/sales-dashboard.js`, `css/sales-dashboard.css` | The sales dashboard on `data.html` (see above) |
 
 Two rules follow from that:

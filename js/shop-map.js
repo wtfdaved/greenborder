@@ -33,6 +33,7 @@
         directions: 'Cómo llegar',
         call: 'Llamar',
         shopPage: 'Página de la tienda',
+        sales: 'Ventas mensuales',
         sponsor: 'Patrocinador',
         lounge: 'Salón',
         lessBtn: (n) => 'Mostrar solo las ' + n + ' más cercanas',
@@ -58,6 +59,7 @@
         directions: 'Directions',
         call: 'Call',
         shopPage: 'Shop page',
+        sales: 'Monthly sales',
         sponsor: 'Sponsor',
         lounge: 'Lounge',
         lessBtn: (n) => 'Show the nearest ' + n + ' only',
@@ -81,6 +83,10 @@
   const slug = (s) =>
     String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const profileUrl = (d) => LEGACY[d.id] || '/dispensaries/' + slug(d.name) + '-' + slug(d.city) + '.html';
+  // Sales history link, from the shared directory-sales key
+  // (data/shop-sales-links.js). Shops with no state data get none.
+  const salesUrl = (d) => (window.ShopSales ? window.ShopSales.salesUrl(d.id) : null);
+  const salesLink = (d, sep) => (salesUrl(d) ? sep + '<a href="' + esc(salesUrl(d)) + '">' + T.sales + '</a>' : '');
 
   const esc = (s) =>
     String(s == null ? '' : s)
@@ -170,7 +176,7 @@
     esc(fullAddress(d)) +
     (dist != null ? '<br>' + T.aboutLine(dist) : '') +
     '<br><a href="' + esc(profileUrl(d)) + '">' + T.shopPage + '</a> · ' +
-    '<a href="' + esc(directionsUrl(d)) + '" target="_blank" rel="noopener">' + T.directions + '</a></div>';
+    '<a href="' + esc(directionsUrl(d)) + '" target="_blank" rel="noopener">' + T.directions + '</a>' + salesLink(d, ' · ') + '</div>';
 
   // ── Render ─────────────────────────────────────────────────────────
   const visible = () =>
@@ -218,6 +224,7 @@
           '<button type="button" data-show="' + esc(d.id) + '">' + T.showOnMap + '</button>' +
           '<a href="' + esc(directionsUrl(d)) + '" target="_blank" rel="noopener">' + T.directions + '</a>' +
           (d.phone ? '<a href="tel:' + esc(String(d.phone).replace(/[^\d+]/g, '')) + '">' + T.call + '</a>' : '') +
+          salesLink(d, '') +
           '</div></div></div></li>'
         );
       })
@@ -235,7 +242,7 @@
               '<a class="tl-shop-name" href="' + esc(profileUrl(r.d)) + '">' + esc(r.d.name) + '</a>' +
               (r.sponsor ? '<span class="tl-badge tl-badge-sponsor">' + T.sponsor + '</span>' : '') +
               '<div class="tl-shop-meta">' + esc(r.d.city) + '<br>' + esc(fullAddress(r.d)) + '</div>' +
-              '<div class="tl-shop-links"><a href="' + esc(directionsUrl(r.d)) + '" target="_blank" rel="noopener">' + T.directions + '</a></div>' +
+              '<div class="tl-shop-links"><a href="' + esc(directionsUrl(r.d)) + '" target="_blank" rel="noopener">' + T.directions + '</a>' + salesLink(r.d, '') + '</div>' +
               '</div></div></li>'
           )
           .join('') +
