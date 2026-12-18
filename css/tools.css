@@ -166,6 +166,7 @@
 }
 .tl-badge-sponsor { color: var(--gb-on-brand); background: var(--gb-cream-700); }
 .tl-badge-lounge { background: var(--gb-green-100); color: var(--gb-green-800); }
+.tl-badge-closed { background: var(--gb-ink-700); color: var(--gb-cream-50); }
 
 .tl-pin {
   width: 18px; height: 18px; border-radius: 50%;
@@ -175,6 +176,7 @@
 }
 .tl-pin.is-sponsor { width: 24px; height: 24px; background: var(--gb-cream-700); }
 .tl-pin.is-start { background: var(--gb-ink-900); border-radius: 4px; }
+.tl-pin.is-closed { background: var(--gb-ink-500); }
 .tl-popup { font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; line-height: 1.45; color: var(--gb-ink-900); }
 .tl-popup strong { display: block; font-size: 1rem; margin-bottom: 2px; }
 .tl-popup a { color: var(--gb-green-700); font-weight: 600; }

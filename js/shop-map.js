@@ -36,6 +36,7 @@
         sales: 'Ventas mensuales',
         sponsor: 'Patrocinador',
         lounge: 'Salón',
+        closed: 'Cerrada',
         lessBtn: (n) => 'Mostrar solo las ' + n + ' más cercanas',
         moreBtn: (n) => 'Mostrar las ' + n + ' tiendas',
         offMap: 'Aún no están en el mapa',
@@ -62,6 +63,7 @@
         sales: 'Monthly sales',
         sponsor: 'Sponsor',
         lounge: 'Lounge',
+        closed: 'Closed',
         lessBtn: (n) => 'Show the nearest ' + n + ' only',
         moreBtn: (n) => 'Show all ' + n + ' shops',
         offMap: 'Not on the map yet',
@@ -173,6 +175,7 @@
 
   const popupHtml = (d, dist) =>
     '<div class="tl-popup"><strong>' + esc(d.name) + '</strong>' +
+    (d.closed ? T.closed + '<br>' : '') +
     esc(fullAddress(d)) +
     (dist != null ? '<br>' + T.aboutLine(dist) : '') +
     '<br><a href="' + esc(profileUrl(d)) + '">' + T.shopPage + '</a> · ' +
@@ -198,7 +201,7 @@
     const pinned = rows.filter((r) => r.n);
     const unpinned = rows.filter((r) => !r.n);
 
-    pinned.sort((a, b) => (b.sponsor - a.sponsor) || ((a.n.dist ?? 0) - (b.n.dist ?? 0)) || a.d.name.localeCompare(b.d.name));
+    pinned.sort((a, b) => (!!a.d.closed - !!b.d.closed) || (b.sponsor - a.sponsor) || ((a.n.dist ?? 0) - (b.n.dist ?? 0)) || a.d.name.localeCompare(b.d.name));
 
     countEl.textContent =
       rows.length === 0
@@ -210,6 +213,7 @@
       .map((r, i) => {
         const d = r.d;
         const badges =
+          (d.closed ? '<span class="tl-badge tl-badge-closed">' + T.closed + '</span>' : '') +
           (r.sponsor ? '<span class="tl-badge tl-badge-sponsor">' + T.sponsor + '</span>' : '') +
           (d.hasConsumption ? '<span class="tl-badge tl-badge-lounge">' + T.lounge + '</span>' : '');
         const bits = [d.city];
@@ -257,7 +261,7 @@
       for (const p of LOC[r.d.id]) {
         const dist = state.start ? miles(state.start.at, p) : null;
         const m = L.marker(p, {
-          icon: pinIcon(r.sponsor ? 'is-sponsor' : ''),
+          icon: pinIcon((r.sponsor ? 'is-sponsor' : '') + (r.d.closed ? ' is-closed' : '')),
           title: r.d.name,
           alt: r.d.name,
           zIndexOffset: r.sponsor ? 1000 : 0,

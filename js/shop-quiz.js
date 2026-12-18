@@ -67,7 +67,7 @@
 
   function pick(answers) {
     const start = STARTS.find((s) => s.id === answers.start);
-    let pool = shops.slice();
+    let pool = shops.filter((d) => !d.closed);
     if (answers.lounge === 'yes') pool = pool.filter((d) => d.hasConsumption);
     if (answers.medical === 'yes') pool = pool.filter((d) => d.hasMedical);
     const want = WANT[answers.want];

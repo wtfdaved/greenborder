@@ -579,6 +579,16 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 
 .sales-rank-pill:hover { background: rgba(242, 232, 149,0.22); transform: translateY(-1px); }
 
+/* ── "Closed" chip on shops that have closed for good ── */
+
+.closed-pill {
+      background: var(--gb-ink-700);
+      color: #ffffff;
+      border: 1px solid var(--gb-ink-700);
+    }
+
+.dir-row.is-closed .dir-ico { opacity: 0.55; }
+
 /* ── "Formerly …" chip on renamed stores ── */
 
 .formerly-pill {
@@ -862,6 +872,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 .dir-pin.is-top { background: var(--gb-green-800); }
 .dir-pin.is-sponsor { background: var(--gb-cream-600); width: 36px; height: 36px; }
 .dir-pin.is-active { background: var(--gb-green-500); width: 38px; height: 38px; }
+.dir-pin.is-closed { background: var(--gb-ink-500); opacity: 0.75; }
 .dir-pop { font: 13px/1.4 'Inter', system-ui, sans-serif; color: var(--gb-ink-900); min-width: 180px; }
 .dir-pop b { font: 700 15px 'Fraunces', Georgia, serif; display: block; margin-bottom: 2px; }
 .dir-pop .dir-acts { margin-top: 8px; }
@@ -1493,7 +1504,8 @@ const DATA = RAW_DATA.filter(d => !d.excluded).map(d => {
     allTags: d.tags,
     hasAdultUse: !!d.hasAdultUse,
     hasMedical: !!d.hasMedical,
-    hasConsumption: !!d.hasConsumption
+    hasConsumption: !!d.hasConsumption,
+    closed: !!d.closed
   };
 });
 
@@ -1674,14 +1686,17 @@ function row(d, extra) {
   const formerly = d.formerly
     ? `<span class="tag-pill formerly-pill" title="Renamed — same location and license">🔁 Formerly ${escapeHtml(d.formerly)}</span>`
     : '';
+  const closed = d.closed
+    ? '<span class="tag-pill closed-pill">Closed</span>'
+    : '';
 
   return `
-  <article class="dir-row${isSponsor(d) ? ' is-sponsor' : ''}${extra ? ' is-extra' : ''}" data-id="${escapeHtml(d.id)}" data-city="${escapeHtml(d.city)}">
+  <article class="dir-row${isSponsor(d) ? ' is-sponsor' : ''}${d.closed ? ' is-closed' : ''}${extra ? ' is-extra' : ''}" data-id="${escapeHtml(d.id)}" data-city="${escapeHtml(d.city)}">
     <div class="dir-ico" aria-hidden="true">${d.icon}</div>
     <div class="dir-body">
       <h3 class="dir-name"><a href="${escapeHtml(profileUrl(d))}">${name}</a>${flag}</h3>
       <div class="dir-meta">${rating}<a href="${mapUrl(d)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.address)}</a></div>
-      <div class="dir-tags">${pills}${formerly}</div>
+      <div class="dir-tags">${closed}${d.closed ? '' : pills}${formerly}</div>
       <div class="dir-acts">
         ${details}
         <a class="dir-btn" href="${mapUrl(d)}" target="_blank" rel="noopener noreferrer">${ICONS.route}Directions</a>
@@ -1769,6 +1784,12 @@ function render() {
   let html = '';
 
   function sortItems(items) {
+    // Closed shops stay listed but always come after the open ones.
+    const byOpen = (a, b) => (a.closed ? 1 : 0) - (b.closed ? 1 : 0);
+    return sortOpen(items).sort(byOpen);
+  }
+
+  function sortOpen(items) {
     if (sortVal === 'alpha') {
       return [...items].sort((a,b) => a.name.localeCompare(b.name));
     }
@@ -1896,7 +1917,7 @@ function topSellerIds() {
 }
 
 function pinIcon(d, top) {
-  const cls = isSponsor(d) ? ' is-sponsor' : (d.id === activeId ? ' is-active' : (top.has(d.id) ? ' is-top' : ''));
+  const cls = (isSponsor(d) ? ' is-sponsor' : (d.id === activeId ? ' is-active' : (top.has(d.id) ? ' is-top' : ''))) + (d.closed ? ' is-closed' : '');
   const size = isSponsor(d) || d.id === activeId ? 38 : 30;
   return L.divIcon({
     className: '',
@@ -1913,7 +1934,7 @@ function popupHtml(d) {
   const salesTxt = sales ? `${rating ? ' · ' : ''}$${sales >= 1e6 ? (sales / 1e6).toFixed(2) + 'M' : Math.round(sales / 1e3) + 'K'} last month` : '';
   return `<div class="dir-pop">
     <b>${escapeHtml(d.name)}</b>${isSponsor(d) ? '<span class="dir-flag is-sponsor" style="margin-left:0">Sponsor</span>' : ''}
-    <div>${escapeHtml(d.city)}${rating || salesTxt ? ' · ' : ''}${rating}${salesTxt}</div>
+    <div>${d.closed ? 'Closed · ' : ''}${escapeHtml(d.city)}${rating || salesTxt ? ' · ' : ''}${rating}${salesTxt}</div>
     <div class="dir-acts">
       <a class="dir-btn is-primary" href="${escapeHtml(profileUrl(d))}">Details</a>
       <a class="dir-btn" href="${mapUrl(d)}" target="_blank" rel="noopener noreferrer">Directions</a>
@@ -2096,6 +2117,7 @@ function openDetail(id) {
         <div class="min-w-0">
           <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">${escapeHtml(d.name)}</h3>
           <p class="text-gray-400 mt-1 text-sm">${escapeHtml(d.address)}</p>
+          ${d.closed ? '<p class="mt-2 text-sm font-semibold text-gray-300">This shop has closed.</p>' : ''}
           ${hasRealRating(d) ? `<div class="mt-3 flex items-center gap-2">
               ${starRating(d.rating, d.isPremium)}
               <span class="text-gray-400 text-sm">${d.rating.toFixed(1)} · ${escapeHtml(formatReviewCount(d.reviewCount))}</span>
