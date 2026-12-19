@@ -261,8 +261,8 @@ const checkedOn = (d) =>
   new Date(d.hoursChecked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 // ── Shared <head> ──────────────────────────────────────────────────
-const head = ({ title, description, path, keywords, structured, place, geo }) => `<!DOCTYPE html>
-<html lang="en">
+const head = ({ title, description, path, keywords, structured, place, geo, lang = 'en', alternates = null }) => `<!DOCTYPE html>
+<html lang="${lang}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -276,7 +276,10 @@ const head = ({ title, description, path, keywords, structured, place, geo }) =>
   <meta name="author" content="The Green Border" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${ORIGIN}${path}" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+${alternates ? `  <link rel="alternate" hreflang="en" href="${ORIGIN}${alternates.en}" />
+  <link rel="alternate" hreflang="es" href="${ORIGIN}${alternates.es}" />
+  <link rel="alternate" hreflang="x-default" href="${ORIGIN}${alternates.en}" />
+` : ''}  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icons/icon-180.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
@@ -296,7 +299,7 @@ const head = ({ title, description, path, keywords, structured, place, geo }) =>
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="The Green Border — El Paso and Sunland Park cannabis guide" />
   <meta property="og:site_name" content="The Green Border" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content="${lang === 'es' ? 'es_US' : 'en_US'}" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -304,7 +307,7 @@ const head = ({ title, description, path, keywords, structured, place, geo }) =>
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${ORIGIN}/og-image.jpg" />
 
-  <meta http-equiv="content-language" content="en-US" />
+  <meta http-equiv="content-language" content="${lang === 'es' ? 'es-US' : 'en-US'}" />
   <meta name="theme-color" content="#558203" />
 
   <!-- JSON-LD Structured Data -->
@@ -825,6 +828,7 @@ const townPage = (cityName, list) => {
       structured: [itemList, breadcrumbs, faqSchema],
       place: `${cityName}, New Mexico`,
       geo: city.geo,
+      alternates: { en: path, es: townUrlEs(cityName) },
     }) +
     `
 <main class="article-container" id="main-content" tabindex="-1">
@@ -835,6 +839,7 @@ const townPage = (cityName, list) => {
       <a href="/${OUT_DIR}/">Dispensaries Near El Paso</a>
       <span class="sep">›</span>
       <span>${esc(cityName)}, NM</span>
+      <a class="lang-switch" href="${townUrlEs(cityName)}" lang="es" hreflang="es">🌐 Español</a>
     </nav>
 
     <div class="article-header">
@@ -1077,6 +1082,7 @@ const lateNightPage = () => {
       structured: [itemList, breadcrumbs, faqSchema],
       place: 'Sunland Park, New Mexico',
       geo: CITIES['Sunland Park'].geo,
+      alternates: { en: path, es: LATE_URL_ES },
     }) +
     `
 <main class="article-container" id="main-content" tabindex="-1">
@@ -1087,6 +1093,7 @@ const lateNightPage = () => {
       <a href="/${OUT_DIR}/">Dispensaries Near El Paso</a>
       <span class="sep">›</span>
       <span>Open late</span>
+      <a class="lang-switch" href="${LATE_URL_ES}" lang="es" hreflang="es">🌐 Español</a>
     </nav>
 
     <div class="article-header">
@@ -1193,6 +1200,463 @@ const lateNightPage = () => {
   );
 };
 
+
+// ── Spanish versions (es/) ─────────────────────────────────────────
+// Spanish town pages and late-night guide, from the same data as the
+// English ones. They live in es/ so sync-chrome gives them the Spanish
+// header and footer. Shop links still go to the English shop pages.
+const ES_DIR = 'es';
+const townFileEs = (cityName) => `dispensarios-${CITIES[cityName].slug}-nm.html`;
+const townUrlEs = (cityName) => `/${ES_DIR}/${townFileEs(cityName)}`;
+const LATE_FILE_ES = 'dispensarios-abiertos-tarde-cerca-de-el-paso.html';
+const LATE_URL_ES = `/${ES_DIR}/${LATE_FILE_ES}`;
+
+const CITIES_ES = {
+  'Sunland Park': {
+    drive: 'a unos 15 minutos del centro de El Paso',
+    driveShort: '~15 min del centro de El Paso',
+    blurb:
+      'Sunland Park está pegado al lado oeste de El Paso, y por eso tiene más dispensarios con licencia que cualquier otro pueblo de la frontera. Desde la I-10 y Sunland Park Drive cruzas la línea estatal en pocos minutos, y la mayoría de las tiendas están sobre McNutt Road y Appaloosa Drive.',
+  },
+  'Santa Teresa': {
+    drive: 'a unos 20 minutos del oeste de El Paso',
+    driveShort: '~20 min del oeste de El Paso',
+    blurb:
+      'Santa Teresa es el tramo más tranquilo de la línea con Nuevo México, al noroeste de El Paso, por la NM-136 o Artcraft Road. Menos tiendas, filas más cortas y un viaje fácil desde el Upper Valley y el Westside.',
+  },
+  Chaparral: {
+    drive: 'a unos 30 minutos del noreste de El Paso',
+    driveShort: '~30 min del noreste de El Paso',
+    blurb:
+      'Chaparral es el pueblo de Nuevo México con cannabis más cercano al noreste de El Paso y a Fort Bliss, siguiendo la Dyer Street y la carretera 213.',
+  },
+  Anthony: {
+    drive: 'a unos 25 minutos al norte de El Paso por la I-10',
+    driveShort: '~25 min al norte por la I-10',
+    blurb:
+      'Anthony, Nuevo México, está sobre la I-10 en la línea con Texas, la parada natural si vas manejando de El Paso hacia Las Cruces.',
+  },
+};
+
+const DAY_ES = { mon: 'lun', tue: 'mar', wed: 'mié', thu: 'jue', fri: 'vie', sat: 'sáb', sun: 'dom' };
+const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MONTHS_ES_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const monthEs = (key) => `${MONTHS_ES[Number(key.slice(5)) - 1]} de ${key.slice(0, 4)}`;
+const capital = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const timeEs = (t) => {
+  if (/^12:00 AM$/.test(t.trim())) return 'medianoche';
+  const m = t.trim().match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);
+  return `${m[1]}${m[2] === '00' ? '' : ':' + m[2]} ${m[3] === 'AM' ? 'a. m.' : 'p. m.'}`;
+};
+const prettyHoursEs = (v) => {
+  if (v === 'Open 24 hours') return 'abierto 24 horas';
+  if (v === 'Closed') return 'cerrado';
+  const [o, c] = v.split('-');
+  return `${timeEs(o)}–${timeEs(c)}`;
+};
+const hoursGroupsEs = (h) => {
+  const out = [];
+  for (const day of DAYS) {
+    const last = out.at(-1);
+    if (last && last.value === h[day]) last.to = day;
+    else out.push({ from: day, to: day, value: h[day] });
+  }
+  if (out.length === 1) return [`Todos los días, ${prettyHoursEs(out[0].value)}`];
+  return out.map((g) => `${capital(DAY_ES[g.from])}${g.to !== g.from ? '–' + DAY_ES[g.to] : ''}, ${prettyHoursEs(g.value)}`);
+};
+const daysWhereEs = (h, test) => {
+  const hit = DAYS.filter((d) => test(h[d]));
+  if (hit.length === 7) return 'todos los días';
+  const runs = [];
+  for (const d of hit) {
+    const last = runs.at(-1);
+    if (last && DAYS.indexOf(d) === DAYS.indexOf(last.to) + 1) last.to = d;
+    else runs.push({ from: d, to: d });
+  }
+  return runs.map((r) => (r.from === r.to ? DAY_ES[r.from] : `de ${DAY_ES[r.from]} a ${DAY_ES[r.to]}`)).join(', ');
+};
+const moneyEs = (n) =>
+  n >= 1e6 ? `$${(n / 1e6).toFixed(1)} millones` : `$${Math.round(n / 1000).toLocaleString('en-US')},000`;
+const yList = (items) => (items.length < 2 ? items[0] || '' : `${items.slice(0, -1).join(', ')} y ${items.at(-1)}`);
+const offeringsEs = (d) => {
+  const out = [];
+  if (d.hasAdultUse) out.push('recreativo (21+)');
+  if (d.hasMedical) out.push('medicinal');
+  if (d.hasConsumption) out.push('salón de consumo');
+  return yList(out);
+};
+const checkedOnEs = (d) => {
+  const [y, m, day] = d.hoursChecked.split('-');
+  return `${Number(day)} de ${MONTHS_ES[Number(m) - 1]} de ${y}`;
+};
+const clockEs = (min) => (min >= 24 * 60 ? 'medianoche' : timeEs(`${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, '0')} ${min >= 720 ? 'PM' : 'AM'}`));
+
+const breadcrumbEs = (name, path) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${ORIGIN}/` },
+    { '@type': 'ListItem', position: 2, name: 'Dispensarios cerca de El Paso', item: `${ORIGIN}/${OUT_DIR}/` },
+    { '@type': 'ListItem', position: 3, name, item: `${ORIGIN}${path}` },
+  ],
+});
+const faqHtmlEs = (faqs) =>
+  faqs.map((f) => `<div class="faq-item">
+          <h3>${esc(f.q)}</h3>
+          <p>${esc(f.a)}</p>
+        </div>`).join('\n        ');
+const faqSchemaOf = (faqs) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+
+const townPageEs = (cityName, list) => {
+  const city = CITIES[cityName];
+  const cityEs = CITIES_ES[cityName];
+  const path = townUrlEs(cityName);
+  const open = list.filter((d) => !d.closed);
+  const closed = list.filter((d) => d.closed);
+  const ordered = [...open].sort((a, b) => (SPONSORS.has(b.id) ? 1 : 0) - (SPONSORS.has(a.id) ? 1 : 0));
+  const sponsors = ordered.filter((d) => SPONSORS.has(d.id));
+  const lounges = open.filter((d) => d.hasConsumption);
+  const driveThru = open.filter(hasDriveThru);
+  const late = open.filter(opensUntilMidnight);
+  const medical = open.filter((d) => d.hasMedical);
+  const sales = townSales(cityName);
+  const byId = Object.fromEntries(ALL.map((d) => [d.id, d]));
+  const top = sales.ranked.map(([id, total]) => [byId[id], total]).filter(([d]) => d && !d.closed).slice(0, 5);
+  const latestEs = monthEs(SALES.latest);
+  const first = SALES.ytdKeys[0];
+  const ytdEs = `${MONTHS_ES_SHORT[Number(first.slice(5)) - 1]}–${MONTHS_ES_SHORT[Number(SALES.latest.slice(5)) - 1]} ${SALES.year}`;
+  const yoy = sales.lastYear ? (sales.ytd - sales.lastYear) / sales.lastYear : null;
+  const pending = SALES.mayChange.map(monthEs);
+  const names = (arr) => yList(arr.map((d) => d.name));
+  const withHours = open.find((d) => d.hours);
+
+  const title = `Dispensarios en ${cityName}, NM: ${open.length} tiendas abiertas cerca de El Paso`;
+  const description = `Los ${open.length} dispensarios abiertos en ${cityName}, Nuevo México, ${cityEs.drive}: direcciones, teléfonos, horarios, salones de consumo y las tiendas que más venden según el estado.`;
+
+  const faqs = [
+    {
+      q: `¿Cuántos dispensarios hay en ${cityName}, NM?`,
+      a: `${cityName} tiene ${open.length} dispensario${open.length === 1 ? '' : 's'} abierto${open.length === 1 ? '' : 's'} con licencia en nuestro directorio${closed.length ? `, además de ${closed.length} que ${closed.length === 1 ? 'cerró' : 'cerraron'}` : ''}.`,
+    },
+    {
+      q: `¿Qué tan lejos está ${cityName} de El Paso?`,
+      a: `${cityName} está ${cityEs.drive}. No hay cruce fronterizo en el camino; solo cruzas la línea estatal entre Texas y Nuevo México.`,
+    },
+    {
+      q: `¿Hay un salón de consumo en ${cityName}?`,
+      a: lounges.length
+        ? `Sí. ${names(lounges)} ${lounges.length === 1 ? 'tiene' : 'tienen'} licencia para consumir en el lugar.`
+        : `Ninguna de las tiendas abiertas en ${cityName} tiene licencia para consumir en el lugar por ahora.`,
+    },
+    {
+      q: `¿Puedo comprar en ${cityName} con una identificación de Texas?`,
+      a: 'Sí. Cualquier persona de 21 años o más puede comprar cannabis recreativo en Nuevo México con una identificación oficial vigente con foto, incluida una licencia de Texas. Llevarlo de regreso a Texas sigue siendo ilegal.',
+    },
+  ];
+
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Dispensarios en ${cityName}, NM`,
+    numberOfItems: ordered.length,
+    itemListElement: ordered.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `${ORIGIN}${urlFor(d)}` })),
+  };
+  const shopLine = (d) =>
+    `<li><a href="${urlFor(d)}">${esc(d.name)}</a> — ${esc(d.address)}${d.phone ? ` · <a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a>` : ''}</li>`;
+
+  return (
+    head({
+      title,
+      description,
+      path,
+      keywords: [`dispensario ${cityName}`, `dispensarios en ${cityName} NM`, 'dispensario cerca de El Paso', 'mota cerca de El Paso', 'cannabis Nuevo México'].join(', '),
+      structured: [itemList, breadcrumbEs(`${cityName}, NM`, path), faqSchemaOf(faqs)],
+      place: `${cityName}, New Mexico`,
+      geo: city.geo,
+      lang: 'es',
+      alternates: { en: townUrl(cityName), es: path },
+    }) +
+    `
+<main class="article-container" id="main-content" tabindex="-1">
+  <article>
+    <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span class="sep">›</span>
+      <a href="/${OUT_DIR}/">Dispensarios cerca de El Paso</a>
+      <span class="sep">›</span>
+      <span>${esc(cityName)}, NM</span>
+      <a class="lang-switch" href="${townUrl(cityName)}" lang="en" hreflang="en">🌐 English</a>
+    </nav>
+
+    <div class="article-header">
+      <h1 class="article-title">Dispensarios en ${esc(cityName)}, NM: ${open.length} tiendas abiertas cerca de El Paso</h1>
+      <div class="article-meta">
+        <div class="article-meta-item">🏪 ${open.length} tiendas abiertas</div>
+        <div class="article-meta-item">🚗 ${esc(cityEs.driveShort)}</div>
+        ${lounges.length ? `<div class="article-meta-item">🛋 ${lounges.length} ${lounges.length === 1 ? 'salón' : 'salones'} de consumo</div>` : ''}
+        <div class="article-meta-item">📊 Ventas del estado hasta ${esc(latestEs)}</div>
+      </div>
+    </div>
+
+    <div class="article-content">
+      <p>${esc(cityEs.blurb)}</p>
+      <p>${esc(cityName)} está ${esc(cityEs.drive)}. Todas las tiendas de esta página tienen licencia de Nuevo México y venden a adultos de 21 años o más con identificación oficial con foto, incluida una licencia de Texas. También puedes <a href="/es/mapa-de-dispensarios.html">verlas en el mapa</a> o <a href="/es/ofertas.html">ver las ofertas de la semana</a>.</p>
+
+      ${
+        sponsors.length
+          ? `<div class="method-box">
+        <h4>Patrocinadores en ${esc(cityName)}</h4>
+        <ul>
+          ${sponsors.map(shopLine).join('\n          ')}
+        </ul>
+      </div>`
+          : `<div class="method-box">
+        <h4>¿Tienes una tienda en ${esc(cityName)}?</h4>
+        <p>Actualizar tu ficha y compartir ofertas es gratis: <a href="/partner.html">reclama tu ficha</a>. Los patrocinadores aparecen primero en esta página, en el mapa y en la página de ofertas. <a href="/partnerships.html#packages">Ver el paquete de patrocinio →</a></p>
+      </div>`
+      }
+
+      <h2 id="resumen">${esc(cityName)} de un vistazo</h2>
+      <table class="measurements-table">
+        <tbody>
+          <tr><td><strong>Dispensarios abiertos</strong></td><td>${open.length}</td></tr>
+          <tr><td><strong>Distancia desde El Paso</strong></td><td>${esc(cityEs.drive)}</td></tr>
+          <tr><td><strong>También venta medicinal</strong></td><td>${medical.length} de ${open.length} tiendas</td></tr>
+          <tr><td><strong>Salones de consumo</strong></td><td>${lounges.length ? esc(names(lounges)) : 'Ninguno por ahora'}</td></tr>
+          <tr><td><strong>Abiertos hasta medianoche o más</strong></td><td>${late.length ? esc(names(late)) : 'Ninguno que lo publique'}</td></tr>
+          <tr><td><strong>Servicio en auto (según nuestras fichas)</strong></td><td>${driveThru.length ? esc(names(driveThru)) : 'Ninguno registrado'}</td></tr>
+          <tr><td><strong>Ventas, ${esc(latestEs)}</strong></td><td>${moneyEs(sales.month)}</td></tr>
+          <tr><td><strong>Ventas, ${esc(ytdEs)}</strong></td><td>${moneyEs(sales.ytd)}${yoy !== null ? ` (${yoy >= 0 ? 'subieron' : 'bajaron'} ${pct(Math.abs(yoy))} frente a los mismos meses de ${Number(SALES.year) - 1})` : ''}</td></tr>
+          <tr><td><strong>Parte de las ventas de la frontera</strong></td><td>${pct(sales.share)} de todas las ventas en Sunland Park, Santa Teresa, Anthony y Chaparral, ${esc(ytdEs)}</td></tr>
+        </tbody>
+      </table>
+      <p class="topic-source">Las ventas son los totales que las tiendas reportaron a la División de Control de Cannabis de Nuevo México. ${pending.length ? `No incluimos ${esc(yList(pending))} porque el estado dice que algunas tiendas aún no terminan de reportarlos tras el cambio de su sistema de rastreo en septiembre de 2026.` : ''} <a href="/data.html">Ver todos los meses en el panel de ventas →</a></p>
+
+      ${
+        top.length
+          ? `<h2 id="mas-vendidos">Las tiendas que más venden en ${esc(cityName)}</h2>
+      <p>Ordenadas por las ventas reportadas al estado, ${esc(ytdEs)}. Las ventas muestran dónde compra la gente; no son una reseña.</p>
+      <ol>
+        ${top.map(([d, total]) => `<li><a href="${urlFor(d)}">${esc(d.name)}</a> — ${moneyEs(total)} · <a href="${esc(ShopSales.salesUrl(d.id))}">mes por mes</a></li>`).join('\n        ')}
+      </ol>`
+          : ''
+      }
+
+      <h2 id="todas">Todos los dispensarios abiertos en ${esc(cityName)}</h2>
+      <table class="measurements-table">
+        <thead>
+          <tr><th>Dispensario</th><th>Dirección</th><th>Teléfono</th><th>Horario</th></tr>
+        </thead>
+        <tbody>
+          ${ordered
+            .map(
+              (d) => `<tr>
+            <td><a href="${urlFor(d)}">${esc(d.name)}</a>${SPONSORS.has(d.id) ? ' (Patrocinador)' : ''}<br /><small>${esc(offeringsEs(d))}</small></td>
+            <td>${esc(d.address)}</td>
+            <td>${d.phone ? `<a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a>` : '—'}</td>
+            <td>${d.hours ? hoursGroupsEs(d.hours).map(esc).join('<br />') : 'No publicado'}</td>
+          </tr>`
+            )
+            .join('\n          ')}
+        </tbody>
+      </table>
+      <p>${withHours ? `Los horarios vienen del sitio web de cada tienda, revisados el ${esc(checkedOnEs(withHours))}. Si el sitio de una tienda no publica su horario, lo decimos en vez de adivinar. En días festivos puede cambiar, así que llama antes de ir de noche. <a href="${LATE_URL_ES}">Ver quién abre hasta más tarde →</a>` : 'Llama antes de ir; los horarios cambian seguido.'}</p>
+
+      ${
+        lounges.length
+          ? `<h2 id="salones">Dónde puedes consumir en el lugar</h2>
+      <p>El cannabis comprado en Nuevo México no puede regresar a Texas ni usarse en público. Un salón con licencia es el lugar legal para usarlo ahí mismo.</p>
+      <ul>
+        ${lounges.map(shopLine).join('\n        ')}
+      </ul>
+      <p><a href="/es/salones-de-consumo.html">Todos los salones de consumo cerca de El Paso →</a></p>`
+          : ''
+      }
+
+      ${
+        closed.length
+          ? `<h2 id="cerrados">Tiendas cerradas</h2>
+      <p>Estas tiendas de ${esc(cityName)} cerraron. Las dejamos aquí para que quien las busque lo sepa antes de manejar hasta allá.</p>
+      <ul>
+        ${closed.map((d) => `<li>${esc(d.name)} — ${esc(d.address)}</li>`).join('\n        ')}
+      </ul>`
+          : ''
+      }
+
+      <h2 id="antes-de-ir">Antes de cruzar</h2>
+      <div class="warning-box">
+        <h4>Las reglas que importan</h4>
+        <p>Lleva una identificación oficial con foto; debes tener 21 años o más. Nuevo México permite comprar hasta 2 onzas de flor, 16 gramos de concentrado y 800 miligramos en comestibles a la vez (<a href="/es/cuanto-puedo-comprar.html">calcula tu compra</a>). Lo que compres se queda en Nuevo México: llevarlo a Texas sigue siendo delito, y manejar drogado es ilegal en ambos estados.</p>
+      </div>
+
+      <h2 id="preguntas">Preguntas frecuentes sobre los dispensarios de ${esc(cityName)}</h2>
+      <div class="faq-section">
+        ${faqHtmlEs(faqs)}
+      </div>
+
+      <h2 id="mas">Otros pueblos de la frontera</h2>
+      <ul>
+        ${TOWN_ORDER.filter((t) => t !== cityName).map((t) => `<li><a href="${townUrlEs(t)}">Dispensarios en ${esc(t)}, NM</a> — ${esc(CITIES_ES[t].driveShort)}</li>`).join('\n        ')}
+        <li><a href="${LATE_URL_ES}">Dispensarios abiertos tarde cerca de El Paso</a></li>
+        <li><a href="/education/es/">Guías de cannabis en español</a></li>
+      </ul>
+    </div>
+  </article>
+</main>
+` +
+    tail
+  );
+};
+
+const lateNightPageEs = () => {
+  const path = LATE_URL_ES;
+  const open = ALL.filter((d) => !d.closed);
+  const withHours = open.filter((d) => d.hours);
+  const latest = (d) => Math.max(...DAYS.map((day) => closeMin(d.hours[day]) || 0));
+  const earliest = (d) => Math.min(...DAYS.map((day) => openMin(d.hours[day]) ?? 24 * 60));
+  const midnight = withHours.filter((d) => latest(d) >= 24 * 60).sort((a, b) => earliest(a) - earliest(b));
+  const eleven = withHours.filter((d) => latest(d) >= 23 * 60 && latest(d) < 24 * 60);
+  const early = withHours.filter((d) => earliest(d) <= 7 * 60).sort((a, b) => earliest(a) - earliest(b));
+  const byLatest = [...withHours].sort((a, b) => latest(b) - latest(a) || earliest(a) - earliest(b));
+  const checked = withHours.length ? checkedOnEs(withHours[0]) : '';
+  const unsourced24 = open.filter((d) => !d.hours && (d.tags || []).some((t) => /24 hours/i.test(t)));
+  const driveLater = withHours.filter((d) => /drive-thru/i.test(d.hoursNote || ''));
+
+  const title = 'Dispensarios abiertos tarde cerca de El Paso';
+  const description = `Qué dispensarios cerca de El Paso cierran más tarde y abren más temprano, según el horario en el sitio web de cada tienda. ${midnight.length} cierran a medianoche al menos algunos días.`;
+  const line = (d, extra) => `<li><a href="${urlFor(d)}">${esc(d.name)}</a>, <a href="${townUrlEs(d.city)}">${esc(d.city)}</a> — ${esc(extra)}</li>`;
+
+  const faqs = [
+    {
+      q: '¿Qué dispensario cerca de El Paso cierra más tarde?',
+      a: midnight.length
+        ? `${yList(midnight.map((d) => d.name))} cierran a medianoche al menos algunos días, lo más tarde entre las tiendas que publican su horario en su propio sitio web.`
+        : 'Ninguna de las tiendas que publican su horario cierra después de las 11 p. m.',
+    },
+    {
+      q: '¿Qué dispensario cerca de El Paso abre más temprano?',
+      a: early.length
+        ? `${early[0].name}, en ${early[0].city}, abre a las ${clockEs(earliest(early[0]))}, lo más temprano entre las tiendas que publican su horario.`
+        : 'Ninguna de las tiendas que publican su horario abre antes de las 7 a. m.',
+    },
+    {
+      q: '¿Hay un dispensario abierto las 24 horas cerca de El Paso?',
+      a: `Ninguna de las ${withHours.length} tiendas que publican su horario en su sitio web dice abrir las 24 horas.${unsourced24.length ? ` Nuestra ficha de ${yList(unsourced24.map((d) => d.name))} dice desde hace tiempo que abre las 24 horas, pero la tienda no tiene sitio web donde confirmarlo, así que llama antes de ir.` : ''}`,
+    },
+    {
+      q: '¿Puedo consumir cannabis justo después de comprarlo de noche?',
+      a: 'No en público ni en tu carro. En Nuevo México se permite en casa o en un salón de consumo con licencia, y llevarlo a Texas sigue siendo delito. Manejar drogado es ilegal en ambos estados.',
+    },
+  ];
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Dispensarios abiertos tarde cerca de El Paso',
+    numberOfItems: byLatest.length,
+    itemListElement: byLatest.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `${ORIGIN}${urlFor(d)}` })),
+  };
+
+  return (
+    head({
+      title,
+      description,
+      path,
+      keywords: 'dispensario abierto tarde El Paso, dispensario abierto ahora El Paso, dispensario 24 horas El Paso, horario dispensarios Sunland Park, dispensario abierto medianoche',
+      structured: [itemList, breadcrumbEs('Abiertos tarde', path), faqSchemaOf(faqs)],
+      place: 'Sunland Park, New Mexico',
+      geo: CITIES['Sunland Park'].geo,
+      lang: 'es',
+      alternates: { en: `/${OUT_DIR}/${LATE_FILE}`, es: path },
+    }) +
+    `
+<main class="article-container" id="main-content" tabindex="-1">
+  <article>
+    <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span class="sep">›</span>
+      <a href="/${OUT_DIR}/">Dispensarios cerca de El Paso</a>
+      <span class="sep">›</span>
+      <span>Abiertos tarde</span>
+      <a class="lang-switch" href="/${OUT_DIR}/${LATE_FILE}" lang="en" hreflang="en">🌐 English</a>
+    </nav>
+
+    <div class="article-header">
+      <h1 class="article-title">Dispensarios abiertos tarde cerca de El Paso</h1>
+      <div class="article-meta">
+        <div class="article-meta-item">🌙 ${midnight.length} abiertos hasta medianoche</div>
+        <div class="article-meta-item">🕖 ${early.length} abren a las 7 a. m. o antes</div>
+        <div class="article-meta-item">📋 Horarios revisados el ${esc(checked)}</div>
+      </div>
+    </div>
+
+    <div class="article-content">
+      <p>En El Paso no hay dispensarios, así que una vuelta de noche significa cruzar a Nuevo México. Cada horario de esta página viene del sitio web de la tienda, revisado el ${esc(checked)}. ${withHours.length} de las ${open.length} tiendas abiertas cerca de El Paso publican su horario ahí; para las demás, llama antes. En días festivos puede cambiar.</p>
+
+      <div class="method-box">
+        <h4>¿Tu tienda abre hasta tarde?</h4>
+        <p>Si tu horario no aparece aquí, <a href="/partner.html">mándalo desde tu ficha gratuita</a>. Los patrocinadores aparecen primero en el mapa, en las páginas de cada pueblo y en la página de ofertas. <a href="/partnerships.html#packages">Ver el paquete de patrocinio →</a></p>
+      </div>
+
+      <h2 id="medianoche">Abiertos hasta medianoche</h2>
+      ${midnight.length ? `<ul>
+        ${midnight.map((d) => line(d, `hasta medianoche ${daysWhereEs(d.hours, (v) => closeMin(v) >= 24 * 60)}`)).join('\n        ')}
+      </ul>` : '<p>Ninguna de las tiendas que publican su horario abre hasta medianoche.</p>'}
+      ${driveLater.length ? `<p>Algunos servicios en auto abren más tarde que la tienda: ${driveLater.map((d) => `<a href="${urlFor(d)}">${esc(d.name)}</a>`).join(', ')}. Revisa su ficha para el horario.</p>` : ''}
+
+      ${eleven.length ? `<h2 id="once">Abiertos hasta las 11 p. m.</h2>
+      <ul>
+        ${eleven.map((d) => line(d, `hasta las 11 p. m. ${daysWhereEs(d.hours, (v) => closeMin(v) >= 23 * 60)}`)).join('\n        ')}
+      </ul>` : ''}
+
+      <h2 id="temprano">Abiertos temprano</h2>
+      ${early.length ? `<ul>
+        ${early.map((d) => line(d, `abre a las ${clockEs(earliest(d))} ${daysWhereEs(d.hours, (v) => openMin(v) !== null && openMin(v) <= earliest(d))}`)).join('\n        ')}
+      </ul>` : '<p>Ninguna de las tiendas que publican su horario abre antes de las 7 a. m.</p>'}
+
+      <h2 id="horarios">Todas las tiendas con horario publicado, de la que cierra más tarde a la que cierra más temprano</h2>
+      <table class="measurements-table">
+        <thead>
+          <tr><th>Dispensario</th><th>Pueblo</th><th>Horario</th></tr>
+        </thead>
+        <tbody>
+          ${byLatest.map((d) => `<tr>
+            <td><a href="${urlFor(d)}">${esc(d.name)}</a></td>
+            <td><a href="${townUrlEs(d.city)}">${esc(d.city)}</a></td>
+            <td>${hoursGroupsEs(d.hours).map(esc).join('<br />')}</td>
+          </tr>`).join('\n          ')}
+        </tbody>
+      </table>
+      ${unsourced24.length ? `<p>${esc(yList(unsourced24.map((d) => d.name)))} aparece en este sitio como abierto las 24 horas, pero no tiene sitio web donde confirmarlo. Llama antes de ir.</p>` : ''}
+
+      <h2 id="antes-de-ir">Antes de manejar de noche</h2>
+      <div class="warning-box">
+        <h4>Las reglas siguen igual a medianoche</h4>
+        <p>Lleva una identificación oficial con foto; debes tener 21 años o más. El cannabis comprado en Nuevo México no puede regresar a Texas, ni usarse en público o en tu carro. Un <a href="/es/salones-de-consumo.html">salón de consumo</a> con licencia es el lugar legal para usarlo ahí mismo, y manejar drogado es ilegal en ambos estados.</p>
+      </div>
+
+      <h2 id="preguntas">Preguntas frecuentes</h2>
+      <div class="faq-section">
+        ${faqHtmlEs(faqs)}
+      </div>
+
+      <h2 id="mas">Sigue leyendo</h2>
+      <ul>
+        ${TOWN_ORDER.map((t) => `<li><a href="${townUrlEs(t)}">Dispensarios en ${esc(t)}, NM</a></li>`).join('\n        ')}
+        <li><a href="/es/mapa-de-dispensarios.html">El mapa de dispensarios</a></li>
+        <li><a href="/es/cuanto-puedo-comprar.html">¿Cuánto puedo comprar?</a></li>
+      </ul>
+    </div>
+  </article>
+</main>
+` +
+    tail
+  );
+};
+
 // ── Build ──────────────────────────────────────────────────────────
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -1212,6 +1676,10 @@ writeFileSync(`${OUT_DIR}/index.html`, hubPage(byCity));
 
 written.add(LATE_FILE);
 writeFileSync(`${OUT_DIR}/${LATE_FILE}`, lateNightPage());
+
+mkdirSync(ES_DIR, { recursive: true });
+writeFileSync(`${ES_DIR}/${LATE_FILE_ES}`, lateNightPageEs());
+for (const cityName of TOWN_ORDER) writeFileSync(`${ES_DIR}/${townFileEs(cityName)}`, townPageEs(cityName, byCity[cityName] || []));
 
 for (const cityName of TOWN_ORDER) {
   const file = townFile(cityName);
