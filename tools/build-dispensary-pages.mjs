@@ -689,6 +689,8 @@ const hubPage = (byCity) => {
   <div class="article-content">
     <p>There are no dispensaries inside El Paso, because Texas has not legalized cannabis sales. Every shop below is in New Mexico, where adult-use cannabis is legal for anyone 21 and older with a valid photo ID — a Texas license included. The nearest of them is closer to downtown El Paso than most of the east side.</p>
 
+    <p>Heading over late? See <a href="/${OUT_DIR}/${LATE_FILE}">which shops are open latest</a>.</p>
+
     <p>New to this? Start with the <a href="/el-paso-cannabis.html">complete cannabis near El Paso guide</a>, or read <a href="/education/new-mexico-vs-texas-cannabis-laws-border-guide.html">what the law actually says on each side of the line</a>.</p>
 
     ${cityOrder.map(section).join('\n')}
@@ -967,6 +969,230 @@ const townPage = (cityName, list) => {
   );
 };
 
+
+// ── Late-night guide ───────────────────────────────────────────────
+// /dispensaries/open-late-near-el-paso.html — who is open latest and
+// earliest, built only from hours copied off each shop's own site
+// (data/dispensaries.js). Shops without sourced hours are never
+// guessed at; the page says how many those are.
+const LATE_FILE = 'open-late-near-el-paso.html';
+const minutes = (t) => {
+  const m = t.trim().match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);
+  return ((Number(m[1]) % 12) + (m[3] === 'PM' ? 12 : 0)) * 60 + Number(m[2]);
+};
+// Closing time in minutes after the opening day's midnight; a close
+// at 12:00 AM counts as 24:00.
+const closeMin = (v) => {
+  if (!v || v === 'Closed') return null;
+  if (v === 'Open 24 hours') return 24 * 60;
+  const c = minutes(v.split('-')[1]);
+  return c === 0 ? 24 * 60 : c;
+};
+const openMin = (v) => (!v || v === 'Closed' ? null : v === 'Open 24 hours' ? 0 : minutes(v.split('-')[0]));
+const clock = (m) => (m >= 24 * 60 ? 'midnight' : prettyHours(`${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 720 ? 'PM' : 'AM'}`));
+const daysWhere = (h, test) => {
+  const hit = DAYS.filter((d) => test(h[d]));
+  if (hit.length === 7) return 'every day';
+  // compress runs: Thu–Sat
+  const runs = [];
+  for (const d of hit) {
+    const last = runs.at(-1);
+    if (last && DAYS.indexOf(d) === DAYS.indexOf(last.to) + 1) last.to = d;
+    else runs.push({ from: d, to: d });
+  }
+  return runs.map((r) => (r.from === r.to ? DAY_SHORT[r.from] : `${DAY_SHORT[r.from]}–${DAY_SHORT[r.to]}`)).join(', ');
+};
+
+const lateNightPage = () => {
+  const path = `/${OUT_DIR}/${LATE_FILE}`;
+  const open = ALL.filter((d) => !d.closed);
+  const withHours = open.filter((d) => d.hours);
+  const latest = (d) => Math.max(...DAYS.map((day) => closeMin(d.hours[day]) || 0));
+  const earliest = (d) => Math.min(...DAYS.map((day) => openMin(d.hours[day]) ?? 24 * 60));
+  const midnight = withHours.filter((d) => latest(d) >= 24 * 60).sort((a, b) => earliest(a) - earliest(b));
+  const eleven = withHours.filter((d) => latest(d) >= 23 * 60 && latest(d) < 24 * 60);
+  const early = withHours.filter((d) => earliest(d) <= 7 * 60).sort((a, b) => earliest(a) - earliest(b));
+  const byLatest = [...withHours].sort((a, b) => latest(b) - latest(a) || earliest(a) - earliest(b));
+  const checked = withHours.length ? checkedOn(withHours[0]) : '';
+  const unsourced24 = open.filter((d) => !d.hours && (d.tags || []).some((t) => /24 hours/i.test(t)));
+
+  const title = 'Late-Night Dispensaries Near El Paso: Who Is Open Latest';
+  const description = `Which dispensaries near El Paso stay open latest and open earliest, from hours on each shop's own website. ${midnight.length} list closing at midnight on at least some days.`;
+
+  const line = (d, extra) =>
+    `<li><a href="${urlFor(d)}">${esc(d.name)}</a>, <a href="${townUrl(d.city)}">${esc(d.city)}</a> — ${esc(extra)}${d.hoursNote ? ` <small>${esc(d.hoursNote)}</small>` : ''}</li>`;
+
+  const faqs = [
+    {
+      q: 'What dispensary near El Paso is open latest?',
+      a: midnight.length
+        ? `${andList(midnight.map((d) => d.name))} list closing at midnight on at least some days, the latest of any shop whose own website gives hours.`
+        : 'None of the shops whose websites list hours stays open past 11 PM.',
+    },
+    {
+      q: 'What dispensary near El Paso opens earliest?',
+      a: early.length
+        ? `${early[0].name} in ${early[0].city} opens at ${clock(earliest(early[0]))}, the earliest of any shop whose own website gives hours.`
+        : 'None of the shops whose websites list hours opens before 7 AM.',
+    },
+    {
+      q: 'Is there a 24-hour dispensary near El Paso?',
+      a: `None of the ${withHours.length} shops whose own websites list hours says it is open 24 hours.${unsourced24.length ? ` Our listing for ${andList(unsourced24.map((d) => d.name))} has long said it is open 24 hours, but the shop has no website where we could confirm that, so call before you go.` : ''}`,
+    },
+    {
+      q: 'Can I use cannabis right after I buy it late at night?',
+      a: 'Not in public and not in your car. New Mexico allows use at home or in a licensed consumption lounge, and taking cannabis back into Texas is still a crime. Driving high is illegal in both states.',
+    },
+  ];
+
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Late-night dispensaries near El Paso',
+    numberOfItems: byLatest.length,
+    itemListElement: byLatest.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `${ORIGIN}${urlFor(d)}` })),
+  };
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Dispensaries Near El Paso', item: `${ORIGIN}/${OUT_DIR}/` },
+      { '@type': 'ListItem', position: 3, name: 'Open late', item: `${ORIGIN}${path}` },
+    ],
+  };
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+
+  return (
+    head({
+      title,
+      description,
+      path,
+      keywords:
+        'late night dispensary El Paso, dispensary open late near El Paso, dispensary open now El Paso, 24 hour dispensary El Paso, Sunland Park dispensary hours, Chaparral dispensary hours, dispensary open midnight',
+      structured: [itemList, breadcrumbs, faqSchema],
+      place: 'Sunland Park, New Mexico',
+      geo: CITIES['Sunland Park'].geo,
+    }) +
+    `
+<main class="article-container" id="main-content" tabindex="-1">
+  <article>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">›</span>
+      <a href="/${OUT_DIR}/">Dispensaries Near El Paso</a>
+      <span class="sep">›</span>
+      <span>Open late</span>
+    </nav>
+
+    <div class="article-header">
+      <h1 class="article-title">Late-Night Dispensaries Near El Paso: Who Is Open Latest</h1>
+      <div class="article-meta">
+        <div class="article-meta-item">🌙 ${midnight.length} open until midnight</div>
+        <div class="article-meta-item">🕖 ${early.length} open by 7 AM</div>
+        <div class="article-meta-item">📋 Hours checked ${esc(checked)}</div>
+      </div>
+    </div>
+
+    <div class="article-content">
+      <p>There are no dispensaries in El Paso, so a late run means crossing into New Mexico. Every time on this page comes from the shop's own website, checked ${esc(checked)}. ${withHours.length} of the ${open.length} open shops near El Paso list their hours there; for the rest, call ahead. Holiday hours can differ.</p>
+
+      <div class="method-box">
+        <h4>Run a shop that's open late?</h4>
+        <p>If your hours aren't here, <a href="/partner.html">send them through your free listing</a>. Sponsors are listed first on the map, the town pages and the deals page. <a href="/partnerships.html#packages">See the sponsor package →</a></p>
+      </div>
+
+      <h2 id="midnight">Open Until Midnight</h2>
+      ${
+        midnight.length
+          ? `<ul>
+        ${midnight.map((d) => line(d, `until midnight ${daysWhere(d.hours, (v) => closeMin(v) >= 24 * 60)}`)).join('\n        ')}
+      </ul>`
+          : '<p>None of the shops whose websites list hours stays open until midnight.</p>'
+      }
+
+      ${
+        withHours.some((d) => /drive-thru/i.test(d.hoursNote || ''))
+          ? `<p>Some drive-thrus stay open after the store closes: ${withHours
+              .filter((d) => /drive-thru/i.test(d.hoursNote || ''))
+              .map((d) => `<a href="${urlFor(d)}">${esc(d.name)}</a> (${esc(d.hoursNote)})`)
+              .join('; ')}</p>`
+          : ''
+      }
+
+      ${
+        eleven.length
+          ? `<h2 id="eleven">Open Until 11 PM</h2>
+      <ul>
+        ${eleven.map((d) => line(d, `until 11 PM ${daysWhere(d.hours, (v) => closeMin(v) >= 23 * 60)}`)).join('\n        ')}
+      </ul>`
+          : ''
+      }
+
+      <h2 id="early">Open Early</h2>
+      ${
+        early.length
+          ? `<ul>
+        ${early.map((d) => line(d, `opens at ${clock(earliest(d))} ${daysWhere(d.hours, (v) => openMin(v) !== null && openMin(v) <= earliest(d))}`)).join('\n        ')}
+      </ul>`
+          : '<p>None of the shops whose websites list hours opens before 7 AM.</p>'
+      }
+
+      <h2 id="all-hours">Every Shop With Listed Hours, Latest First</h2>
+      <table class="measurements-table">
+        <thead>
+          <tr><th>Dispensary</th><th>Town</th><th>Hours</th></tr>
+        </thead>
+        <tbody>
+          ${byLatest
+            .map(
+              (d) => `<tr>
+            <td><a href="${urlFor(d)}">${esc(d.name)}</a></td>
+            <td><a href="${townUrl(d.city)}">${esc(d.city)}</a></td>
+            <td>${hoursGroups(d.hours).map(esc).join('<br />')}</td>
+          </tr>`
+            )
+            .join('\n          ')}
+        </tbody>
+      </table>
+      ${unsourced24.length ? `<p>${esc(andList(unsourced24.map((d) => d.name)))} ${unsourced24.length === 1 ? 'is' : 'are'} listed on this site as open 24 hours, but ${unsourced24.length === 1 ? 'it has' : 'they have'} no website where we could confirm the hours. Call before you go.</p>` : ''}
+
+      <h2 id="before-you-go">Before a Late Drive</h2>
+      <div class="warning-box">
+        <h4>The rules still apply at midnight</h4>
+        <p>Bring a valid photo ID; you must be 21 or older. Cannabis bought in New Mexico can't go back into Texas, and it can't be used in public or in your car. A licensed <a href="/consumption-lounges.html">consumption lounge</a> is the legal place to use it on the spot, and driving high is illegal in both states.</p>
+      </div>
+
+      <h2 id="faq">Late-Night Dispensaries — Frequently Asked Questions</h2>
+      <div class="faq-section">
+        ${faqs
+          .map(
+            (f) => `<div class="faq-item">
+          <h3>${esc(f.q)}</h3>
+          <p>${esc(f.a)}</p>
+        </div>`
+          )
+          .join('\n        ')}
+      </div>
+
+      <h2 id="more">Keep Reading</h2>
+      <ul>
+        ${TOWN_ORDER.map((t) => `<li><a href="${townUrl(t)}">${esc(t)}, NM dispensaries</a></li>`).join('\n        ')}
+        <li><a href="/dispensary-map.html">The dispensary map</a></li>
+        <li><a href="/how-much-can-i-buy.html">How much can I buy?</a></li>
+      </ul>
+    </div>
+  </article>
+</main>
+` +
+    tail
+  );
+};
+
 // ── Build ──────────────────────────────────────────────────────────
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -983,6 +1209,9 @@ for (const list of Object.values(byCity)) list.sort((a, b) => (a.rank || 999) - 
 
 const written = new Set(['index.html']);
 writeFileSync(`${OUT_DIR}/index.html`, hubPage(byCity));
+
+written.add(LATE_FILE);
+writeFileSync(`${OUT_DIR}/${LATE_FILE}`, lateNightPage());
 
 for (const cityName of TOWN_ORDER) {
   const file = townFile(cityName);
