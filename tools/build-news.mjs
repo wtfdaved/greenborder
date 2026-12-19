@@ -298,9 +298,6 @@ if (CHECK) {
   for (const [f, text] of outputs) {
     if (f.startsWith('news/')) {
       mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true });
-      // Keep the chrome sync-chrome already wrote: only refresh when the
-      // owned parts changed or the page is new.
-      if (existsSync(f) && owned(f, readFileSync(f, 'utf8')) === owned(f, text)) continue;
     }
     if (!existsSync(f) || readFileSync(f, 'utf8') !== text) writeFileSync(f, text);
   }
