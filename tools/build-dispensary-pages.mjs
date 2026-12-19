@@ -224,6 +224,42 @@ const firstSentence = (text, max = 150) => {
   return (clean.length > max ? cut.replace(/\s+\S*$/, '') + '…' : clean);
 };
 
+
+// ── Store hours ────────────────────────────────────────────────────
+// data/dispensaries.js holds hours copied from each shop's own site
+// (mon..sun → "7:00 AM-11:00 PM"). Shown grouped ("Mon–Sat …"), with
+// the day they were read, and given to search engines as
+// openingHoursSpecification.
+const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+const DAY_SHORT = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
+const DAY_SCHEMA = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+const prettyHours = (v) => v.replace(/12:00 AM$/, 'midnight').replace(/:00 /g, ' ').replace('-', '–');
+const hoursGroups = (h) => {
+  const out = [];
+  for (const day of DAYS) {
+    const last = out.at(-1);
+    if (last && last.value === h[day]) last.to = day;
+    else out.push({ from: day, to: day, value: h[day] });
+  }
+  if (out.length === 1) return [`Every day ${prettyHours(out[0].value)}`];
+  return out.map((g) => `${DAY_SHORT[g.from]}${g.to !== g.from ? '–' + DAY_SHORT[g.to] : ''} ${prettyHours(g.value)}`);
+};
+const to24 = (t, closing) => {
+  const m = t.trim().match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);
+  let hh = Number(m[1]) % 12 + (m[3] === 'PM' ? 12 : 0);
+  if (closing && hh === 0 && m[2] === '00') return '23:59';
+  return `${String(hh).padStart(2, '0')}:${m[2]}`;
+};
+const openingHours = (h) =>
+  DAYS.filter((day) => h[day] && h[day] !== 'Closed').map((day) => {
+    if (h[day] === 'Open 24 hours') return { '@type': 'OpeningHoursSpecification', dayOfWeek: DAY_SCHEMA[day], opens: '00:00', closes: '23:59' };
+    const [o, c] = h[day].split('-');
+    return { '@type': 'OpeningHoursSpecification', dayOfWeek: DAY_SCHEMA[day], opens: to24(o, false), closes: to24(c, true) };
+  });
+const opensUntilMidnight = (d) => d.hours && DAYS.some((day) => /12:00 AM$|24 hours/.test(d.hours[day] || ''));
+const checkedOn = (d) =>
+  new Date(d.hoursChecked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
 // ── Shared <head> ──────────────────────────────────────────────────
 const head = ({ title, description, path, keywords, structured, place, geo }) => `<!DOCTYPE html>
 <html lang="en">
@@ -315,7 +351,7 @@ const dispensaryPage = (d, siblings) => {
   const title = `${d.name} — ${d.city}, NM Dispensary Near El Paso`;
   const description = d.closed
     ? `${d.name} at ${address} has closed. See the open dispensaries nearby in ${d.city}, ${city.drive}.`
-    : `${d.name} is a licensed ${offers[0] || 'cannabis'} dispensary at ${address}, ${city.drive}. Address, phone, offerings and what to expect.`;
+    : `${d.name} is a licensed ${offers[0] || 'cannabis'} dispensary at ${address}, ${city.drive}. ${d.hours ? 'Hours, address' : 'Address'}, phone, offerings and what to expect.`;
   const keywords = [
     d.name,
     `${d.name} ${d.city}`,
@@ -333,6 +369,14 @@ const dispensaryPage = (d, siblings) => {
       q: `Where is ${d.name} located?`,
       a: `${d.name} is at ${address}${d.phone ? `. You can reach the shop at ${d.phone}` : ''}.`,
     },
+    ...(d.hours && !d.closed
+      ? [
+          {
+            q: `What are ${d.name}'s hours?`,
+            a: `${d.name}'s own website lists these hours: ${hoursGroups(d.hours).join('; ')}.${d.hoursNote ? ' ' + d.hoursNote : ''} Holiday hours can differ, so call ahead before a late drive.`,
+          },
+        ]
+      : []),
     {
       q: `How far is ${d.name} from El Paso?`,
       a: `${d.city}, New Mexico is ${city.drive}, so the drive to ${d.name} is a short one. There is no border crossing and no checkpoint between El Paso and ${d.city} — you are simply crossing the Texas–New Mexico state line.`,
@@ -371,6 +415,7 @@ const dispensaryPage = (d, siblings) => {
     ],
     ...(d.phone ? { telephone: d.phone } : {}),
     ...(d.website ? { sameAs: [d.website.split('?')[0]] } : {}),
+    ...(d.hours && !d.closed ? { openingHoursSpecification: openingHours(d.hours) } : {}),
     ...(d.rating
       ? {
           aggregateRating: {
@@ -452,6 +497,7 @@ const dispensaryPage = (d, siblings) => {
           ${d.closed ? '<tr><td><strong>Status</strong></td><td>Closed</td></tr>' : ''}
           <tr><td><strong>Address</strong></td><td>${esc(address)}</td></tr>
           ${d.phone ? `<tr><td><strong>Phone</strong></td><td><a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a></td></tr>` : ''}
+          ${d.hours && !d.closed ? `<tr><td><strong>Hours</strong></td><td>${hoursGroups(d.hours).map(esc).join('<br />')}${d.hoursNote ? `<br /><small>${esc(d.hoursNote)}</small>` : ''}<br /><small>From <a href="${esc(d.hoursSource)}" target="_blank" rel="noopener nofollow">the shop's own site</a>, checked ${esc(checkedOn(d))}. Holiday hours can differ.</small></td></tr>` : ''}
           <tr><td><strong>Town</strong></td><td>${esc(d.city)}, New Mexico</td></tr>
           <tr><td><strong>Drive from El Paso</strong></td><td>${esc(city.drive)}</td></tr>
           <tr><td><strong>Recreational (21+)</strong></td><td>${d.hasAdultUse ? 'Yes' : 'No'}</td></tr>
@@ -824,6 +870,7 @@ const townPage = (cityName, list) => {
           <tr><td><strong>Drive from El Paso</strong></td><td>${esc(city.drive)}</td></tr>
           <tr><td><strong>Medical sales too</strong></td><td>${medical.length} of ${open.length} shops</td></tr>
           <tr><td><strong>Consumption lounges</strong></td><td>${lounges.length ? esc(listNames(lounges)) : 'None right now'}</td></tr>
+          <tr><td><strong>Open until midnight or later</strong></td><td>${open.filter(opensUntilMidnight).length ? esc(listNames(open.filter(opensUntilMidnight))) : 'None that list it'}</td></tr>
           <tr><td><strong>Drive-thru (per our listings)</strong></td><td>${driveThru.length ? esc(listNames(driveThru)) : 'None listed'}</td></tr>
           <tr><td><strong>Sales, ${esc(latestLabel)}</strong></td><td>${money(sales.month)}</td></tr>
           <tr><td><strong>Sales, ${esc(ytdLabel)}</strong></td><td>${money(sales.ytd)}${yoy !== null ? ` (${yoy >= 0 ? 'up' : 'down'} ${pct(Math.abs(yoy))} on the same months of ${Number(SALES.year) - 1})` : ''}</td></tr>
@@ -850,7 +897,7 @@ const townPage = (cityName, list) => {
       <h2 id="all-shops">Every Open Dispensary in ${esc(cityName)}</h2>
       <table class="measurements-table">
         <thead>
-          <tr><th>Dispensary</th><th>Address</th><th>Phone</th><th>Offerings</th></tr>
+          <tr><th>Dispensary</th><th>Address</th><th>Phone</th><th>Hours</th></tr>
         </thead>
         <tbody>
           ${ordered
@@ -859,13 +906,13 @@ const townPage = (cityName, list) => {
             <td><a href="${urlFor(d)}">${esc(d.name)}</a>${SPONSORS.has(d.id) ? ' (Sponsor)' : ''}</td>
             <td>${esc(d.address)}</td>
             <td>${d.phone ? `<a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a>` : '—'}</td>
-            <td>${esc(andList(offerings(d)))}</td>
+            <td>${d.hours ? hoursGroups(d.hours).map(esc).join('<br />') : 'Not listed'}</td>
           </tr>`
             )
             .join('\n          ')}
         </tbody>
       </table>
-      <p>We don't list store hours yet, because they change often. Call ahead or check the shop's own site before a late-night drive.</p>
+      <p>${open.some((d) => d.hours) ? `Hours come from each shop's own website, checked ${esc(checkedOn(open.find((d) => d.hours)))}. Where a shop's site doesn't list hours, we say so rather than guess. Holiday hours can differ, so call ahead before a late-night drive. Run one of these shops? <a href="/partner.html">Send us your hours</a>.` : `We don't list store hours yet, because they change often. Call ahead or check the shop's own site before a late-night drive.`}</p>
 
       ${
         lounges.length
