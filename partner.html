@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- Brand palette tokens — single source of truth for site color -->
-  <link rel="stylesheet" href="/css/brand.css?v=49849bb7" />
+  <link rel="stylesheet" href="/css/brand.css?v=6c8dfc67" />
   <title>Claim Your Dispensary Listing Free | The Green Border</title>
 
   <!-- SEO Meta Tags -->
@@ -38,7 +38,7 @@
 
   <!-- Additional Meta Tags -->
   <meta http-equiv="content-language" content="en-US" />
-  <meta name="theme-color" content="#558203" />
+  <meta name="theme-color" content="#171a44" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -109,12 +109,12 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/tailwind-brand.js?v=5b1bb248"></script>
+  <script src="/js/tailwind-brand.js?v=867b604d"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
 /* ── Base ── */
@@ -125,7 +125,7 @@ html { scroll-behavior: smooth; }
 
 body {
       color: #e5e7eb;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: var(--gb-font-body);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -149,9 +149,9 @@ body {
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #375302;
-      background: rgba(71, 109, 3, 0.10);
-      border: 1px solid rgba(71, 109, 3, 0.30);
+      color: #7EF0C0;
+      background: rgba(126, 240, 192, 0.1);
+      border: 1px solid rgba(126, 240, 192, 0.3);
     }
 
 .trust-pill {
@@ -162,9 +162,9 @@ body {
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #4b5233;
+      color: #CAC6EA;
       background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(28, 42, 1, 0.10);
+      border: 1px solid rgba(200, 196, 240, 0.16);
     }
 
 .feature-icon {
@@ -175,8 +175,8 @@ body {
       height: 48px;
       border-radius: 14px;
       font-size: 1.4rem;
-      background: rgba(85, 130, 3, 0.1);
-      border: 1px solid rgba(85, 130, 3, 0.22);
+      background: rgba(126, 240, 192, 0.1);
+      border: 1px solid rgba(126, 240, 192, 0.22);
       flex-shrink: 0;
     }
 
@@ -186,48 +186,48 @@ body {
 
 .feature-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(85, 130, 3, 0.4);
+      border-color: rgba(126, 240, 192, 0.4);
     }
 
 /* ── Content ── */
 
 .btn-primary {
-      background: linear-gradient(135deg, #558203, #476d03);
+      background: linear-gradient(135deg, #5FE0AA, #6FE8B6);
       color: white;
       border: none;
       transition: all 0.3s ease;
     }
 
 .btn-primary:hover {
-      box-shadow: 0 0 20px rgba(85, 130, 3, 0.4);
+      box-shadow: 0 0 20px rgba(126, 240, 192, 0.4);
       transform: translateY(-2px);
     }
 
 .btn-gold {
-      background: linear-gradient(135deg, #f2e895, #dccf6e);
+      background: linear-gradient(135deg, #FFA58E, #FF8E72);
       color: white;
       border: none;
       transition: all 0.3s ease;
     }
 
 .btn-gold:hover {
-      box-shadow: 0 0 20px rgba(242, 232, 149, 0.4);
+      box-shadow: 0 0 20px rgba(255, 142, 114, 0.4);
       transform: translateY(-2px);
     }
 
 .btn-glass {
       background: rgba(255, 255, 255, 0.85);
-      border: 1.5px solid #375302;
-      color: #375302 !important;
-      box-shadow: 0 2px 10px rgba(71, 109, 3, 0.15);
+      border: 1.5px solid #7EF0C0;
+      color: #7EF0C0 !important;
+      box-shadow: 0 2px 10px rgba(126, 240, 192, 0.15);
       transition: all 0.3s ease;
     }
 
 .btn-glass:hover {
-      background: #375302;
-      border-color: #375302;
+      background: #7EF0C0;
+      border-color: #7EF0C0;
       color: #ffffff !important;
-      box-shadow: 0 6px 20px rgba(71, 109, 3, 0.35);
+      box-shadow: 0 6px 20px rgba(126, 240, 192, 0.35);
       transform: translateY(-2px);
     }
 
@@ -241,13 +241,13 @@ body {
 
 .pricing-card:hover {
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(85, 130, 3, 0.3);
+      border-color: rgba(126, 240, 192, 0.3);
       transform: translateY(-4px);
     }
 
 .pricing-card.featured {
-      border: 2px solid #558203;
-      box-shadow: 0 0 30px rgba(85, 130, 3, 0.2);
+      border: 2px solid #5FE0AA;
+      box-shadow: 0 0 30px rgba(126, 240, 192, 0.2);
     }
 
 /* ── Forms ── */
@@ -270,10 +270,10 @@ body {
       width: 100%;
       padding: 12px 16px;
       background: rgba(26, 26, 26, 0.6);
-      border: 1px solid rgba(85, 130, 3, 0.2);
+      border: 1px solid rgba(126, 240, 192, 0.2);
       border-radius: 12px;
       color: #e5e7eb;
-      font-family: 'Inter', sans-serif;
+      font-family: var(--gb-font-body);
       font-size: 15px;
       transition: all 0.2s ease;
     }
@@ -282,9 +282,9 @@ body {
     .form-textarea:focus,
     .form-select:focus {
       outline: none;
-      border-color: rgba(85, 130, 3, 0.5);
+      border-color: rgba(126, 240, 192, 0.5);
       background: rgba(26, 26, 26, 0.8);
-      box-shadow: 0 0 0 3px rgba(85, 130, 3, 0.1);
+      box-shadow: 0 0 0 3px rgba(126, 240, 192, 0.1);
     }
 
 .form-textarea {
@@ -293,7 +293,7 @@ body {
     }
 
 .form-submit {
-      background: linear-gradient(135deg, #558203 0%, #476d03 100%);
+      background: linear-gradient(135deg, #5FE0AA 0%, #6FE8B6 100%);
       color: white;
       padding: 14px 32px;
       border: none;
@@ -302,12 +302,12 @@ body {
       font-size: 16px;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(85, 130, 3, 0.3);
+      box-shadow: 0 4px 12px rgba(126, 240, 192, 0.3);
     }
 
 .form-submit:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(85, 130, 3, 0.4);
+      box-shadow: 0 6px 20px rgba(126, 240, 192, 0.4);
     }
 
 .reassure-pill {
@@ -318,9 +318,9 @@ body {
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #4b5233;
+      color: #CAC6EA;
       background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(28, 42, 1, 0.10);
+      border: 1px solid rgba(200, 196, 240, 0.16);
     }
 
 
@@ -332,7 +332,7 @@ body {
   </style>
 
   <!-- Liquid Glass design system (must load after the inline styles above) -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=a4fc7565" />
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
   <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
 </head>
 <body>
@@ -378,7 +378,7 @@ body {
     <!-- Hero Section -->
     <section class="text-center mb-12 md:mb-16">
       <span class="hero-badge mb-6">🌿 For Dispensary Owners &amp; Managers</span>
-      <h1 class="fluid-h1 font-bold text-white mb-4 mt-6" style="font-family:'Fraunces',Georgia,serif;">
+      <h1 class="fluid-h1 font-bold text-white mb-4 mt-6" style="font-family:var(--gb-font-display);">
         Claim Your Listing. <span class="lg-gradient-text">It's Free.</span>
       </h1>
       <p class="fluid-lead text-gray-400 mb-8 max-w-2xl mx-auto">
@@ -427,7 +427,7 @@ body {
     <section id="claim-form" class="mb-12 md:mb-16 scroll-mt-28 max-w-2xl mx-auto">
       <div class="text-center mb-8 md:mb-10">
         <span class="section-line mb-4 block mx-auto"></span>
-        <h2 class="fluid-h2 font-bold text-white" style="font-family:'Fraunces',Georgia,serif;">Claim or Update Your Listing</h2>
+        <h2 class="fluid-h2 font-bold text-white" style="font-family:var(--gb-font-display);">Claim or Update Your Listing</h2>
         <p class="text-gray-400 mt-2 fluid-lead">No payment needed. We check with your shop before anything changes.</p>
       </div>
 
@@ -500,7 +500,7 @@ body {
     <section class="mb-12 md:mb-16">
       <div class="text-center mb-8">
         <span class="section-line mb-4 block mx-auto"></span>
-        <h2 class="fluid-h2 font-bold text-white" style="font-family:'Fraunces',Georgia,serif;">Frequently Asked Questions</h2>
+        <h2 class="fluid-h2 font-bold text-white" style="font-family:var(--gb-font-display);">Frequently Asked Questions</h2>
       </div>
 
       <div class="lg-faq max-w-2xl mx-auto">
@@ -534,8 +534,8 @@ body {
     </section>
 
     <!-- Sponsor CTA Section -->
-    <section class="lg-glass lg-sheen rounded-2xl p-6 sm:p-8 md:p-12 text-center" style="background:linear-gradient(135deg,rgba(85, 130, 3,0.07),rgba(242, 232, 149,0.04));border:1px solid rgba(85, 130, 3,0.2);">
-      <h2 class="fluid-h2 font-bold text-white mb-3" style="font-family:'Fraunces',Georgia,serif;">Want More Than a Listing?</h2>
+    <section class="lg-glass lg-sheen rounded-2xl p-6 sm:p-8 md:p-12 text-center" style="background:linear-gradient(135deg,rgba(126, 240, 192, 0.07),rgba(255, 142, 114, 0.04));border:1px solid rgba(126, 240, 192, 0.2);">
+      <h2 class="fluid-h2 font-bold text-white mb-3" style="font-family:var(--gb-font-display);">Want More Than a Listing?</h2>
       <p class="text-gray-400 fluid-lead mb-6 max-w-xl mx-auto">Become a Green Border Sponsor for $49 a month and get your brand seen across the site.</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="/partnerships.html#packages" class="btn-primary px-6 py-3 font-semibold rounded-xl text-center no-underline">
@@ -636,7 +636,7 @@ body {
     function showClaimAlert(label) {
       const alert = document.getElementById('claim-alert');
       alert.innerHTML = `
-        <div class="lg-glass rounded-2xl p-4 flex items-center gap-3" style="border:1px solid rgba(85, 130, 3,0.5);background:rgba(85, 130, 3,0.1);">
+        <div class="lg-glass rounded-2xl p-4 flex items-center gap-3" style="border:1px solid rgba(126, 240, 192, 0.5);background:rgba(126, 240, 192, 0.1);">
           <span class="text-2xl text-emerald-400">✓</span>
           <div>
             <p class="font-semibold text-white">Claiming: ${escapeHtml(label)}</p>

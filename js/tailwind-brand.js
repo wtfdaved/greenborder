@@ -5,55 +5,42 @@
      <script src="https://cdn.tailwindcss.com"></script>
      <script src="/js/tailwind-brand.js"></script>
 
-   The palette mirrors /css/brand.css. Tailwind's stock warm/green
-   families (green, teal, lime, amber, yellow) are remapped onto the two
-   brand scales as well, so a stray `text-amber-400` in some page can't
-   drift off-palette.
+   The palette mirrors /css/brand.css (After Dark). Tailwind's stock
+   warm/green families (green, teal, lime, amber, yellow) are remapped
+   onto the two brand scales, mint and coral, so a stray
+   `text-amber-400` in some page can't drift off-palette.
 
    Historic `emerald-*` / `gold-*` class names are kept — ~30 files use
-   them — they now resolve to olive green and desert cream.
+   them — they now resolve to mint and coral.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
+  // After Dark. Standard light-to-dark scales (50 lightest, 900
+  // darkest) because the pages' Tailwind classes were written that way:
+  // `text-emerald-400` is a bright accent on a dark ground.
   var green = {
-    50: '#f5fae6',
-    100: '#e7f3c4',
-    200: '#d0e693',
-    300: '#afd456',
-    400: '#7fab16',
-    500: '#558203', // BRAND
-    600: '#476d03',
-    700: '#375302',
-    800: '#2a3f02',
-    900: '#1c2a01',
+    50: '#ecfff6',
+    100: '#d3fcec',
+    200: '#a6f5d5',
+    300: '#8df3cb',
+    400: '#7ef0c0', // BRAND mint
+    500: '#5fe0aa',
+    600: '#3fbf8a',
+    700: '#2e8f6e',
+    800: '#1f5c49',
+    900: '#163b34',
   };
 
-  var cream = {
-    50: '#fffdf0',
-    100: '#fffbdc',
-    200: '#fff8b9', // BRAND
-    300: '#f2e895',
-    400: '#dccf6e',
-    500: '#b9ab47',
-    600: '#8a7c2e',
-    700: '#6b6224',
-    800: '#4a431a',
-    900: '#34300f',
-  };
-
-  // The pages were authored against `gold-400` / `amber-400` as the
-  // bright accent, so this variant shifts the scale to put BRAND cream
-  // in the 400 slot. Keeps every existing class visually correct.
-  var warm = {
-    50: '#fffdf0',
-    100: '#fffdf0',
-    200: '#fffbdc',
-    300: '#fffbdc',
-    400: '#fff8b9', // BRAND
-    500: '#f2e895',
-    600: '#dccf6e',
-    700: '#8a7c2e',
-    800: '#6b6224',
-    900: '#4a431a',
+  var coral = {
+    50: '#fff1ec',
+    100: '#ffe2da',
+    200: '#ffc9bb',
+    300: '#ffb09c',
+    400: '#ff8e72', // BRAND coral (the star on the mountain)
+    500: '#f57656',
+    600: '#d95c3e',
+    700: '#b44a31',
+    800: '#8a3826',
+    900: '#5e271b',
   };
 
   var config = {
@@ -61,14 +48,15 @@
       extend: {
         colors: {
           brand: green,
-          sand: cream,
+          sand: coral,
+          coral: coral,
           emerald: green,
           green: green,
           teal: green,
           lime: green,
-          gold: warm,
-          amber: warm,
-          yellow: warm,
+          gold: coral,
+          amber: coral,
+          yellow: coral,
           // Decorative families the pages picked up along the way. They
           // carry no meaning, so they fold into the two brand hues.
           // (rose/red stay stock — they encode decline and destructive
@@ -76,24 +64,24 @@
           blue: green,
           sky: green,
           cyan: green,
-          indigo: cream,
-          violet: cream,
-          purple: cream,
+          indigo: coral,
+          violet: coral,
+          purple: coral,
           charcoal: {
-            900: '#0a0a0a',
-            800: '#111111',
-            700: '#1a1a1a',
-            600: '#242424',
-            500: '#2e2e2e',
+            900: '#0b0d26',
+            800: '#0f1130',
+            700: '#171a44',
+            600: '#20245a',
+            500: '#2a2f6e',
           },
         },
         fontFamily: {
-          sans: ['Inter', 'system-ui', 'sans-serif'],
-          display: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['Instrument Sans', 'system-ui', 'sans-serif'],
+          display: ['Big Shoulders Display', 'Arial Narrow', 'Impact', 'sans-serif'],
         },
         backgroundImage: {
           'hero-grid':
-            "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23558203' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+            "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237ef0c0' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
         },
         animation: {
           'fade-up': 'fadeUp 0.6s ease-out forwards',

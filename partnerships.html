@@ -14,8 +14,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- Brand palette tokens — single source of truth for site color -->
-  <link rel="stylesheet" href="/css/brand.css?v=49849bb7" />
-  <meta name="theme-color" content="#558203" />
+  <link rel="stylesheet" href="/css/brand.css?v=6c8dfc67" />
+  <meta name="theme-color" content="#171a44" />
   <title>Partnerships & Sponsorships | The Green Border</title>
 
   <!-- SEO Meta Tags -->
@@ -36,12 +36,12 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/tailwind-brand.js?v=5b1bb248"></script>
+  <script src="/js/tailwind-brand.js?v=867b604d"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
 /* ── Base ── */
@@ -52,7 +52,7 @@ html { scroll-behavior: smooth; }
 
 body {
       color: #e5e7eb;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: var(--gb-font-body);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -67,8 +67,8 @@ body {
 /* ── Page Layout ── */
 
 .partnerships-hero {
-      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(127, 171, 22,0.20) 0%, transparent 65%),
-                  radial-gradient(ellipse 50% 40% at 80% 80%,  rgba(255, 248, 185,0.12) 0%, transparent 60%);
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(126, 240, 192, 0.2) 0%, transparent 65%),
+                  radial-gradient(ellipse 50% 40% at 80% 80%,  rgba(255, 142, 114, 0.12) 0%, transparent 60%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -86,9 +86,9 @@ body {
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #375302;
-      background: rgba(71, 109, 3, 0.10);
-      border: 1px solid rgba(71, 109, 3, 0.30);
+      color: #7EF0C0;
+      background: rgba(126, 240, 192, 0.1);
+      border: 1px solid rgba(126, 240, 192, 0.3);
     }
 
 /* ── Step cards ── */
@@ -100,12 +100,12 @@ body {
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: var(--gb-font-display);
       font-size: 1.35rem;
       font-weight: 700;
-      color: #375302;
-      background: rgba(71, 109, 3, 0.10);
-      border: 1px solid rgba(71, 109, 3, 0.30);
+      color: #7EF0C0;
+      background: rgba(126, 240, 192, 0.1);
+      border: 1px solid rgba(126, 240, 192, 0.3);
       flex-shrink: 0;
     }
 
@@ -117,8 +117,8 @@ body {
       height: 48px;
       border-radius: 14px;
       font-size: 1.4rem;
-      background: rgba(85, 130, 3, 0.1);
-      border: 1px solid rgba(85, 130, 3, 0.22);
+      background: rgba(126, 240, 192, 0.1);
+      border: 1px solid rgba(126, 240, 192, 0.22);
       flex-shrink: 0;
     }
 
@@ -142,10 +142,10 @@ body {
       width: 100%;
       padding: 12px 16px;
       background: rgba(26, 26, 26, 0.6);
-      border: 1px solid rgba(85, 130, 3, 0.2);
+      border: 1px solid rgba(126, 240, 192, 0.2);
       border-radius: 12px;
       color: #e5e7eb;
-      font-family: 'Inter', sans-serif;
+      font-family: var(--gb-font-body);
       font-size: 15px;
       transition: all 0.2s ease;
     }
@@ -154,9 +154,9 @@ body {
     .form-textarea:focus,
     .form-select:focus {
       outline: none;
-      border-color: rgba(85, 130, 3, 0.5);
+      border-color: rgba(126, 240, 192, 0.5);
       background: rgba(26, 26, 26, 0.8);
-      box-shadow: 0 0 0 3px rgba(85, 130, 3, 0.1);
+      box-shadow: 0 0 0 3px rgba(126, 240, 192, 0.1);
     }
 
 .form-textarea {
@@ -165,7 +165,7 @@ body {
     }
 
 .form-submit {
-      background: linear-gradient(135deg, #558203 0%, #476d03 100%);
+      background: linear-gradient(135deg, #5FE0AA 0%, #6FE8B6 100%);
       color: white;
       padding: 14px 32px;
       border: none;
@@ -174,12 +174,12 @@ body {
       font-size: 16px;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(85, 130, 3, 0.3);
+      box-shadow: 0 4px 12px rgba(126, 240, 192, 0.3);
     }
 
 .form-submit:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(85, 130, 3, 0.4);
+      box-shadow: 0 6px 20px rgba(126, 240, 192, 0.4);
     }
 
 .reassure-pill {
@@ -190,9 +190,9 @@ body {
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #4b5233;
+      color: #CAC6EA;
       background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(28, 42, 1, 0.10);
+      border: 1px solid rgba(200, 196, 240, 0.16);
     }
 
 
@@ -204,7 +204,7 @@ body {
   </style>
 
   <!-- Liquid Glass design system (must load after the inline styles above) -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=a4fc7565" />
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
   <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
 </head>
 
@@ -251,7 +251,7 @@ body {
 <section class="partnerships-hero">
   <div class="text-center px-4 max-w-3xl mx-auto">
     <span class="hero-badge mb-6">🤝 Partnerships &amp; Sponsorships</span>
-    <h1 class="fluid-h1 font-bold text-white mb-6 mt-6" style="font-family:'Fraunces',Georgia,serif;">
+    <h1 class="fluid-h1 font-bold text-white mb-6 mt-6" style="font-family:var(--gb-font-display);">
       Partner With <span class="lg-gradient-text">The Green Border</span>
     </h1>
     <p class="fluid-lead text-gray-300 leading-relaxed max-w-2xl mx-auto mb-8">
@@ -268,19 +268,19 @@ body {
     <!-- Social-proof stats -->
     <div class="hero-stats">
       <div class="hero-stat text-center py-4 px-3">
-        <div class="hero-stat-value font-bold text-2xl" style="font-family:'Fraunces',Georgia,serif;" data-lg-count>50</div>
+        <div class="hero-stat-value font-bold text-2xl" style="font-family:var(--gb-font-display);" data-lg-count>50</div>
         <div class="hero-stat-label text-[11px] uppercase tracking-widest font-semibold mt-1">Dispensaries Listed</div>
       </div>
       <div class="hero-stat text-center py-4 px-3">
-        <div class="hero-stat-value font-bold text-2xl" style="font-family:'Fraunces',Georgia,serif;" data-lg-count>18+</div>
+        <div class="hero-stat-value font-bold text-2xl" style="font-family:var(--gb-font-display);" data-lg-count>18+</div>
         <div class="hero-stat-label text-[11px] uppercase tracking-widest font-semibold mt-1">Months of Market Data</div>
       </div>
       <div class="hero-stat text-center py-4 px-3">
-        <div class="hero-stat-value font-bold text-2xl" style="font-family:'Fraunces',Georgia,serif;" data-lg-count>100%</div>
+        <div class="hero-stat-value font-bold text-2xl" style="font-family:var(--gb-font-display);" data-lg-count>100%</div>
         <div class="hero-stat-label text-[11px] uppercase tracking-widest font-semibold mt-1">Local 915 Audience</div>
       </div>
       <div class="hero-stat text-center py-4 px-3">
-        <div class="hero-stat-value font-bold text-2xl" style="font-family:'Fraunces',Georgia,serif;" data-lg-count>2</div>
+        <div class="hero-stat-value font-bold text-2xl" style="font-family:var(--gb-font-display);" data-lg-count>2</div>
         <div class="hero-stat-label text-[11px] uppercase tracking-widest font-semibold mt-1">Day Response Time</div>
       </div>
     </div>
@@ -293,7 +293,7 @@ body {
 <section class="py-14 md:py-20 px-4 max-w-6xl mx-auto">
   <div class="text-center mb-10 md:mb-14">
     <span class="section-line mb-6 block mx-auto"></span>
-    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:'Fraunces',Georgia,serif;">Why Partner With Us?</h2>
+    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:var(--gb-font-display);">Why Partner With Us?</h2>
     <p class="text-gray-300 fluid-lead leading-relaxed max-w-3xl mx-auto">
       The Green Border is the <strong>premier cannabis news and dispensary guide</strong> for the El Paso area and Sunland Park community. Our audience trusts us as their go-to resource — making a partnership the most direct way to reach local cannabis consumers.
     </p>
@@ -324,7 +324,7 @@ body {
 <section class="py-14 md:py-20 px-4 max-w-6xl mx-auto">
   <div class="text-center mb-10 md:mb-14">
     <span class="section-line mb-6 block mx-auto"></span>
-    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:'Fraunces',Georgia,serif;">Who You'll Reach</h2>
+    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:var(--gb-font-display);">Who You'll Reach</h2>
     <p class="text-gray-300 fluid-lead max-w-2xl mx-auto">Thousands of monthly visitors actively searching for:</p>
   </div>
 
@@ -349,8 +349,8 @@ body {
       <span class="value-icon">⭐</span>
       <p class="text-gray-300 font-medium m-0">Product recommendations and reviews</p>
     </div>
-    <div class="lg-glass lg-sheen rounded-2xl p-5 flex items-center gap-4" style="border-color: rgba(242, 232, 149,0.3);">
-      <span class="value-icon" style="background: rgba(242, 232, 149,0.1); border-color: rgba(242, 232, 149,0.25);">✨</span>
+    <div class="lg-glass lg-sheen rounded-2xl p-5 flex items-center gap-4" style="border-color: rgba(255, 142, 114, 0.3);">
+      <span class="value-icon" style="background: rgba(255, 142, 114, 0.1); border-color: rgba(255, 142, 114, 0.25);">✨</span>
       <p class="text-gray-300 font-medium m-0">Your brand, featured where they're already looking</p>
     </div>
   </div>
@@ -362,7 +362,7 @@ body {
 <section class="py-14 md:py-20 px-4 max-w-6xl mx-auto">
   <div class="text-center mb-10 md:mb-14">
     <span class="section-line mb-6 block mx-auto"></span>
-    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:'Fraunces',Georgia,serif;">How Partnership Works</h2>
+    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:var(--gb-font-display);">How Partnership Works</h2>
     <p class="text-gray-300 fluid-lead max-w-3xl mx-auto">
       We build custom sponsorship and advertising packages for dispensaries, brands, and cannabis businesses — whether you want more foot traffic, a product launch splash, or lasting brand awareness in the 915.
     </p>
@@ -372,21 +372,21 @@ body {
     <div class="lg-glass lg-sheen rounded-2xl p-6 md:p-7">
       <div class="flex items-center gap-4 mb-4">
         <span class="step-number">1</span>
-        <h3 class="text-lg font-bold text-white m-0" style="font-family:'Fraunces',Georgia,serif;">Tell Us Your Goals</h3>
+        <h3 class="text-lg font-bold text-white m-0" style="font-family:var(--gb-font-display);">Tell Us Your Goals</h3>
       </div>
       <p class="text-gray-400 leading-relaxed">Fill out the short form below with your business and what you want to promote.</p>
     </div>
     <div class="lg-glass lg-sheen rounded-2xl p-6 md:p-7">
       <div class="flex items-center gap-4 mb-4">
         <span class="step-number">2</span>
-        <h3 class="text-lg font-bold text-white m-0" style="font-family:'Fraunces',Georgia,serif;">Get Set Up</h3>
+        <h3 class="text-lg font-bold text-white m-0" style="font-family:var(--gb-font-display);">Get Set Up</h3>
       </div>
       <p class="text-gray-400 leading-relaxed">We'll reply within 2 business days to confirm your sponsor spots and get your $49 monthly package set up.</p>
     </div>
     <div class="lg-glass lg-sheen rounded-2xl p-6 md:p-7">
       <div class="flex items-center gap-4 mb-4">
         <span class="step-number">3</span>
-        <h3 class="text-lg font-bold text-white m-0" style="font-family:'Fraunces',Georgia,serif;">Launch &amp; Grow</h3>
+        <h3 class="text-lg font-bold text-white m-0" style="font-family:var(--gb-font-display);">Launch &amp; Grow</h3>
       </div>
       <p class="text-gray-400 leading-relaxed">Your campaign goes live in front of the 915's most engaged cannabis audience — and we track how it performs.</p>
     </div>
@@ -399,7 +399,7 @@ body {
 <section id="packages" class="py-14 md:py-20 px-4 max-w-6xl mx-auto scroll-mt-28">
   <div class="text-center mb-10 md:mb-14">
     <span class="section-line mb-6 block mx-auto"></span>
-    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:'Fraunces',Georgia,serif;">Become a Sponsor</h2>
+    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:var(--gb-font-display);">Become a Sponsor</h2>
     <p class="text-gray-300 fluid-lead max-w-3xl mx-auto">
       One simple paid package that advertises your brand across The Green Border.
     </p>
@@ -407,7 +407,7 @@ body {
 
   <div class="max-w-md mx-auto">
     <div class="lg-glass lg-sheen rounded-2xl p-6 md:p-7 flex flex-col">
-      <h3 class="text-xl font-bold text-white mb-2" style="font-family:'Fraunces',Georgia,serif;">Green Border Sponsor</h3>
+      <h3 class="text-xl font-bold text-white mb-2" style="font-family:var(--gb-font-display);">Green Border Sponsor</h3>
       <p class="text-gray-400 mb-5">Be the brand readers see first.</p>
       <div class="mb-5">
         <span class="text-4xl font-bold text-emerald-400">$49</span>
@@ -438,7 +438,7 @@ body {
 <section id="contact" class="py-14 md:py-20 px-4 max-w-2xl mx-auto scroll-mt-28">
   <div class="text-center mb-10 md:mb-12">
     <span class="section-line mb-6 block mx-auto"></span>
-    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:'Fraunces',Georgia,serif;">Get In Touch</h2>
+    <h2 class="fluid-h2 font-bold text-white mb-4" style="font-family:var(--gb-font-display);">Get In Touch</h2>
     <p class="text-gray-400 fluid-lead">Tell us about your partnership interest and we'll respond within 2 business days.</p>
   </div>
 

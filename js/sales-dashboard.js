@@ -32,15 +32,15 @@
   const css = getComputedStyle(document.documentElement);
   const tok = (name, fallback) => (css.getPropertyValue(name) || '').trim() || fallback;
   const C = {
-    series: tok('--gb-green-600', '#476d03'),
-    series2: tok('--gb-cream-500', '#b9ab47'),
-    text: tok('--gb-ink-900', '#22280f'),
-    text2: tok('--gb-ink-500', '#4b5233'),
-    text3: tok('--gb-ink-300', '#5f6749'),
-    surface: '#ffffff',
-    wash: 'rgba(71, 109, 3, 0.10)',
-    grid: 'rgba(34, 40, 15, 0.08)',
-    cross: 'rgba(34, 40, 15, 0.28)',
+    series: tok('--gb-green-600', '#6fe8b6'),
+    series2: tok('--gb-cream-500', '#f57656'),
+    text: tok('--gb-ink-900', '#f2eeff'),
+    text2: tok('--gb-ink-500', '#cac6ea'),
+    text3: tok('--gb-ink-300', '#b3aedb'),
+    surface: '#20245a',
+    wash: 'rgba(126, 240, 192, 0.10)',
+    grid: 'rgba(242, 238, 255, 0.08)',
+    cross: 'rgba(242, 238, 255, 0.28)',
   };
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -141,16 +141,16 @@
   // ── Chart.js setup ─────────────────────────────────────────────────
   const hasChart = typeof window.Chart === 'function';
   if (hasChart) {
-    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    Chart.defaults.font.family = "'Instrument Sans', system-ui, sans-serif";
     Chart.defaults.font.size = 12;
     Chart.defaults.color = C.text3;
     if (reduceMotion) Chart.defaults.animation = false;
   }
   const tooltipStyle = {
-    backgroundColor: '#fffdf0',
+    backgroundColor: '#20245a',
     titleColor: C.text,
     bodyColor: C.text,
-    borderColor: 'rgba(85, 130, 3, 0.35)',
+    borderColor: 'rgba(126, 240, 192, 0.35)',
     borderWidth: 1,
     padding: 10,
     cornerRadius: 10,
@@ -192,7 +192,7 @@
       ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = C.text2;
-      ctx.font = "600 11px 'Inter', system-ui, sans-serif";
+      ctx.font = "600 11px 'Instrument Sans', system-ui, sans-serif";
       const label = opts.label || '';
       const w = ctx.measureText(label).width;
       const onLeft = x + 6 + w > right;

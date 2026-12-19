@@ -1,111 +1,110 @@
 /* ═══════════════════════════════════════════════════════════════════
-   The Green Border — Brand Tokens
+   The Green Border — Brand Tokens (After Dark)
    Single source of truth for the site palette. Loaded FIRST on every
    page (before each page's inline <style> and before liquid-glass.css)
    so every layer can consume the same variables.
 
-   The scheme is two brand colors:
-     • Olive green  #558203  — the "Green" in Green Border
-     • Desert cream #FFF8B9  — the warm light that pairs with it
+   The look is the border at night: an indigo sky (#171A44), mint
+   (#7EF0C0) for the "Green" in Green Border, and coral (#FF8E72), the
+   lit star on the Franklin Mountains. Type is Big Shoulders Display for
+   headings and Instrument Sans for reading.
 
-   Everything else in this file is a tint/shade of those two hues,
-   generated so that each role has a variant that clears WCAG AA.
+   Contrast (vs. the raised surface #2A2F6E, the lightest place text
+   sits; everything is higher on the canvas):
+     --gb-ink-900   #F2EEFF  10.7:1  body text
+     --gb-ink-500   #CAC6EA   7.4:1  secondary text
+     --gb-ink-300   #B3AEDB   5.8:1  muted text
+     --gb-green-700 #7EF0C0   8.7:1  brand text
+     --gb-cream-700 #FFB09C   6.9:1  accent text
+     --gb-negative  #FF8A9A   5.4:1  decline / errors
+   Fills take night text: #0F1130 on mint #5FE0AA is 11.1:1, on coral
+   #FF8E72 is 8.2:1.
 
-   The light canvas is a gradient (#FFFDF0 → #FBF6E0 → #F7F3E2), so every
-   ratio below is measured against its DARKEST stop, #F7F3E2 — the worst
-   case a reader can actually land on. Measuring against #FFFDF0 flatters
-   the numbers by ~8% and lets borderline colors pass on paper while
-   failing at the bottom of the page.
-
-   Contrast (vs. the darkest light-canvas stop #F7F3E2):
-     --gb-green-500 #558203  4.1:1   large text, icons, fills only
-     --gb-green-600 #476D03  5.5:1   AA for all text
-     --gb-green-700 #375302  7.9:1   AA for all text
-     --gb-cream-700 #6B6224  5.6:1   AA for all text (the old "gold" role)
-     --gb-ink-300   #5F6749  5.2:1   AA for the muted/secondary text role
-   Contrast (vs. the dark canvas #0A0A0A). The site is all-light now;
-   these are kept because the dark values still appear in chart fills
-   and in og imagery:
-     --gb-cream-200 #FFF8B9 18.3:1
-     --gb-green-300 #AFD456 11.7:1
-     --gb-green-400 #7FAB16  7.3:1
-
-   Two rules that the palette cannot enforce on its own:
-     • A cream fill (cream-50…cream-500) NEVER takes white text — white
-       on #DCCF6E is 1.6:1. Cream fills take --gb-on-accent.
-     • A green fill only takes white text at green-500 and deeper.
-   ═══════════════════════════════════════════════════════════════════ */
+   One rule the palette cannot enforce on its own:
+     • A mint or coral fill NEVER takes white text. Use --gb-on-brand /
+       --gb-on-accent (night-900).
+   ═══ */
 
 :root {
-  /* ── Olive green scale (hue 81°) ── */
-  --gb-green-50:  #f5fae6;
-  --gb-green-100: #e7f3c4;
-  --gb-green-200: #d0e693;
-  --gb-green-300: #afd456;
-  --gb-green-400: #7fab16;
-  --gb-green-500: #558203; /* BRAND */
-  --gb-green-600: #476d03;
-  --gb-green-700: #375302;
-  --gb-green-800: #2a3f02;
-  --gb-green-900: #1c2a01;
+  /* ── Night (canvas and surfaces) ── */
+  --gb-night-950: #0b0d26;
+  --gb-night-900: #0f1130;  /* text on mint and coral fills */
+  --gb-night-800: #171a44;  /* canvas */
+  --gb-night-700: #20245a;  /* surface */
+  --gb-night-600: #2a2f6e;  /* raised surface */
+  --gb-night-500: #363b80;  /* hairlines */
 
-  /* ── Desert cream scale (hue 53°) ── */
-  --gb-cream-50:  #fffdf0;
-  --gb-cream-100: #fffbdc;
-  --gb-cream-200: #fff8b9; /* BRAND */
-  --gb-cream-300: #f2e895;
-  --gb-cream-400: #dccf6e;
-  --gb-cream-500: #b9ab47;
-  --gb-cream-600: #8a7c2e;
-  --gb-cream-700: #6b6224;
-  --gb-cream-800: #4a431a;
+  /* ── "Green" scale, After Dark ──
+     The names keep their old roles so every page that reads them still
+     works: 50–300 are the tinted DARK fills that used to be pale washes,
+     400–900 are the light mint tones that used to be deep text. */
+  --gb-green-50:  #1a3048;
+  --gb-green-100: #1e3a50;
+  --gb-green-200: #255c56;
+  --gb-green-300: #2e6b5e;
+  --gb-green-400: #8df3cb;
+  --gb-green-500: #5fe0aa; /* BRAND mint */
+  --gb-green-600: #6fe8b6;
+  --gb-green-700: #7ef0c0;
+  --gb-green-800: #a6f5d5;
+  --gb-green-900: #c9fae6;
 
-  /* ── Warm neutral ink (olive-tinted grays) ──
-     ink-300 is the lightest ink allowed to carry text. It sits at the
-     point where it still clears 4.5:1 on the darkest canvas stop; the
-     previous, lighter value measured 4.4:1 there and took every muted
-     label on the site — footers, chart ticks, nav — down with it. */
-  --gb-ink-900: #22280f;
-  --gb-ink-700: #31371c;
-  --gb-ink-500: #4b5233;
-  --gb-ink-300: #5f6749;
+  /* ── "Cream" scale, After Dark ──
+     The old desert-cream roles now point at coral (the star on the
+     mountain). 50/100 were surfaces and stay dark surfaces; 200–500 are
+     coral fills; 600–900 are coral text tones. */
+  --gb-cream-50:  #1d2050;
+  --gb-cream-100: #23275e;
+  --gb-cream-200: #ff8e72; /* BRAND coral */
+  --gb-cream-300: #ffa58e;
+  --gb-cream-400: #ffb8a6;
+  --gb-cream-500: #f57656;
+  --gb-cream-600: #ffc4b4;
+  --gb-cream-700: #ffb09c;
+  --gb-cream-800: #ffd0c4;
+  --gb-cream-900: #ffe2da;
 
+  /* ── Ink (text on night) ──
+     ink-300 is the dimmest tone allowed to carry text: 5.8:1 on the
+     raised surface night-600, the lightest place text sits. */
+  --gb-ink-900: #f2eeff;
+  --gb-ink-700: #e2ddf7;
+  --gb-ink-500: #cac6ea;
+  --gb-ink-300: #b3aedb;
+
+  /* ── Type ── */
+  --gb-font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --gb-font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* ── Semantic roles ──
      Use these, not the raw scales, in page-level CSS. */
   --gb-brand: var(--gb-green-500);
-  --gb-brand-text: var(--gb-green-700);   /* brand color at body-text size */
+  --gb-brand-text: var(--gb-green-700);
   --gb-brand-on-dark: var(--gb-green-400);
   --gb-accent: var(--gb-cream-200);
-  --gb-accent-text: var(--gb-cream-700);  /* cream at body-text size */
+  --gb-accent-text: var(--gb-cream-700);
   --gb-accent-on-dark: var(--gb-cream-200);
 
-  --gb-surface: var(--gb-cream-50);
-  --gb-surface-alt: var(--gb-cream-100);
-  --gb-canvas-top: var(--gb-cream-50);   /* lightest stop of the canvas */
-  --gb-canvas-end: #f7f3e2;              /* darkest stop — the AA baseline */
-  --gb-on-brand: var(--gb-cream-100);     /* text on a green fill */
-  /* Text on a cream fill. green-900 rather than green-800 so it still
-     clears AA on cream-500, the darkest fill in the accent's range. */
-  --gb-on-accent: var(--gb-green-900);
+  --gb-surface: var(--gb-night-700);
+  --gb-surface-alt: var(--gb-night-600);
+  --gb-canvas-top: var(--gb-night-800);
+  --gb-canvas-end: #12143a;               /* darkest stop of the canvas */
+  --gb-on-brand: var(--gb-night-900);     /* text on a mint fill */
+  --gb-on-accent: var(--gb-night-900);    /* text on a coral fill */
 
-  /* Status colors stay outside the brand: growth/decline and warnings
-     must not read as decoration. */
   --gb-positive: var(--gb-green-600);
-  --gb-negative: #be123c;
+  --gb-negative: #ff8a9a;
   --gb-warning: var(--gb-cream-700);
 
-  /* ── Data-viz ramp ──
-     Ordered for categorical series; alternates value and hue so the
-     series stay separable in grayscale and for color-vision deficiency. */
-  --gb-viz-1: #558203;
-  --gb-viz-2: #dccf6e;
-  --gb-viz-3: #2a3f02;
-  --gb-viz-4: #afd456;
-  --gb-viz-5: #8a7c2e;
-  --gb-viz-6: #7fab16;
-  --gb-viz-7: #6b6224;
-  --gb-viz-8: #d0e693;
+  /* ── Data-viz ramp ── mint, coral, lilac, sky, alternating light/dark */
+  --gb-viz-1: #7ef0c0;
+  --gb-viz-2: #ff8e72;
+  --gb-viz-3: #b8a6ff;
+  --gb-viz-4: #5fb4e8;
+  --gb-viz-5: #c9fae6;
+  --gb-viz-6: #ffc4b4;
+  --gb-viz-7: #8a86c9;
+  --gb-viz-8: #3fbf8a;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -117,9 +116,8 @@
    The floor for every page, including the dark education/article pages
    that don't load liquid-glass.css — several of them styled only
    `a:focus-visible`, leaving buttons, inputs and <details> with no
-   visible ring at all. green-500 is the one brand tone that clears the
-   3:1 non-text minimum on BOTH the cream canvas (4.1:1) and the
-   charcoal one (4.3:1). Pages that set their own ring still win: this
+   visible ring at all. Mint green-500 clears the 3:1 non-text minimum
+   on every night surface (7.4:1 on the raised one). Pages that set their own ring still win: this
    rule is unqualified and every page's CSS loads after it. */
 a:focus-visible,
 button:focus-visible,
@@ -129,7 +127,7 @@ textarea:focus-visible,
 summary:focus-visible,
 details:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--gb-green-500, #558203);
+  outline: 2px solid var(--gb-green-500, #5fe0aa);
   outline-offset: 2px;
 }
 
@@ -142,8 +140,8 @@ details:focus-visible,
   left: -9999px;
   top: 0;
   z-index: 10050;
-  background: var(--gb-green-700, #375302);
-  color: var(--gb-cream-100, #fffbdc);
+  background: var(--gb-green-700, #7ef0c0);
+  color: var(--gb-night-900, #0f1130);
   padding: 10px 18px;
   border-radius: 0 0 8px 0;
   font-weight: 600;

@@ -18,24 +18,32 @@ import { execSync } from 'node:child_process';
 
 // ── The palette ────────────────────────────────────────────────────
 const BRAND = {
-  // olive green scale
-  '#f5fae6': 'green-50', '#e7f3c4': 'green-100', '#d0e693': 'green-200',
-  '#afd456': 'green-300', '#7fab16': 'green-400', '#558203': 'green-500 (BRAND)',
-  '#476d03': 'green-600', '#375302': 'green-700', '#2a3f02': 'green-800',
-  '#1c2a01': 'green-900',
-  // desert cream scale
-  '#fffdf0': 'cream-50', '#fffbdc': 'cream-100', '#fff8b9': 'cream-200 (BRAND)',
-  '#f2e895': 'cream-300', '#dccf6e': 'cream-400', '#b9ab47': 'cream-500',
-  '#8a7c2e': 'cream-600', '#6b6224': 'cream-700', '#4a431a': 'cream-800',
-  '#34300f': 'cream-900',
+  // After Dark — night (canvas and surfaces)
+  '#0b0d26': 'night-950', '#0f1130': 'night-900', '#171a44': 'night-800 (canvas)',
+  '#20245a': 'night-700 (surface)', '#2a2f6e': 'night-600', '#363b80': 'night-500',
+  '#151840': 'canvas', '#12143a': 'canvas end', '#1d2050': 'cream-50 (surface)',
+  '#23275e': 'cream-100 (surface)', '#05061a': 'shadow', '#030414': 'shadow',
+  // mint (the "green" roles)
+  '#1a3048': 'green-50', '#1e3a50': 'green-100', '#255c56': 'green-200', '#2e6b5e': 'green-300',
+  '#8df3cb': 'green-400', '#5fe0aa': 'green-500 (BRAND)', '#6fe8b6': 'green-600',
+  '#7ef0c0': 'green-700', '#a6f5d5': 'green-800', '#c9fae6': 'green-900',
+  '#ecfff6': 'mint-50', '#d3fcec': 'mint-100', '#3fbf8a': 'mint-600', '#2e8f6e': 'mint-700',
+  '#1f5c49': 'mint-800', '#163b34': 'mint-900', '#4fd49b': 'mint fill',
+  // coral (the "cream" roles)
+  '#ff8e72': 'cream-200 (BRAND coral)', '#ffa58e': 'cream-300', '#ffb8a6': 'cream-400',
+  '#f57656': 'cream-500', '#ffc4b4': 'cream-600', '#ffb09c': 'cream-700', '#ffd0c4': 'cream-800',
+  '#ffe2da': 'cream-900', '#fff1ec': 'coral-50', '#ffc9bb': 'coral-200', '#d95c3e': 'coral-600',
+  '#b44a31': 'coral-700', '#8a3826': 'coral-800', '#5e271b': 'coral-900', '#e08670': 'ramp',
+  '#c9705c': 'ramp',
   // ramp steps used by the ranked dashboard bars
-  '#33500a': 'ramp', '#3d5f0d': 'ramp', '#527f10': 'ramp', '#5d8c1c': 'ramp',
-  '#7a7029': 'ramp', '#998a35': 'ramp',
-  // warm ink neutrals
-  '#22280f': 'ink-900', '#31371c': 'ink-700', '#4b5233': 'ink-500',
-  '#5f6749': 'ink-300', '#5d6448': 'ink',
-  '#2d3014': 'shadow ink', '#232712': 'ink', '#e6e1c4': 'empty-state fill',
-  '#fbf6e0': 'canvas', '#f7f3e2': 'canvas',
+  '#2f7f66': 'ramp', '#3a9a7a': 'ramp', '#4db48e': 'ramp', '#5fcba2': 'ramp',
+  // ink (text on night)
+  '#f2eeff': 'ink-900', '#e2ddf7': 'ink-700', '#cac6ea': 'ink-500', '#b3aedb': 'ink-300',
+  '#c8c4f0': 'hairline', '#e7e3ff': 'starlight',
+  // data-viz extras
+  '#b8a6ff': 'viz lilac', '#5fb4e8': 'viz sky', '#8a86c9': 'viz dusk',
+  // status on night
+  '#ff8a9a': 'negative', '#8a1f33': 'negative on a mint fill',
 };
 
 // Grayscale, black/white and the browser-default-ish neutrals the pages
@@ -65,31 +73,27 @@ const ALLOWED = new Set([
 // DARKEST stop (#f7f3e2). Checking against the lightest one flatters
 // every ratio by ~8% and lets borderline colors pass here while failing
 // at the bottom of a long page.
-const CANVAS = '#f7f3e2';
-const DARK = '#0a0a0a';
+const CANVAS = '#171a44';
+const RAISED = '#2a2f6e'; // the lightest place text sits
 
 const PAIRS = [
-  ['#375302', CANVAS, 4.5, 'brand text on the light canvas'],
-  ['#476d03', CANVAS, 4.5, 'green-600 on the light canvas'],
-  ['#6b6224', CANVAS, 4.5, 'cream-700 (accent text) on the light canvas'],
-  ['#22280f', CANVAS, 4.5, 'body ink on the light canvas'],
-  ['#4b5233', CANVAS, 4.5, 'ink-500 (secondary text) on the light canvas'],
-  ['#5f6749', CANVAS, 4.5, 'ink-300 (muted text) on the light canvas'],
-  ['#fffbdc', '#375302', 4.5, 'skip-link text on its green fill'],
-  ['#ffffff', '#476d03', 4.5, 'button label on the primary green fill'],
-  // The accent CTA: cream fill, deep olive label. Checked against the
-  // fill's lightest AND darkest stop so the gradient is safe end to end.
-  ['#1c2a01', '#fff8b9', 4.5, 'accent-button label on brand cream'],
-  ['#1c2a01', '#dccf6e', 4.5, 'accent-button label on cream-400'],
-  ['#1c2a01', '#b9ab47', 4.5, 'accent-button label on cream-500'],
-  ['#fff8b9', DARK, 4.5, 'brand cream on the dark canvas'],
-  ['#7fab16', DARK, 4.5, 'green-400 on the dark canvas'],
-  ['#558203', CANVAS, 3.0, 'brand green as a large/graphical element'],
-  ['#8a7c2e', CANVAS, 3.0, 'cream-600 as a graphical element (premium stars)'],
-  // A rating only reads if a filled star is clearly not an empty one.
-  ['#8a7c2e', '#e6e1c4', 3.0, 'filled vs empty star, premium'],
-  ['#558203', '#e6e1c4', 3.0, 'filled vs empty star, standard'],
-  ['#558203', DARK, 3.0, 'focus ring on the dark canvas'],
+  ['#f2eeff', RAISED, 4.5, 'body ink on the raised surface'],
+  ['#cac6ea', RAISED, 4.5, 'ink-500 (secondary text) on the raised surface'],
+  ['#b3aedb', RAISED, 4.5, 'ink-300 (muted text) on the raised surface'],
+  ['#7ef0c0', RAISED, 4.5, 'mint brand text on the raised surface'],
+  ['#6fe8b6', RAISED, 4.5, 'green-600 text on the raised surface'],
+  ['#ffb09c', RAISED, 4.5, 'coral accent text on the raised surface'],
+  ['#ff8a9a', RAISED, 4.5, 'negative on the raised surface'],
+  ['#b3aedb', CANVAS, 4.5, 'muted text on the canvas'],
+  ['#0f1130', '#5fe0aa', 4.5, 'label on the mint fill'],
+  ['#0f1130', '#7ef0c0', 4.5, 'label on the light mint fill'],
+  ['#0f1130', '#ff8e72', 4.5, 'label on the coral fill'],
+  ['#0f1130', '#f57656', 4.5, 'label on the deep coral fill'],
+  ['#8a1f33', '#7ef0c0', 4.5, 'decline figure on the mint ticker'],
+  ['#20245a', '#7ef0c0', 4.5, 'secondary text on the mint ticker'],
+  ['#5fe0aa', RAISED, 3.0, 'focus ring and icons on the raised surface'],
+  ['#ff8e72', '#363b80', 3.0, 'filled vs empty star, premium'],
+  ['#5fe0aa', '#363b80', 3.0, 'filled vs empty star, standard'],
 ];
 
 // ── Fills that must never carry white text ─────────────────────────
