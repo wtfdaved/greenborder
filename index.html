@@ -258,7 +258,7 @@ body {
 
 .section-title{ font-size: clamp(1.95rem, 1.35rem + 2.4vw, 2.8rem); }
 
-/* Section rhythm is .section-band, in /css/liquid-glass.css?v=5836c464, so every
+/* Section rhythm is .section-band, in /css/liquid-glass.css?v=118a04ce, so every
    page gets the same chapter spacing and the same hairline. */
 
 @supports (min-height: 100svh) {
@@ -350,7 +350,7 @@ section.hero-gradient {
       transform: translateY(-2px);
     }
 
-/* Scroll reveal (.reveal) is owned by /css/liquid-glass.css?v=5836c464. */
+/* Scroll reveal (.reveal) is owned by /css/liquid-glass.css?v=118a04ce. */
 
 /* ── "New data published" badges ──
        Both are driven by dataRelease in sales-data-2026.js, so they age
@@ -648,7 +648,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 
 /* ── Mobile Bottom Nav & Back-to-Top ──
        Markup is injected and styled by the shared Liquid Glass system
-       (/js/liquid-glass.js?v=a73bc740 + /css/liquid-glass.css?v=5836c464) so every page gets
+       (/js/liquid-glass.js?v=a73bc740 + /css/liquid-glass.css?v=118a04ce) so every page gets
        the identical chrome. Only page-layout tweaks remain here. */
 
 /* ── Dispensary Directory ── */
@@ -911,12 +911,12 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
   </style>
 
   <!-- Liquid Glass design system (must load after the inline styles above) -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=5836c464" />
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
   <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
 
   <!-- Premium "Editorial Glass" components (eyebrow, stat-display, btn-glass,
        skip-link, hero-trust, display typography) live in the shared
-       /css/liquid-glass.css?v=5836c464 so every page stays consistent. -->
+       /css/liquid-glass.css?v=118a04ce so every page stays consistent. -->
 </head>
 
 <body>
@@ -3316,7 +3316,7 @@ render();
   // glass header flicker between 40px and 100px of scroll.
 </script>
 
-<!-- Dispensary detail modal. Skinned by /css/liquid-glass.css?v=5836c464 (#dispensary-modal),
+<!-- Dispensary detail modal. Skinned by /css/liquid-glass.css?v=118a04ce (#dispensary-modal),
      filled by the directory script above. -->
 <div id="dispensary-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
      role="dialog" aria-modal="true" aria-labelledby="dispensary-modal-title">
@@ -3330,7 +3330,7 @@ render();
 </div>
 
 <!-- Mobile bottom nav + back-to-top button are injected on every page by
-     the shared /js/liquid-glass.js?v=a73bc740 (styled in /css/liquid-glass.css?v=5836c464). -->
+     the shared /js/liquid-glass.js?v=a73bc740 (styled in /css/liquid-glass.css?v=118a04ce). -->
 
 </body>
 </html>

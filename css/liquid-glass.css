@@ -2089,3 +2089,4 @@ select option { background: var(--gb-night-700); color: var(--gb-ink-900); }
 .bg-emerald-700, .bg-emerald-600 { background-color: var(--gb-green-500) !important; }
 .hover\:bg-emerald-600:hover, .hover\:bg-emerald-500:hover { background-color: var(--gb-green-700) !important; }
 .bg-emerald-600.text-white, .bg-emerald-600 .text-white { color: var(--gb-night-900) !important; }
+.article-meta a { color: var(--gb-green-700); }
