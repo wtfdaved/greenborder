@@ -216,6 +216,17 @@ const cityAddress = (d) =>
 
 // First sentence of the operator's own copy, used for meta descriptions
 // where the full paragraph would be truncated mid-word by Google.
+// Star ratings are Google Maps figures, copied by hand with the day they
+// were read (ratingSource / ratingChecked in data/dispensaries.js). They
+// are shown with that source and date, and never put in Store markup:
+// Google doesn't allow a page to mark up ratings taken from another site.
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ratingDate = (d) => {
+  const [y, m, day] = (d.ratingChecked || '').split('-').map(Number);
+  return y ? `${MONTHS[m - 1]} ${day}, ${y}` : '';
+};
+const stars = (d) => Number(d.rating).toFixed(1);
+
 const firstSentence = (text, max = 150) => {
   const clean = String(text).replace(/\s+/g, ' ').trim();
   const cut = clean.slice(0, max);
@@ -390,7 +401,7 @@ const dispensaryPage = (d, siblings) => {
     },
     {
       q: `What does ${d.name} offer?`,
-      a: `${d.name} is licensed for ${andList(offers)}${d.hasConsumption ? ', which means you can legally consume on the premises rather than in your car or hotel' : ''}. ${d.rating ? `It carries a ${d.rating}-star average across roughly ${d.reviewCount.toLocaleString()} public reviews.` : ''}`.trim(),
+      a: `${d.name} is licensed for ${andList(offers)}${d.hasConsumption ? ', which means you can legally consume on the premises rather than in your car or hotel' : ''}. ${d.rating ? `On Google Maps it had a ${stars(d)}-star rating from ${d.reviewCount.toLocaleString()} reviews when we checked on ${ratingDate(d)}.` : ''}`.trim(),
     },
   ];
 
@@ -419,16 +430,6 @@ const dispensaryPage = (d, siblings) => {
     ...(d.phone ? { telephone: d.phone } : {}),
     ...(d.website ? { sameAs: [d.website.split('?')[0]] } : {}),
     ...(d.hours && !d.closed ? { openingHoursSpecification: openingHours(d.hours) } : {}),
-    ...(d.rating
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: String(d.rating),
-            reviewCount: String(d.reviewCount),
-            bestRating: '5',
-          },
-        }
-      : {}),
   };
 
   const breadcrumbs = {
@@ -482,7 +483,7 @@ const dispensaryPage = (d, siblings) => {
       <div class="article-meta">
         <div class="article-meta-item">📍 ${esc(address)}</div>
         ${d.phone ? `<div class="article-meta-item">📞 <a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a></div>` : ''}
-        ${d.rating ? `<div class="article-meta-item">⭐ ${d.rating} (${d.reviewCount.toLocaleString()} reviews)</div>` : ''}
+        ${d.rating ? `<div class="article-meta-item">⭐ ${stars(d)} on Google (${d.reviewCount.toLocaleString()} reviews)</div>` : ''}
         <div class="article-meta-item">🚗 ${esc(city.driveShort)}</div>
       </div>
       <div class="article-tags">
@@ -506,7 +507,7 @@ const dispensaryPage = (d, siblings) => {
           <tr><td><strong>Recreational (21+)</strong></td><td>${d.hasAdultUse ? 'Yes' : 'No'}</td></tr>
           <tr><td><strong>Medical</strong></td><td>${d.hasMedical ? 'Yes' : 'No'}</td></tr>
           <tr><td><strong>Consumption lounge</strong></td><td>${d.hasConsumption ? 'Yes' : 'No'}</td></tr>
-          ${d.rating ? `<tr><td><strong>Rating</strong></td><td>${d.rating} ★ across ${d.reviewCount.toLocaleString()} public reviews</td></tr>` : ''}
+          ${d.rating ? `<tr><td><strong>Google rating</strong></td><td>${stars(d)} ★ from ${d.reviewCount.toLocaleString()} reviews (checked ${ratingDate(d)})</td></tr>` : ''}
           ${d.website ? `<tr><td><strong>Website</strong></td><td><a href="${esc(d.website)}" target="_blank" rel="noopener nofollow">Visit ${esc(d.name)} →</a></td></tr>` : ''}
           ${ShopSales.hasSales(d.id) ? `<tr><td><strong>Monthly sales</strong></td><td><a href="${esc(ShopSales.salesUrl(d.id))}">Month-by-month sales reported to New Mexico →</a></td></tr>` : ''}
         </tbody>
@@ -550,7 +551,7 @@ const dispensaryPage = (d, siblings) => {
         ${others
           .map(
             (o) =>
-              `<li><a href="${urlFor(o)}">${esc(o.name)}</a> — ${esc(o.address)}${o.rating ? ` · ${o.rating} ★` : ''}</li>`
+              `<li><a href="${urlFor(o)}">${esc(o.name)}</a> — ${esc(o.address)}${o.rating ? ` · ${stars(o)} ★ on Google` : ''}</li>`
           )
           .join('\n        ')}
       </ul>
@@ -648,7 +649,7 @@ const hubPage = (byCity) => {
       <p>${city.blurb} <a href="${townUrl(cityName)}">The full ${esc(cityName)} guide →</a></p>
       <table class="measurements-table">
         <thead>
-          <tr><th>Dispensary</th><th>Address</th><th>Offerings</th><th>Rating</th></tr>
+          <tr><th>Dispensary</th><th>Address</th><th>Offerings</th><th>Google rating</th></tr>
         </thead>
         <tbody>
           ${list
@@ -657,7 +658,7 @@ const hubPage = (byCity) => {
             <td><a href="${urlFor(d)}">${esc(d.name)}</a></td>
             <td>${esc(d.address)}</td>
             <td>${d.closed ? 'Closed' : esc(andList(offerings(d)))}</td>
-            <td>${d.rating ? `${d.rating} ★` : '—'}</td>
+            <td>${d.rating ? `${stars(d)} ★` : '—'}</td>
           </tr>`
             )
             .join('\n          ')}
@@ -686,7 +687,7 @@ const hubPage = (byCity) => {
 
   <div class="hub-hero">
     <h1>Dispensaries Near El Paso</h1>
-    <p>All ${total} open, licensed cannabis dispensaries within a short drive of the 915 — Sunland Park, Chaparral, Santa Teresa and Anthony, New Mexico. Addresses, phone numbers, ratings and how long the drive actually takes.</p>
+    <p>All ${total} open, licensed cannabis dispensaries within a short drive of the 915 — Sunland Park, Chaparral, Santa Teresa and Anthony, New Mexico. Addresses, phone numbers, ratings and how long the drive actually takes. Star ratings come from Google Maps, checked ${ratingDate(ALL.filter((d) => d.ratingChecked).sort((x, y) => (x.ratingChecked < y.ratingChecked ? 1 : -1))[0] || {})}.</p>
   </div>
 
   <div class="article-content">

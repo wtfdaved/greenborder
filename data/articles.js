@@ -19,7 +19,7 @@
 // category  one id from TGB_NEWS_CATEGORIES
 // date      publish date, YYYY-MM-DD
 // excerpt   one or two sentences for cards and the feed
-// image     card image (defaults to /og-image.jpg)
+// image     card image (defaults to a cannabis plant photo from Unsplash)
 
 window.TGB_NEWS_CATEGORIES = [
   { id: 'weekly', label: 'Weekly Roundup', slug: 'weekly-roundup', blurb: 'Every week, what changed for El Paso shoppers who cross into New Mexico: the rules, the shops and the sales numbers.' },
