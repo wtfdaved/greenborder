@@ -57,8 +57,10 @@ const longDate = (d) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8
 const shortDate = (d) => `${MONTHS[Number(d.slice(5, 7)) - 1].slice(0, 3)} ${Number(d.slice(8))}, ${d.slice(0, 4)}`;
 const url = (a) => `/articles/${a.slug}.html`;
 const catUrl = (c) => `/news/${c.slug}/`;
-const img = (a) => a.image || '/og-image.jpg';
-const alt = (a) => a.imageAlt || 'The Green Border';
+// Default card photo: Matthew Brodeur on Unsplash (free Unsplash License).
+const DEFAULT_IMG = 'https://images.unsplash.com/photo-1498671546682-94a232c26d17?w=1200&q=80';
+const img = (a) => a.image || DEFAULT_IMG;
+const alt = (a) => a.imageAlt || (a.image ? 'The Green Border' : 'Close-up of a cannabis plant');
 const arrow = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>';
 const used = CATS.filter((c) => ARTICLES.some((a) => a.category === c.id));
 const inCat = (c) => ARTICLES.filter((a) => a.category === c.id);
@@ -247,6 +249,26 @@ const feedItems = ARTICLES.map(
     </item>`
 ).join('\n');
 
+// ── Home page: the newest story ────────────────────────────────────
+const homeNews = (a) => `    <a href="${url(a)}" class="news-card lg-sheen rounded-2xl overflow-hidden reveal lg:col-span-2 block no-underline transition hover:transform hover:translate-y-[-4px]">
+      <div class="h-52 relative overflow-hidden">
+        <img src="${esc(img(a))}" alt="${esc(alt(a))}" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        <div class="absolute bottom-4 left-4">
+          <span class="tag" style="background:rgba(126, 240, 192, 0.2);color: #7EF0C0;border:1px solid rgba(126, 240, 192, 0.3);">Latest</span>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <time class="text-xs text-gray-500" datetime="${a.date}">${longDate(a.date)}</time>
+          <span class="w-1 h-1 rounded-full bg-gray-600"></span>
+          <span class="text-xs text-emerald-400 font-medium">${esc(catById[a.category].label)}</span>
+        </div>
+        <h3 class="text-white font-semibold text-xl leading-snug mb-3">${esc(a.title)}</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">${esc(a.excerpt)}</p>
+        <span class="text-emerald-400 font-semibold text-sm hover:underline flex items-center gap-1">Read Article ${arrow}</span>
+      </div>
+    </a>`;
+
 // ── Write or check ─────────────────────────────────────────────────
 const outputs = new Map();
 const newsSrc = readFileSync('news.html', 'utf8');
@@ -261,6 +283,7 @@ let feed = readFileSync('feed.xml', 'utf8');
 feed = region(feed, 'news-items', feedItems, 'feed.xml');
 feed = feed.replace(/<lastBuildDate>[^<]*<\/lastBuildDate>/, `<lastBuildDate>${rfcDate(ARTICLES[0].date)}</lastBuildDate>`);
 outputs.set('feed.xml', feed);
+outputs.set('index.html', region(readFileSync('index.html', 'utf8'), 'home-news', homeNews(ARTICLES[0]), 'index.html'));
 
 if (fail.length) {
   console.error(`✖ news: ${fail.length} problem(s):\n  ` + fail.join('\n  '));
