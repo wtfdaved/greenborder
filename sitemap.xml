@@ -273,12 +273,6 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://greenborder.org/dispensaries/round-house-reserve-sunland-park.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
     <loc>https://greenborder.org/dispensaries/santa-teresa-nm.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -358,6 +352,12 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/urban-wellness-sunland-park.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/dispensaries/wax-house-sunland-park.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
