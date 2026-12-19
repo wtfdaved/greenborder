@@ -368,6 +368,7 @@ const dispensaryPage = (d, siblings) => {
     : `${d.name} is a licensed ${offers[0] || 'cannabis'} dispensary at ${address}, ${city.drive}. ${d.hours ? 'Hours, address' : 'Address'}, phone, offerings and what to expect.`;
   const keywords = [
     d.name,
+    ...(d.formerly ? [d.formerly, `${d.formerly} ${d.city}`] : []),
     `${d.name} ${d.city}`,
     `${d.name} dispensary`,
     `${d.city} dispensary`,
@@ -493,7 +494,8 @@ const dispensaryPage = (d, siblings) => {
 
     <div class="article-content">
       ${d.closed ? `<p><strong>This shop has closed.</strong> ${esc(d.name)} at ${esc(address)} is no longer open. The open shops nearby are listed below.</p>
-      ` : ''}<p><strong>${esc(d.name)}</strong> is a licensed New Mexico cannabis dispensary in ${esc(d.city)}, ${esc(city.drive)}. It is licensed for ${esc(andList(offers))}${d.hasConsumption ? ' — one of the few shops on the border where you can legally consume on site' : ''}. If you are searching for weed near El Paso, this is one of the closest legal options to the 915.</p>
+      ` : ''}<p><strong>${esc(d.name)}</strong> is a licensed New Mexico cannabis dispensary in ${esc(d.city)}, ${esc(city.drive)}. It is licensed for ${esc(andList(offers))}${d.hasConsumption ? ' — one of the few shops on the border where you can legally consume on site' : ''}. If you are searching for weed near El Paso, this is one of the closest legal options to the 915.</p>${d.formerly ? `
+      <p>${esc(d.name)} was formerly called ${esc(d.formerly)}.</p>` : ''}
 
       <h2 id="quick-facts">${esc(d.name)} at a Glance</h2>
       <table class="measurements-table">
