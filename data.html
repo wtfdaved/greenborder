@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- Brand palette tokens — single source of truth for site color -->
-  <link rel="stylesheet" href="/css/brand.css?v=49849bb7" />
+  <link rel="stylesheet" href="/css/brand.css?v=6c8dfc67" />
   <title>Sales Data | The Green Border</title>
 
   <!-- SEO Meta Tags -->
@@ -33,7 +33,7 @@
 
   <!-- Additional Meta Tags -->
   <meta http-equiv="content-language" content="en-US" />
-  <meta name="theme-color" content="#558203" />
+  <meta name="theme-color" content="#171a44" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -75,7 +75,7 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/tailwind-brand.js?v=5b1bb248"></script>
+  <script src="/js/tailwind-brand.js?v=867b604d"></script>
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8626644983261966" crossorigin="anonymous"></script>
@@ -83,7 +83,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
 /* ── Base ── */
@@ -94,7 +94,7 @@ html { scroll-behavior: smooth; }
 
 body {
       color: #e5e7eb;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: var(--gb-font-body);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -116,8 +116,8 @@ body {
     }
 
 .dashboard-placeholder {
-      background: linear-gradient(135deg, rgba(85, 130, 3,0.1) 0%, rgba(242, 232, 149,0.05) 100%);
-      border: 2px dashed rgba(85, 130, 3,0.3);
+      background: linear-gradient(135deg, rgba(126, 240, 192, 0.1) 0%, rgba(255, 142, 114, 0.05) 100%);
+      border: 2px dashed rgba(126, 240, 192, 0.3);
       border-radius: 20px;
       padding: 60px 40px;
       text-align: center;
@@ -127,9 +127,9 @@ body {
 .dashboard-placeholder h2 {
       font-size: 28px;
       font-weight: 700;
-      color: #7fab16;
+      color: #8DF3CB;
       margin-bottom: 15px;
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: var(--gb-font-display);
     }
 
 .dashboard-placeholder p {
@@ -147,7 +147,7 @@ body {
 
 .code-hint {
       background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(85, 130, 3,0.2);
+      border: 1px solid rgba(126, 240, 192, 0.2);
       border-radius: 12px;
       padding: 20px;
       text-align: left;
@@ -155,17 +155,17 @@ body {
       margin: 30px auto 0;
       font-family: 'Monaco', 'Courier New', monospace;
       font-size: 13px;
-      color: #31371c;
+      color: #E2DDF7;
     }
 
 .code-hint code {
-      color: #375302;
+      color: #7EF0C0;
     }
   </style>
 
   <!-- Liquid Glass design system (must load after the inline styles above) -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=a4fc7565" />
-  <link rel="stylesheet" href="/css/sales-dashboard.css?v=34af5582" />
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=5836c464" />
+  <link rel="stylesheet" href="/css/sales-dashboard.css?v=6b0cdecc" />
   <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
 </head>
 <body>
@@ -210,7 +210,7 @@ body {
 <section id="main-content" tabindex="-1" class="sd-hero">
   <div class="sd-wrap">
     <p class="sd-eyebrow">Sunland Park · Santa Teresa · Anthony · Chaparral, NM</p>
-    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-5 font-display" style="background:linear-gradient(95deg,#2a3f02 0%,#476d03 45%,#6b6224 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#375302;">Sales Data</h1>
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-5 font-display" style="background:linear-gradient(95deg,#4FD49B 0%,#6FE8B6 45%,#FF8E72 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7EF0C0;">Sales Data</h1>
     <p class="sd-lede">See how much the dispensaries just across the border sell each month, which shops sell the most, and how each town is doing. Every number comes from New Mexico's official sales reports.</p>
     <ul class="sd-badges" aria-label="About this data">
       <li id="sd-badge-range"></li>
@@ -1480,7 +1480,7 @@ body {
 <script src="/data/dispensaries.js" defer></script>
 <script src="/data/shop-sales-links.js?v=3d7f4737" defer></script>
 <script src="/js/sales-stats.js?v=f5c2e1d5" defer></script>
-<script src="/js/sales-dashboard.js?v=04fb0065" defer></script>
+<script src="/js/sales-dashboard.js?v=79b1ef12" defer></script>
 
 <!-- ╔══════════════════════════════════════════════╗ -->
 <!-- ║                  FOOTER                      ║ -->

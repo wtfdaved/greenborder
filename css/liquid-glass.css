@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════
    The Green Border — Liquid Glass Design System (Light / Frosted)
-   Bright Apple-style frosted glass: milky translucent surfaces, deep
-   blur + saturation, specular edges, pastel aurora, dark ink text.
+   After Dark: night-sky glass over an indigo canvas, mint and coral
+   accents, light ink text. (The token names below still say emerald
+   and gold; they resolve to mint and coral in /css/brand.css.)
    Shared across all pages. Loaded AFTER each page's inline <style>
    block so equal-specificity rules here win by source order; targeted
    !important is used to beat Tailwind utilities and inline styles.
@@ -13,22 +14,22 @@
    emerald/gold names are kept because ~30 files reference them — they
    now resolve to the olive-green and cream brand scales. */
 :root {
-  /* Ink (text) — warm olive-tinted neutrals */
-  --lg-ink: var(--gb-ink-900, #22280f);
-  --lg-ink-2: var(--gb-ink-500, #4b5233);
-  --lg-ink-3: var(--gb-ink-300, #5f6749);
+  /* Ink (text) — light lilac-tinted neutrals */
+  --lg-ink: var(--gb-ink-900, #F2EEFF);
+  --lg-ink-2: var(--gb-ink-500, #cac6ea);
+  --lg-ink-3: var(--gb-ink-300, #b3aedb);
 
   /* Brand accents tuned for light backgrounds (both clear WCAG AA) */
-  --lg-emerald: var(--gb-green-600, #476d03);
-  --lg-emerald-deep: var(--gb-green-700, #375302);
-  --lg-gold: var(--gb-cream-400, #dccf6e);
-  --lg-gold-deep: var(--gb-cream-700, #6b6224);
+  --lg-emerald: var(--gb-green-600, #6FE8B6);
+  --lg-emerald-deep: var(--gb-green-700, #7EF0C0);
+  --lg-gold: var(--gb-cream-400, #FF8E72);
+  --lg-gold-deep: var(--gb-cream-700, #FFB09C);
 
   /* Frosted glass surfaces — milky white over the cream canvas */
-  --lg-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 253, 240, 0.46) 100%);
-  --lg-glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 251, 220, 0.64) 100%);
-  --lg-glass-emerald: linear-gradient(135deg, rgba(71, 109, 3, 0.14) 0%, rgba(71, 109, 3, 0.05) 100%);
-  --lg-glass-gold: linear-gradient(135deg, rgba(220, 207, 110, 0.14) 0%, rgba(220, 207, 110, 0.05) 100%);
+  --lg-glass-bg: linear-gradient(135deg, rgba(32, 36, 90, 0.75) 0%, rgba(35, 39, 94, 0.46) 100%);
+  --lg-glass-bg-strong: linear-gradient(135deg, rgba(32, 36, 90, 0.91) 0%, rgba(35, 39, 94, 0.64) 100%);
+  --lg-glass-emerald: linear-gradient(135deg, rgba(126, 240, 192, 0.14) 0%, rgba(126, 240, 192, 0.05) 100%);
+  --lg-glass-gold: linear-gradient(135deg, rgba(255, 142, 114, 0.14) 0%, rgba(255, 142, 114, 0.05) 100%);
 
   /* Backdrop blur */
   --lg-blur: blur(26px) saturate(180%);
@@ -36,17 +37,17 @@
   --lg-blur-soft: blur(14px) saturate(160%);
 
   /* Edges & depth (light glass reads via white rim + soft green-gray shadow) */
-  --lg-border: 1px solid rgba(255, 255, 255, 0.72);
-  --lg-border-emerald: 1px solid rgba(71, 109, 3, 0.30);
-  --lg-border-gold: 1px solid rgba(220, 207, 110, 0.35);
-  --lg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
-  --lg-shadow: 0 8px 32px rgba(45, 48, 20, 0.10), 0 2px 8px rgba(45, 48, 20, 0.05);
-  --lg-shadow-hover: 0 22px 48px rgba(45, 48, 20, 0.16), 0 0 0 1px rgba(71, 109, 3, 0.10);
-  --lg-glow-emerald: 0 0 40px rgba(71, 109, 3, 0.10);
+  --lg-border: 1px solid rgba(255, 255, 255, 0.115);
+  --lg-border-emerald: 1px solid rgba(126, 240, 192, 0.3);
+  --lg-border-gold: 1px solid rgba(255, 142, 114, 0.35);
+  --lg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.114), inset 0 -1px 0 rgba(255, 255, 255, 0.042);
+  --lg-shadow: 0 8px 32px rgba(3, 4, 20, 0.25), 0 2px 8px rgba(3, 4, 20, 0.125);
+  --lg-shadow-hover: 0 22px 48px rgba(3, 4, 20, 0.4), 0 0 0 1px rgba(126, 240, 192, 0.1);
+  --lg-glow-emerald: 0 0 40px rgba(126, 240, 192, 0.1);
 
   /* Hairlines on glass */
-  --lg-line: rgba(28, 42, 1, 0.10);
-  --lg-line-soft: rgba(28, 42, 1, 0.06);
+  --lg-line: rgba(200, 196, 240, 0.16);
+  --lg-line-soft: rgba(200, 196, 240, 0.096);
 
   /* Radii */
   --lg-r-sm: 14px;
@@ -72,8 +73,8 @@
    pseudo-elements (negative z-index) stay visible behind content. */
 html {
   background:
-    linear-gradient(180deg, #fffdf0 0%, #fbf6e0 45%, #f7f3e2 100%) fixed,
-    #fffdf0;
+    linear-gradient(180deg, #171A44 0%, #151840 45%, #12143A 100%) fixed,
+    #171A44;
 }
 body {
   position: relative;
@@ -98,8 +99,8 @@ body::before {
   top: -20vh;
   left: -14vw;
   background: radial-gradient(circle at 35% 35%,
-    rgba(127, 171, 22, 0.34) 0%,
-    rgba(175, 212, 86, 0.16) 45%,
+    rgba(126, 240, 192, 0.34) 0%,
+    rgba(126, 240, 192, 0.16) 45%,
     transparent 70%);
   animation: lg-aurora-a 38s ease-in-out infinite alternate;
 }
@@ -111,8 +112,8 @@ body::after {
   bottom: -22vh;
   right: -12vw;
   background: radial-gradient(circle at 60% 60%,
-    rgba(255, 248, 185, 0.62) 0%,
-    rgba(220, 207, 110, 0.26) 50%,
+    rgba(255, 142, 114, 0.62) 0%,
+    rgba(255, 142, 114, 0.26) 50%,
     transparent 72%);
   animation: lg-aurora-b 46s ease-in-out infinite alternate;
 }
@@ -163,8 +164,8 @@ body::after {
   pointer-events: none;
   background:
     radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%),
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(255, 255, 255, 0.14) 35%,
+      rgba(32, 36, 90, 0.6) 0%,
+      rgba(32, 36, 90, 0.19) 35%,
       transparent 65%);
   opacity: 0;
   transition: opacity var(--lg-fast) var(--lg-ease);
@@ -223,11 +224,11 @@ textarea:focus-visible,
 /* Text */
 .text-white { color: var(--lg-ink) !important; }
 .text-gray-100, .text-slate-100,
-.text-gray-200, .text-slate-200 { color: #31371c !important; }
+.text-gray-200, .text-slate-200 { color: #E2DDF7 !important; }
 .text-gray-300, .text-slate-300 { color: var(--lg-ink-2) !important; }
-.text-gray-400, .text-slate-400 { color: #5d6448 !important; }
+.text-gray-400, .text-slate-400 { color: #B3AEDB !important; }
 .text-gray-500, .text-slate-500 { color: var(--lg-ink-3) !important; }
-.text-gray-600, .text-slate-600 { color: #5f6749 !important; }
+.text-gray-600, .text-slate-600 { color: #B3AEDB !important; }
 /* Accent text. Every variant actually used on the site is listed,
    including the /NN opacity modifiers — a translucent accent over the
    cream canvas drops below AA, so they are pinned to the solid deep
@@ -236,7 +237,7 @@ textarea:focus-visible,
 .text-emerald-400\/70, .text-emerald-400\/80,
 .text-emerald-500\/60, .text-emerald-500\/70,
 .text-emerald-700 { color: var(--lg-emerald-deep) !important; }
-.text-emerald-100, .text-emerald-200 { color: #2a3f02 !important; }
+.text-emerald-100, .text-emerald-200 { color: #A6F5D5 !important; }
 /* …and one step deeper again when that accent sits on an emerald wash
    rather than the bare canvas. A `bg-emerald-500/10` tint costs about
    0.2 of the ratio, which is exactly enough to drop 12px labels — the
@@ -248,47 +249,37 @@ textarea:focus-visible,
 [class*="bg-emerald-6\/"].text-emerald-300, [class*="bg-emerald-6\/"].text-emerald-400,
 [class*="bg-emerald-6\/"].text-emerald-500,
 [class*="bg-emerald-4\/"] .text-emerald-400, [class*="bg-emerald-5\/"] .text-emerald-400,
-[class*="bg-emerald-6\/"] .text-emerald-400 { color: #2a3f02 !important; }
+[class*="bg-emerald-6\/"] .text-emerald-400 { color: #A6F5D5 !important; }
 .text-gold-400, .text-gold-300, .text-amber-400, .text-amber-300,
 .text-amber-500, .text-amber-500\/70, .text-amber-400\/80,
 .text-yellow-300, .text-yellow-400 { color: var(--lg-gold-deep) !important; }
-.text-gold-200 { color: #4a431a !important; }
+.text-gold-200 { color: #FFD0C4 !important; }
 .text-rose-300, .text-rose-400, .text-rose-400\/80, .text-rose-500,
-.text-red-400 { color: #be123c !important; }
+.text-red-400 { color: #FF8A9A !important; }
 .text-blue-200, .text-blue-300, .text-blue-400, .text-blue-400\/80,
-.text-blue-500, .text-sky-400, .text-sky-500\/70 { color: #375302 !important; }
+.text-blue-500, .text-sky-400, .text-sky-500\/70 { color: #7EF0C0 !important; }
 .text-violet-300, .text-violet-400, .text-violet-400\/80,
 .text-violet-500, .text-violet-500\/70,
-.text-indigo-400 { color: #6b6224 !important; }
+.text-indigo-400 { color: #FFB09C !important; }
 .text-cyan-300, .text-cyan-400, .text-cyan-400\/80,
-.text-cyan-500 { color: var(--gb-green-700, #375302) !important; }
+.text-cyan-500 { color: var(--gb-green-700, #7EF0C0) !important; }
 
-/* Keep white text where — and only where — the fill underneath is dark
-   enough to carry it. That means green-500 and deeper (white on #558203
-   is 4.6:1). The cream/gold fills that used to be listed here are gone
-   on purpose: white on cream-400 #dccf6e is 1.6:1 and on cream-500
-   #b9ab47 is 2.3:1, so those fills take ink instead — see the rule
-   below. */
+/* Mint fills carry night text, never white: white on mint #5FE0AA is
+   1.5:1. (Deep fills, emerald-800 and -900, keep their light label from
+   the plain .text-white rule.) */
 [class*="bg-emerald-5"].text-white, [class*="bg-emerald-6"].text-white, [class*="bg-emerald-7"].text-white,
 [class*="from-emerald"].text-white,
 .btn-primary, .btn-primary.text-white,
 [class*="from-emerald"] .text-white,
 [class*="bg-emerald-5"] .text-white, [class*="bg-emerald-6"] .text-white,
-/* Deep brand fills that stay dark in the light theme — their labels
-   must stay white, not fall through to the dark ink default. The /30
-   and /50 emerald tints are deliberately absent: those render as pale
-   washes and take ink. */
-.bg-emerald-700.text-white, .bg-emerald-800.text-white,
-.bg-emerald-900.text-white, .bg-emerald-900\/90.text-white,
-.bg-violet-700.text-white, .bg-violet-900\/90.text-white,
-.bg-emerald-700 .text-white, .bg-emerald-800 .text-white,
-.bg-emerald-900 .text-white, .bg-emerald-900\/90 .text-white,
-.bg-violet-700 .text-white, .bg-violet-900\/90 .text-white {
-  color: #ffffff !important;
+/* Solid mid fills are lifted to the bright mint button and take night
+   text (see the After Dark layer at the end of this file). */
+.bg-emerald-700.text-white, .bg-emerald-700 .text-white {
+  color: #0F1130 !important;
 }
 [class*="from-emerald"] .text-emerald-100,
 [class*="bg-emerald-5"] .text-emerald-100, [class*="bg-emerald-6"] .text-emerald-100 {
-  color: #e7f3c4 !important;
+  color: #0F1130 !important;
 }
 
 /* Pale washes beat the broad rules above by coming later at equal
@@ -307,11 +298,9 @@ textarea:focus-visible,
   color: var(--lg-ink) !important;
 }
 
-/* Cream fills take ink, never white — the single rule that keeps the
-   brand's second color usable. Covers the light half of every alias
-   that resolves to the cream scale (gold/amber/yellow 300–600 and
-   violet/indigo/purple 100–500); the deeper steps stay out of it
-   because #6b6224 and darker do carry white. */
+/* Coral fills take night text, never white — white on coral #FF8E72 is
+   2.4:1. Covers every alias that resolves to the coral scale
+   (gold/amber/yellow 300–600 and violet/indigo/purple 100–500). */
 .btn-gold, .btn-gold.text-white, .btn-gold .text-white,
 [class*="bg-gold-3"].text-white, [class*="bg-gold-4"].text-white,
 [class*="bg-gold-5"].text-white, [class*="bg-gold-6"].text-white,
@@ -333,29 +322,29 @@ textarea:focus-visible,
 [class*="bg-violet-5"] .text-white,
 [class*="from-gold"] .text-white, [class*="from-amber"] .text-white,
 [class*="from-yellow"] .text-white {
-  color: var(--gb-on-accent, #1c2a01) !important;
+  color: var(--gb-on-accent, #0F1130) !important;
 }
 
 /* Surfaces */
-.bg-white\/5 { background-color: rgba(255, 255, 255, 0.55) !important; }
-.bg-white\/10 { background-color: rgba(255, 255, 255, 0.70) !important; }
+.bg-white\/5 { background-color: rgba(32, 36, 90, 0.6) !important; }
+.bg-white\/10 { background-color: rgba(32, 36, 90, 0.75) !important; }
 .bg-charcoal-900 { background-color: transparent !important; }
-.bg-charcoal-800 { background-color: rgba(255, 255, 255, 0.88) !important; }
+.bg-charcoal-800 { background-color: rgba(32, 36, 90, 0.93) !important; }
 .bg-charcoal-700, .bg-charcoal-600,
 .bg-slate-800, .bg-slate-700, .bg-slate-600, .bg-gray-600 {
-  background-color: rgba(255, 255, 255, 0.66) !important;
+  background-color: rgba(32, 36, 90, 0.71) !important;
 }
-.bg-gray-900, .bg-black { background-color: rgba(255, 255, 255, 0.55) !important; }
-.bg-emerald-900\/30, .bg-emerald-900\/50 { background-color: rgba(71, 109, 3, 0.12) !important; }
-.bg-blue-900\/50 { background-color: rgba(55, 83, 2, 0.10) !important; }
-.bg-gold-900\/50, .bg-amber-900\/50 { background-color: rgba(220, 207, 110, 0.12) !important; }
-.bg-black\/50 { background-color: rgba(35, 39, 18, 0.35) !important; }
+.bg-gray-900, .bg-black { background-color: rgba(32, 36, 90, 0.6) !important; }
+.bg-emerald-900\/30, .bg-emerald-900\/50 { background-color: rgba(126, 240, 192, 0.12) !important; }
+.bg-blue-900\/50 { background-color: rgba(126, 240, 192, 0.1) !important; }
+.bg-gold-900\/50, .bg-amber-900\/50 { background-color: rgba(255, 142, 114, 0.12) !important; }
+.bg-black\/50 { background-color: rgba(3, 4, 20, 0.6) !important; }
 
 /* Hover states authored for dark surfaces */
-.hover\:bg-slate-600:hover, .hover\:bg-slate-700:hover, .hover\:bg-slate-800:hover { background-color: rgba(255, 255, 255, 0.92) !important; }
-.hover\:bg-rose-900:hover { background-color: rgba(190, 18, 60, 0.10) !important; }
-.hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.80) !important; }
-.hover\:bg-white\/15:hover { background-color: rgba(255, 255, 255, 0.88) !important; }
+.hover\:bg-slate-600:hover, .hover\:bg-slate-700:hover, .hover\:bg-slate-800:hover { background-color: rgba(32, 36, 90, 0.96) !important; }
+.hover\:bg-rose-900:hover { background-color: rgba(255, 138, 154, 0.1) !important; }
+.hover\:bg-white\/10:hover { background-color: rgba(32, 36, 90, 0.85) !important; }
+.hover\:bg-white\/15:hover { background-color: rgba(32, 36, 90, 0.93) !important; }
 
 /* Hairlines */
 .border-white\/10, .border-white\/20,
@@ -365,22 +354,17 @@ textarea:focus-visible,
 
 /* Directory detail modal: frosted dialog */
 #dispensary-modal > div {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 251, 220, 0.86) 100%) !important;
+  background: linear-gradient(145deg, rgba(32, 36, 90, 0.96) 0%, rgba(35, 39, 94, 0.86) 100%) !important;
   backdrop-filter: var(--lg-blur-strong);
   -webkit-backdrop-filter: var(--lg-blur-strong);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.128);
   border-radius: var(--lg-r-md);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 24px 64px rgba(45, 48, 20, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.114), 0 24px 64px rgba(3, 4, 20, 0.6);
 }
 
 /* Inline-styled accent colors (CSS !important beats inline styles) */
-[style*="color:#7fab16"], [style*="color: #7fab16"],
-[style*="color:#558203"], [style*="color: #558203"] { color: var(--lg-emerald-deep) !important; }
-[style*="color:#fff8b9"], [style*="color: #fff8b9"],
-[style*="color:#f2e895"], [style*="color: #f2e895"] { color: var(--lg-gold-deep) !important; }
-[style*="color:#f87171"], [style*="color: #f87171"] { color: #be123c !important; }
-[style*="color:#d0e693"], [style*="color: #d0e693"] { color: var(--gb-green-800, #2a3f02) !important; }
-/* Muted grays inlined for the dark theme — too pale on the cream canvas */
+[style*="color:#f87171"], [style*="color: #f87171"] { color: #FF8A9A !important; }
+/* Muted grays inlined by hand: pinned to the ink scale */
 [style*="color:#94a3b8"], [style*="color: #94a3b8"],
 [style*="color:#9ca3af"], [style*="color: #9ca3af"] { color: var(--lg-ink-3) !important; }
 [style*="color:#cbd5e1"], [style*="color: #cbd5e1"],
@@ -427,7 +411,7 @@ body.scrolled #tgb-glass-header {
   gap: 8px;
 }
 .tgb-logo-text {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--gb-font-display);
   font-weight: 700;
   font-size: 28px;
   letter-spacing: -0.5px;
@@ -435,7 +419,7 @@ body.scrolled #tgb-glass-header {
 }
 .tgb-logo-container:hover .tgb-logo-text { transform: scale(1.02); }
 .tgb-logo-sparkle {
-  color: #8a7c2e;
+  color: #FFB09C;
   font-size: 24px;
   animation: tgb-spin-slow 10s linear infinite;
 }
@@ -449,7 +433,7 @@ body.scrolled #tgb-glass-header {
   align-items: center;
 }
 .tgb-header-link {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--gb-font-body);
   text-decoration: none;
   font-weight: 600;
   font-size: 15px;
@@ -463,7 +447,7 @@ body.scrolled #tgb-glass-header {
   height: 2px;
   bottom: -4px;
   left: 0;
-  background-color: #8a7c2e;
+  background-color: #FF8E72;
   transition: width 0.3s ease;
 }
 .tgb-header-link:hover::after { width: 100%; }
@@ -481,7 +465,7 @@ body.scrolled #tgb-glass-header {
   transition: background 0.2s;
 }
 .tgb-header-btn {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--gb-font-body);
   font-weight: 600;
   font-size: 14px;
   padding: 10px 24px;
@@ -500,7 +484,7 @@ body.scrolled #tgb-glass-header {
 .tgb-glass-footer {
   margin-top: 80px;
   padding: 0 20px 40px 20px;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--gb-font-body);
   position: relative;
   z-index: 10;
 }
@@ -527,11 +511,11 @@ body.scrolled #tgb-glass-header {
   pointer-events: none;
 }
 .tgb-ridge-far {
-  fill: var(--gb-green-500, #558203);
+  fill: var(--gb-green-500, #5FE0AA);
   opacity: 0.18;
 }
 .tgb-ridge-near {
-  fill: var(--gb-green-700, #375302);
+  fill: var(--gb-green-700, #7EF0C0);
   opacity: 0.24;
 }
 .tgb-crest {
@@ -544,7 +528,7 @@ body.scrolled #tgb-glass-header {
   padding-top: 8px;
 }
 .tgb-crest-mark {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--gb-font-display);
   font-weight: 700;
   font-size: 19px;
   letter-spacing: 0.01em;
@@ -558,10 +542,10 @@ body.scrolled #tgb-glass-header {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--gb-cream-200, #fff8b9);
-  border: 1px solid rgba(107, 98, 36, 0.45);
-  color: var(--gb-on-accent, #1c2a01);
-  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--gb-cream-200, #FF8E72);
+  border: 1px solid rgba(255, 142, 114, 0.45);
+  color: var(--gb-on-accent, #0F1130);
+  font-family: var(--gb-font-body);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -575,7 +559,7 @@ body.scrolled #tgb-glass-header {
 .tgb-footer-cta {
   margin-bottom: 40px;
   padding-bottom: 40px;
-  border-bottom: 1px solid rgba(85, 130, 3, 0.12);
+  border-bottom: 1px solid rgba(126, 240, 192, 0.12);
 }
 .tgb-cta-title {
   font-size: 24px;
@@ -613,7 +597,7 @@ body.scrolled #tgb-glass-header {
   margin-top: 10px;
   margin-bottom: 30px;
   padding-top: 20px;
-  border-top: 1px solid rgba(85, 130, 3, 0.12);
+  border-top: 1px solid rgba(126, 240, 192, 0.12);
 }
 .tgb-favorites-title {
   font-size: 12px;
@@ -652,13 +636,13 @@ body.scrolled #tgb-glass-header {
   -webkit-backdrop-filter: var(--lg-blur-strong);
   border: var(--lg-border);
   border-radius: 24px;
-  box-shadow: var(--lg-specular), 0 10px 36px rgba(45, 48, 20, 0.12);
+  box-shadow: var(--lg-specular), 0 10px 36px rgba(3, 4, 20, 0.3);
   transition: top var(--lg-fast) var(--lg-ease), width var(--lg-fast) var(--lg-ease),
               border-radius var(--lg-fast) var(--lg-ease), box-shadow var(--lg-fast) var(--lg-ease);
 }
 body.scrolled #tgb-glass-header {
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 -1px 0 rgba(71, 109, 3, 0.10), 0 12px 40px rgba(45, 48, 20, 0.14);
+  border-color: rgba(255, 255, 255, 0.088);
+  box-shadow: inset 0 -1px 0 rgba(126, 240, 192, 0.1), 0 12px 40px rgba(3, 4, 20, 0.35);
 }
 .tgb-logo-text {
   color: var(--lg-emerald-deep);
@@ -667,24 +651,24 @@ body.scrolled #tgb-glass-header {
 .tgb-header-link { color: var(--lg-ink-2); }
 .tgb-header-link:hover { color: var(--lg-emerald-deep); }
 .tgb-search-icon { color: var(--lg-emerald-deep); }
-.tgb-search-icon:hover { background: rgba(71, 109, 3, 0.10); }
+.tgb-search-icon:hover { background: rgba(126, 240, 192, 0.1); }
 .tgb-header-btn {
-  background: linear-gradient(135deg, #476d03 0%, #375302 100%);
+  background: linear-gradient(135deg, #6FE8B6 0%, #7EF0C0 100%);
   /* The label color belongs with the fill. It used to live in each
      page's inline CSS, so pages that dropped their copy fell through to
      the browser's default link blue on a dark green pill. */
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 16px rgba(71, 109, 3, 0.30);
+  color: #0F1130;
+  border: 1px solid rgba(255, 255, 255, 0.056);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.042), 0 4px 16px rgba(126, 240, 192, 0.3);
   transition: transform var(--lg-fast) var(--lg-spring), box-shadow var(--lg-fast) var(--lg-ease);
 }
 /* Hover lifts the fill one step, but not past the point where its white
    label still clears AA — the old top stop put the label at 3.3:1, so
    the button got harder to read exactly when you aimed at it. */
 .tgb-header-btn:hover {
-  background: linear-gradient(135deg, #527f10 0%, #476d03 100%);
+  background: linear-gradient(135deg, #4DB48E 0%, #6FE8B6 100%);
   transform: translateY(-2px) scale(1.03);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 24px rgba(71, 109, 3, 0.40);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.048), 0 8px 24px rgba(126, 240, 192, 0.4);
 }
 /* Keep the header a floating glass pill on small screens instead of a
    square edge-to-edge bar — loaded after page styles, so this wins. */
@@ -699,7 +683,7 @@ body.scrolled #tgb-glass-header {
     top: calc(6px + env(safe-area-inset-top, 0px));
     width: calc(100% - 12px);
     border-radius: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.096);
   }
 }
 
@@ -764,7 +748,7 @@ body.scrolled #tgb-glass-header {
 .tgb-glass-footer { color: var(--lg-ink-2); }
 .tgb-footer-card {
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(71, 109, 3, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(126, 240, 192, 0.1) 0%, transparent 65%),
     var(--lg-glass-bg);
   backdrop-filter: var(--lg-blur);
   -webkit-backdrop-filter: var(--lg-blur);
@@ -779,22 +763,22 @@ body.scrolled #tgb-glass-header {
 .tgb-footer-link:hover { color: var(--lg-emerald-deep); }
 .tgb-favorites-title { color: var(--lg-ink-3); }
 .tgb-sub-btn {
-  background: linear-gradient(135deg, #476d03 0%, #375302 100%);
+  background: linear-gradient(135deg, #6FE8B6 0%, #7EF0C0 100%);
   /* As with .tgb-header-btn: the label color lives with the fill, not in
      each page's inline copy. */
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 15px rgba(71, 109, 3, 0.30);
+  color: #20245A;
+  border: 1px solid rgba(255, 255, 255, 0.056);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.042), 0 4px 15px rgba(126, 240, 192, 0.3);
   transition: transform var(--lg-fast) var(--lg-spring), box-shadow var(--lg-fast) var(--lg-ease);
 }
 .tgb-sub-btn:hover {
   transform: translateY(-3px) scale(1.02);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 28px rgba(71, 109, 3, 0.40);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.048), 0 10px 28px rgba(126, 240, 192, 0.4);
 }
 .tgb-legal-block {
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  background: rgba(32, 36, 90, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.096);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.096);
 }
 .tgb-disclaimer-text { color: var(--lg-ink-3); }
 .tgb-copyright { color: var(--lg-ink-2); }
@@ -805,15 +789,15 @@ body.scrolled #tgb-glass-header {
   backdrop-filter: var(--lg-blur-strong) !important;
   -webkit-backdrop-filter: var(--lg-blur-strong) !important;
   border: var(--lg-border) !important;
-  box-shadow: var(--lg-specular), 0 12px 40px rgba(45, 48, 20, 0.18) !important;
+  box-shadow: var(--lg-specular), 0 12px 40px rgba(3, 4, 20, 0.45) !important;
 }
 .tgb-nav-item { color: var(--lg-ink-3) !important; }
 .tgb-nav-item.active { color: var(--lg-emerald-deep) !important; }
-.tgb-nav-item.active::after { background: var(--lg-emerald); box-shadow: 0 0 6px rgba(71, 109, 3, 0.5); }
+.tgb-nav-item.active::after { background: var(--lg-emerald); box-shadow: 0 0 6px rgba(126, 240, 192, 0.5); }
 .tgb-nav-item:not(.active):hover { color: var(--lg-ink) !important; }
 .tgb-mobile-nav.nav-collapsed {
-  background: linear-gradient(135deg, #476d03 0%, #375302 100%) !important;
-  border-color: rgba(255, 255, 255, 0.4) !important;
+  background: linear-gradient(135deg, #6FE8B6 0%, #7EF0C0 100%) !important;
+  border-color: rgba(255, 255, 255, 0.064) !important;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -840,7 +824,7 @@ body.scrolled #tgb-glass-header {
   transition: opacity 0.4s ease;
   /* Deep olive wash so the cream card reads as lit from within */
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(42, 63, 2, 0.55) 0%, rgba(28, 42, 1, 0.78) 100%) !important;
+    radial-gradient(120% 80% at 50% 0%, rgba(5, 6, 26, 0.55) 0%, rgba(5, 6, 26, 0.78) 100%) !important;
   backdrop-filter: blur(18px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
   padding: 20px;
@@ -857,13 +841,13 @@ body.scrolled #tgb-glass-header {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 26px !important;
   text-align: center;
-  background: var(--gb-cream-50, #fffdf0);
-  border: 1px solid rgba(85, 130, 3, 0.28);
+  background: var(--gb-cream-50, #171A44);
+  border: 1px solid rgba(126, 240, 192, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 32px 70px -18px rgba(28, 42, 1, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.35);
-  font-family: 'Inter', system-ui, sans-serif !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.108),
+    0 32px 70px -18px rgba(3, 4, 20, 0.66),
+    0 0 0 1px rgba(255, 255, 255, 0.042);
+  font-family: var(--gb-font-body) !important;
 }
 /* Faint paper grain so the cream does not read as flat fill */
 .tgb-age-card::after {
@@ -873,7 +857,7 @@ body.scrolled #tgb-glass-header {
   pointer-events: none;
   opacity: 0.5;
   background-image:
-    radial-gradient(rgba(85, 130, 3, 0.08) 1px, transparent 1px);
+    radial-gradient(rgba(126, 240, 192, 0.08) 1px, transparent 1px);
   background-size: 14px 14px;
 }
 
@@ -881,8 +865,8 @@ body.scrolled #tgb-glass-header {
 .tgb-age-band {
   position: relative;
   padding: 20px 24px 18px;
-  background: linear-gradient(135deg, #375302 0%, #2a3f02 100%);
-  color: var(--gb-cream-200, #fff8b9);
+  background: linear-gradient(135deg, var(--gb-night-900, #0f1130) 0%, var(--gb-night-950, #0b0d26) 100%);
+  color: var(--gb-green-700, #7ef0c0);
 }
 /* Dashed customs rule along the bottom of the sign */
 .tgb-age-band::after {
@@ -892,7 +876,7 @@ body.scrolled #tgb-glass-header {
   height: 3px;
   background-image: repeating-linear-gradient(
     90deg,
-    var(--gb-cream-200, #fff8b9) 0 10px,
+    var(--gb-cream-200, #FF8E72) 0 10px,
     transparent 10px 20px
   );
   opacity: 0.55;
@@ -905,11 +889,11 @@ body.scrolled #tgb-glass-header {
 }
 .tgb-age-brand {
   display: block;
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--gb-font-display);
   font-size: 21px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--gb-cream-200, #fff8b9);
+  letter-spacing: 0.01em;
+  color: var(--gb-green-700, #7ef0c0);
 }
 .tgb-age-kicker {
   display: block;
@@ -918,7 +902,7 @@ body.scrolled #tgb-glass-header {
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gb-green-300, #afd456);
+  color: var(--gb-cream-700, #ffb09c);
 }
 
 /* ── Body ── */
@@ -937,31 +921,31 @@ body.scrolled #tgb-glass-header {
   margin-bottom: 16px;
   border-radius: 50%;
   transform: rotate(-11deg);
-  border: 3px double var(--gb-green-500, #558203);
-  color: var(--gb-green-600, #476d03);
+  border: 3px double var(--gb-green-500, #5FE0AA);
+  color: var(--gb-green-600, #6FE8B6);
   opacity: 0.9;
 }
 .tgb-age-stamp > span {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--gb-font-display);
   font-size: 25px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
 }
 .tgb-age-card .tgb-age-title {
-  font-family: 'Fraunces', Georgia, serif !important;
+  font-family: var(--gb-font-display) !important;
   font-size: 25px !important;
   font-weight: 700 !important;
   text-transform: none !important;
   letter-spacing: -0.01em !important;
   opacity: 1 !important;
-  color: var(--gb-ink-900, #22280f) !important;
+  color: var(--gb-ink-900, #F2EEFF) !important;
   margin: 0 0 10px !important;
 }
 .tgb-age-card .tgb-age-text {
   font-size: 14.5px !important;
   line-height: 1.6 !important;
-  color: var(--gb-ink-500, #4b5233) !important;
+  color: var(--gb-ink-500, #CAC6EA) !important;
   margin: 0 auto 24px !important;
   max-width: 30ch;
 }
@@ -975,17 +959,17 @@ body.scrolled #tgb-glass-header {
   border: none;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  background: linear-gradient(135deg, #476d03 0%, #375302 100%) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #6FE8B6 0%, #7EF0C0 100%) !important;
+  color: #0F1130 !important;
   border-radius: 14px !important;
   padding: 15px !important;
   font-size: 15.5px !important;
   letter-spacing: 0.01em;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px rgba(55, 83, 2, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.026), 0 8px 20px rgba(126, 240, 192, 0.32) !important;
 }
 .tgb-age-card .tgb-age-btn-yes:hover {
   transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 26px rgba(55, 83, 2, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.034), 0 12px 26px rgba(126, 240, 192, 0.42) !important;
 }
 .tgb-age-card .tgb-age-btn-no {
   display: inline-block;
@@ -993,19 +977,19 @@ body.scrolled #tgb-glass-header {
   border-bottom: 1px dotted currentColor;
   margin-top: 16px !important;
   font-size: 13px !important;
-  color: var(--gb-ink-300, #5f6749) !important;
-  border-bottom-color: rgba(95, 103, 73, 0.5) !important;
+  color: var(--gb-ink-300, #B3AEDB) !important;
+  border-bottom-color: rgba(179, 174, 219, 0.5) !important;
 }
-.tgb-age-card .tgb-age-btn-no:hover { color: var(--gb-green-700, #375302) !important; }
+.tgb-age-card .tgb-age-btn-no:hover { color: var(--gb-green-700, #7EF0C0) !important; }
 .tgb-age-fine {
   margin: 22px 0 0;
   padding-top: 16px;
-  border-top: 1px dashed rgba(85, 130, 3, 0.3);
+  border-top: 1px dashed rgba(126, 240, 192, 0.3);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gb-ink-300, #5f6749);
+  color: var(--gb-ink-300, #B3AEDB);
 }
 
 /* ── Entrance ── */
@@ -1047,12 +1031,12 @@ body.scrolled #tgb-glass-header {
 }
 .dispensary-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(71, 109, 3, 0.40);
+  border-color: rgba(126, 240, 192, 0.4);
   box-shadow: var(--lg-specular), var(--lg-shadow-hover);
 }
 .premium-card {
   background:
-    linear-gradient(135deg, rgba(255, 248, 185, 0.55) 0%, transparent 45%),
+    linear-gradient(135deg, rgba(255, 142, 114, 0.55) 0%, transparent 45%),
     var(--lg-glass-bg-strong);
   backdrop-filter: var(--lg-blur-soft);
   -webkit-backdrop-filter: var(--lg-blur-soft);
@@ -1060,7 +1044,7 @@ body.scrolled #tgb-glass-header {
   box-shadow:
     var(--lg-specular),
     var(--lg-shadow),
-    0 0 36px rgba(220, 207, 110, 0.10);
+    0 0 36px rgba(255, 142, 114, 0.1);
   transition:
     transform var(--lg-fast) var(--lg-spring),
     border-color var(--lg-fast) var(--lg-ease),
@@ -1070,20 +1054,20 @@ body.scrolled #tgb-glass-header {
   transform: translateY(-8px);
   box-shadow:
     var(--lg-specular),
-    0 22px 48px rgba(45, 48, 20, 0.18),
-    0 0 48px rgba(220, 207, 110, 0.18);
+    0 22px 48px rgba(3, 4, 20, 0.45),
+    0 0 48px rgba(255, 142, 114, 0.18);
 }
 .premium-badge {
   /* Opaque background, no backdrop-filter: blur inside a transformed/animated
      card rasterizes the badge and makes the text fuzzy. */
-  background: #fffbdc;
+  background: #23275E;
   color: var(--lg-gold-deep);
   border: var(--lg-border-gold);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 8px rgba(45, 48, 20, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.084), 0 2px 8px rgba(3, 4, 20, 0.25);
 }
 .card-header-glass {
-  background: rgba(71, 109, 3, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: rgba(126, 240, 192, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .news-card {
   background: var(--lg-glass-bg) !important;
@@ -1096,14 +1080,14 @@ body.scrolled #tgb-glass-header {
 }
 .news-card:hover {
   transform: translateY(-5px) scale(1.005);
-  border-color: rgba(220, 207, 110, 0.35) !important;
-  box-shadow: var(--lg-specular), 0 16px 40px rgba(45, 48, 20, 0.15), 0 0 28px rgba(220, 207, 110, 0.10);
+  border-color: rgba(255, 142, 114, 0.35) !important;
+  box-shadow: var(--lg-specular), 0 16px 40px rgba(3, 4, 20, 0.375), 0 0 28px rgba(255, 142, 114, 0.1);
 }
 
 /* ── Badges (offering pills on cards) ── */
-.badge-rec, .badge-rec-emoji { background: rgba(71, 109, 3, 0.12); color: var(--lg-emerald-deep); border: 1px solid rgba(71, 109, 3, 0.28); }
-.badge-med, .badge-med-emoji { background: rgba(220, 207, 110, 0.12); color: var(--lg-gold-deep); border: 1px solid rgba(220, 207, 110, 0.28); }
-.badge-lounge-emoji { background: rgba(85, 130, 3, 0.14); color: var(--gb-green-800, #2a3f02); border: 1px solid rgba(85, 130, 3, 0.32); }
+.badge-rec, .badge-rec-emoji { background: rgba(126, 240, 192, 0.12); color: var(--lg-emerald-deep); border: 1px solid rgba(126, 240, 192, 0.28); }
+.badge-med, .badge-med-emoji { background: rgba(255, 142, 114, 0.12); color: var(--lg-gold-deep); border: 1px solid rgba(255, 142, 114, 0.28); }
+.badge-lounge-emoji { background: rgba(126, 240, 192, 0.14); color: var(--gb-green-800, #A6F5D5); border: 1px solid rgba(126, 240, 192, 0.32); }
 
 /* ── Filter bar (directory) — beats inline Tailwind utilities ── */
 .filter-bar {
@@ -1124,25 +1108,25 @@ body.scrolled #tgb-glass-header {
 .filter-bar select,
 .filter-sticky input,
 .filter-sticky select {
-  background: rgba(255, 255, 255, 0.7) !important;
+  background: rgba(32, 36, 90, 0.75) !important;
   color: var(--lg-ink) !important;
   border-color: var(--lg-line) !important;
-  box-shadow: inset 0 1px 2px rgba(45, 48, 20, 0.05);
+  box-shadow: inset 0 1px 2px rgba(3, 4, 20, 0.125);
   transition: border-color var(--lg-fast) var(--lg-ease), box-shadow var(--lg-fast) var(--lg-ease);
 }
 .filter-bar input::placeholder,
 .filter-sticky input::placeholder { color: var(--lg-ink-3); }
 .filter-bar select option,
-.filter-sticky select option { background: #ffffff; color: var(--lg-ink); }
+.filter-sticky select option { background: #20245A; color: var(--lg-ink); }
 
 /* ── Chips, pills, actions ── */
 .offering-chip,
 .city-chip,
 .card-action {
   color: var(--lg-ink-2);
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(45, 48, 20, 0.06);
+  background: rgba(32, 36, 90, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.108), 0 2px 8px rgba(3, 4, 20, 0.15);
   transition:
     transform var(--lg-fast) var(--lg-spring),
     background var(--lg-fast) var(--lg-ease),
@@ -1154,36 +1138,36 @@ body.scrolled #tgb-glass-header {
 .card-action:hover {
   transform: translateY(-2px);
   color: var(--lg-emerald-deep);
-  border-color: rgba(71, 109, 3, 0.35);
-  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(126, 240, 192, 0.35);
+  background: rgba(32, 36, 90, 0.85);
 }
 .offering-chip[data-active="true"] {
   color: var(--lg-emerald-deep);
   background: var(--lg-glass-emerald);
   border: var(--lg-border-emerald);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 18px rgba(71, 109, 3, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.084), 0 0 18px rgba(126, 240, 192, 0.15);
 }
 .city-chip-count { color: var(--lg-ink-3); }
 .card-action.accent {
   color: var(--lg-gold-deep);
-  background: rgba(220, 207, 110, 0.10);
-  border-color: rgba(220, 207, 110, 0.30);
+  background: rgba(255, 142, 114, 0.1);
+  border-color: rgba(255, 142, 114, 0.3);
 }
 .card-action.accent:hover {
-  background: rgba(220, 207, 110, 0.16);
-  border-color: rgba(220, 207, 110, 0.45);
+  background: rgba(255, 142, 114, 0.16);
+  border-color: rgba(255, 142, 114, 0.45);
 }
 .deal-banner {
-  color: #4a431a;
+  color: #FFD0C4;
   background: var(--lg-glass-gold);
   border: var(--lg-border-gold);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.072);
 }
 .deal-tag { color: var(--lg-gold-deep); }
-.open-pill.open { color: var(--lg-emerald-deep); background: rgba(71, 109, 3, 0.12); border: 1px solid rgba(71, 109, 3, 0.28); }
-.open-pill.closed { color: #be123c; background: rgba(190, 18, 60, 0.10); border: 1px solid rgba(190, 18, 60, 0.25); }
-.open-pill.neutral { color: var(--lg-ink-2); background: rgba(255, 255, 255, 0.6); border: 1px solid var(--lg-line); }
-.card-logo { background: rgba(255, 255, 255, 0.7); }
+.open-pill.open { color: var(--lg-emerald-deep); background: rgba(126, 240, 192, 0.12); border: 1px solid rgba(126, 240, 192, 0.28); }
+.open-pill.closed { color: #FF8A9A; background: rgba(255, 138, 154, 0.1); border: 1px solid rgba(255, 138, 154, 0.25); }
+.open-pill.neutral { color: var(--lg-ink-2); background: rgba(32, 36, 90, 0.65); border: 1px solid var(--lg-line); }
+.card-logo { background: rgba(32, 36, 90, 0.75); }
 
 /* ── Hero stats / insight tiles ── */
 .hero-stats {
@@ -1206,12 +1190,12 @@ body.scrolled #tgb-glass-header {
   -webkit-backdrop-filter: var(--lg-blur-soft);
   border: var(--lg-border);
   border-radius: var(--lg-r-sm);
-  box-shadow: var(--lg-specular), 0 4px 18px rgba(45, 48, 20, 0.08);
+  box-shadow: var(--lg-specular), 0 4px 18px rgba(3, 4, 20, 0.2);
   transition: transform var(--lg-fast) var(--lg-spring), border-color var(--lg-fast) var(--lg-ease);
 }
 .hero-stat:hover {
   transform: translateY(-3px);
-  border-color: rgba(71, 109, 3, 0.35);
+  border-color: rgba(126, 240, 192, 0.35);
 }
 .hero-stat-value { color: var(--lg-emerald-deep); }
 .hero-stat-label { color: var(--lg-ink-3); }
@@ -1228,7 +1212,7 @@ body.scrolled #tgb-glass-header {
   backdrop-filter: var(--lg-blur-soft);
   -webkit-backdrop-filter: var(--lg-blur-soft);
   border: var(--lg-border);
-  box-shadow: var(--lg-specular), 0 2px 10px rgba(45, 48, 20, 0.07);
+  box-shadow: var(--lg-specular), 0 2px 10px rgba(3, 4, 20, 0.175);
   transition: transform var(--lg-fast) var(--lg-spring),
               color var(--lg-fast) var(--lg-ease),
               border-color var(--lg-fast) var(--lg-ease),
@@ -1238,8 +1222,8 @@ body.scrolled #tgb-glass-header {
 .hero-quick:focus-visible {
   transform: translateY(-2px);
   color: var(--lg-emerald-deep);
-  background: rgba(71, 109, 3, 0.10);
-  border-color: rgba(71, 109, 3, 0.35);
+  background: rgba(126, 240, 192, 0.1);
+  border-color: rgba(126, 240, 192, 0.35);
 }
 
 /* ── Pathway cards (home page "start here" band) ──
@@ -1257,7 +1241,7 @@ body.scrolled #tgb-glass-header {
   backdrop-filter: var(--lg-blur-soft);
   -webkit-backdrop-filter: var(--lg-blur-soft);
   border: var(--lg-border);
-  box-shadow: var(--lg-specular), 0 6px 22px rgba(45, 48, 20, 0.08);
+  box-shadow: var(--lg-specular), 0 6px 22px rgba(3, 4, 20, 0.2);
   transition: transform var(--lg-fast) var(--lg-spring),
               border-color var(--lg-fast) var(--lg-ease),
               box-shadow var(--lg-fast) var(--lg-ease);
@@ -1265,7 +1249,7 @@ body.scrolled #tgb-glass-header {
 .pathway-card:hover,
 .pathway-card:focus-visible {
   transform: translateY(-4px);
-  border-color: rgba(71, 109, 3, 0.35);
+  border-color: rgba(126, 240, 192, 0.35);
   box-shadow: var(--lg-specular), var(--lg-shadow-hover);
 }
 .pathway-icon {
@@ -1276,11 +1260,11 @@ body.scrolled #tgb-glass-header {
   height: 44px;
   border-radius: var(--lg-r-sm);
   color: var(--lg-emerald-deep);
-  background: rgba(71, 109, 3, 0.10);
-  border: 1px solid rgba(71, 109, 3, 0.22);
+  background: rgba(126, 240, 192, 0.1);
+  border: 1px solid rgba(126, 240, 192, 0.22);
 }
 .pathway-title {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--gb-font-display);
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.2;
@@ -1318,8 +1302,8 @@ body.scrolled #tgb-glass-header {
   gap: 14px;
   padding: 16px 20px;
   border-radius: var(--lg-r-md);
-  background: rgba(107, 98, 36, 0.07);
-  border: 1px solid rgba(107, 98, 36, 0.26);
+  background: rgba(255, 142, 114, 0.07);
+  border: 1px solid rgba(255, 142, 114, 0.26);
   color: var(--lg-ink-2);
 }
 .border-notice > svg {
@@ -1327,7 +1311,7 @@ body.scrolled #tgb-glass-header {
   width: 20px;
   height: 20px;
   margin-top: 1px;
-  color: var(--gb-warning, #6b6224);
+  color: var(--gb-warning, #FFB09C);
 }
 .border-notice p {
   margin: 0;
@@ -1335,7 +1319,7 @@ body.scrolled #tgb-glass-header {
   line-height: 1.6;
   text-wrap: pretty;
 }
-.border-notice strong { color: var(--gb-negative, #be123c); font-weight: 700; }
+.border-notice strong { color: var(--gb-negative, #FF8A9A); font-weight: 700; }
 .border-notice a {
   color: var(--lg-emerald-deep);
   font-weight: 700;
@@ -1349,8 +1333,8 @@ body.scrolled #tgb-glass-header {
 .city-title { color: var(--lg-ink); }
 .city-count {
   color: var(--lg-emerald-deep);
-  background: rgba(71, 109, 3, 0.10);
-  border: 1px solid rgba(71, 109, 3, 0.25);
+  background: rgba(126, 240, 192, 0.1);
+  border: 1px solid rgba(126, 240, 192, 0.25);
 }
 .city-meta {
   display: flex;
@@ -1366,14 +1350,14 @@ body.scrolled #tgb-glass-header {
   gap: 5px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(32, 36, 90, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.108);
   font-weight: 600;
   color: var(--lg-ink-2);
 }
-.city-meta .meta-pill.emerald { color: var(--lg-emerald-deep); background: rgba(71, 109, 3, 0.10); border-color: rgba(71, 109, 3, 0.25); }
-.city-meta .meta-pill.gold { color: var(--lg-gold-deep); background: rgba(220, 207, 110, 0.10); border-color: rgba(220, 207, 110, 0.25); }
+.city-meta .meta-pill.emerald { color: var(--lg-emerald-deep); background: rgba(126, 240, 192, 0.1); border-color: rgba(126, 240, 192, 0.25); }
+.city-meta .meta-pill.gold { color: var(--lg-gold-deep); background: rgba(255, 142, 114, 0.1); border-color: rgba(255, 142, 114, 0.25); }
 .city-blurb {
   font-size: 0.9rem;
   color: var(--lg-ink-3);
@@ -1395,7 +1379,7 @@ body.scrolled #tgb-glass-header {
   border: var(--lg-border-gold);
   padding: 3px 9px;
   border-radius: 999px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.084);
 }
 
 /* ── FAQ accordion ── */
@@ -1405,12 +1389,12 @@ body.scrolled #tgb-glass-header {
   -webkit-backdrop-filter: var(--lg-blur-soft);
   border: var(--lg-border);
   border-radius: var(--lg-r-sm);
-  box-shadow: var(--lg-specular), 0 4px 16px rgba(45, 48, 20, 0.06);
+  box-shadow: var(--lg-specular), 0 4px 16px rgba(3, 4, 20, 0.15);
   margin-bottom: 10px;
   overflow: hidden;
   transition: border-color var(--lg-fast) var(--lg-ease);
 }
-.lg-faq details[open] { border-color: rgba(71, 109, 3, 0.35); }
+.lg-faq details[open] { border-color: rgba(126, 240, 192, 0.35); }
 .lg-faq summary {
   cursor: pointer;
   list-style: none;
@@ -1444,10 +1428,10 @@ body.scrolled #tgb-glass-header {
 /* ── Home page specifics ── */
 .hero-gradient {
   background:
-    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(127, 171, 22, 0.20) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255, 248, 185, 0.12) 0%, transparent 60%);
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(126, 240, 192, 0.2) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255, 142, 114, 0.12) 0%, transparent 60%);
 }
-.hero-glow { text-shadow: 0 2px 24px rgba(255, 255, 255, 0.8); }
+.hero-glow { text-shadow: 0 2px 24px rgba(255, 255, 255, 0.096); }
 /* ── Section bands ──
    Every section on the site used to sit on the same unbroken cream, so
    a long page read as one continuous scroll with nothing marking where
@@ -1477,26 +1461,26 @@ body.scrolled #tgb-glass-header {
 }
 .section-band-tint {
   background: linear-gradient(180deg,
-    rgba(71, 109, 3, 0) 0%,
-    rgba(71, 109, 3, 0.04) 22%,
-    rgba(71, 109, 3, 0.04) 78%,
-    rgba(71, 109, 3, 0) 100%);
+    rgba(126, 240, 192, 0) 0%,
+    rgba(126, 240, 192, 0.04) 22%,
+    rgba(126, 240, 192, 0.04) 78%,
+    rgba(126, 240, 192, 0) 100%);
 }
 /* A tinted band already reads as its own block; the rule would be a
    second, redundant boundary. */
 .section-band-tint::before { content: none !important; }
-.section-line { background: linear-gradient(90deg, #476d03, #dccf6e); }
+.section-line { background: linear-gradient(90deg, #6FE8B6, #FF8E72); }
 .edu-icon {
-  background: rgba(71, 109, 3, 0.10);
-  border: 1px solid rgba(71, 109, 3, 0.22);
+  background: rgba(126, 240, 192, 0.1);
+  border: 1px solid rgba(126, 240, 192, 0.22);
 }
 .btn-primary {
-  background: linear-gradient(135deg, #476d03 0%, #375302 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 16px rgba(71, 109, 3, 0.25);
+  background: linear-gradient(135deg, #6FE8B6 0%, #7EF0C0 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.036), 0 4px 16px rgba(126, 240, 192, 0.25);
   transition: transform var(--lg-fast) var(--lg-spring), box-shadow var(--lg-fast) var(--lg-ease);
 }
 .btn-primary:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 30px rgba(71, 109, 3, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.042), 0 10px 30px rgba(126, 240, 192, 0.35);
   transform: translateY(-2px);
 }
 /* The accent CTA. It used to be a cream→brown gradient carrying white
@@ -1505,15 +1489,15 @@ body.scrolled #tgb-glass-header {
    top (9.6:1 at the darkest end of the fill) and a cream-700 rim so the
    pill still has an edge against the light canvas. */
 .btn-gold {
-  background: linear-gradient(135deg, #fff8b9 0%, #dccf6e 100%);
-  color: var(--gb-on-accent, #1c2a01) !important;
-  border: 1px solid rgba(107, 98, 36, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 16px rgba(138, 124, 46, 0.22);
+  background: linear-gradient(135deg, #FF8E72 0%, #FF8E72 100%);
+  color: var(--gb-on-accent, #0F1130) !important;
+  border: 1px solid rgba(255, 142, 114, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.066), 0 4px 16px rgba(255, 142, 114, 0.22);
   transition: transform var(--lg-fast) var(--lg-spring), box-shadow var(--lg-fast) var(--lg-ease);
 }
 .btn-gold:hover {
-  background: linear-gradient(135deg, #fffbdc 0%, #f2e895 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 10px 30px rgba(138, 124, 46, 0.30);
+  background: linear-gradient(135deg, #23275E 0%, #FFA58E 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.078), 0 10px 30px rgba(255, 142, 114, 0.3);
   transform: translateY(-2px);
 }
 /* Icons and sub-labels inside the pill inherit the same ink. */
@@ -1531,7 +1515,7 @@ body.scrolled #tgb-glass-header {
 #tgb-scroll-btn {
   background: var(--lg-glass-bg-strong);
   border: var(--lg-border);
-  box-shadow: var(--lg-specular), 0 8px 32px rgba(45, 48, 20, 0.15);
+  box-shadow: var(--lg-specular), 0 8px 32px rgba(3, 4, 20, 0.375);
 }
 #tgb-scroll-arrow { border-top-color: var(--lg-emerald-deep); border-right-color: var(--lg-emerald-deep); }
 
@@ -1540,7 +1524,7 @@ body.scrolled #tgb-glass-header {
 .review-item {
   background: var(--lg-glass-bg);
   border: var(--lg-border);
-  box-shadow: var(--lg-specular), 0 6px 24px rgba(45, 48, 20, 0.08);
+  box-shadow: var(--lg-specular), 0 6px 24px rgba(3, 4, 20, 0.2);
   transition:
     transform var(--lg-fast) var(--lg-spring),
     border-color var(--lg-fast) var(--lg-ease),
@@ -1549,7 +1533,7 @@ body.scrolled #tgb-glass-header {
 .info-card:hover,
 .review-item:hover {
   transform: translateY(-4px);
-  border-color: rgba(71, 109, 3, 0.35);
+  border-color: rgba(126, 240, 192, 0.35);
   box-shadow: var(--lg-specular), var(--lg-shadow-hover);
 }
 .info-label { color: var(--lg-ink-3); }
@@ -1569,40 +1553,40 @@ body.scrolled #tgb-glass-header {
 /* ── Partner / partnership forms ── */
 .form-label { color: var(--lg-ink-2) !important; }
 .form-input {
-  background: rgba(255, 255, 255, 0.7) !important;
+  background: rgba(32, 36, 90, 0.75) !important;
   color: var(--lg-ink) !important;
   border: 1px solid var(--lg-line) !important;
-  box-shadow: inset 0 1px 2px rgba(45, 48, 20, 0.05);
+  box-shadow: inset 0 1px 2px rgba(3, 4, 20, 0.125);
   transition: border-color var(--lg-fast) var(--lg-ease), box-shadow var(--lg-fast) var(--lg-ease);
 }
 .form-input:focus {
-  border-color: rgba(71, 109, 3, 0.55) !important;
-  box-shadow: inset 0 1px 2px rgba(45, 48, 20, 0.05), 0 0 0 3px rgba(71, 109, 3, 0.15);
+  border-color: rgba(126, 240, 192, 0.55) !important;
+  box-shadow: inset 0 1px 2px rgba(3, 4, 20, 0.125), 0 0 0 3px rgba(126, 240, 192, 0.15);
 }
 
 /* ── Newsletter / footer inputs (beats their inline dark styling) ── */
 .news-card form input,
 .tgb-footer-card input {
-  background: rgba(255, 255, 255, 0.75) !important;
+  background: rgba(32, 36, 90, 0.8) !important;
   border: 1px solid var(--lg-line) !important;
   color: var(--lg-ink) !important;
 }
 
 /* ── Generic gradient-text helper ── */
 .lg-gradient-text {
-  background: linear-gradient(120deg, #2a3f02 0%, #476d03 45%, #6b6224 100%);
+  background: linear-gradient(120deg, #4FD49B 0%, #6FE8B6 45%, #FF8E72 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
   /* text-shadow paints over transparent-fill glyphs; use drop-shadow instead */
   text-shadow: none;
-  filter: drop-shadow(0 2px 16px rgba(71, 109, 3, 0.18));
+  filter: drop-shadow(0 2px 16px rgba(126, 240, 192, 0.18));
 }
 
 /* ═══════════════════════════════════════════════════════════════════
    Premium "Editorial Glass" layer — shared across all pages
-   Typography: Fraunces serif for display type, Inter for body/UI.
+   Typography: Big Shoulders Display for display type, Instrument Sans for body/UI.
    Components: eyebrow labels, display numerals, glass buttons,
    skip link, trust strip.
    ═══════════════════════════════════════════════════════════════════ */
@@ -1612,7 +1596,7 @@ body.scrolled #tgb-glass-header {
 .section-title,
 .tgb-cta-title,
 .font-display {
-  font-family: 'Fraunces', Georgia, serif !important;
+  font-family: var(--gb-font-display) !important;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -1622,11 +1606,11 @@ body.scrolled #tgb-glass-header {
 .hero-accent { font-style: italic; }
 h3 { text-wrap: balance; }
 /* Safety net: any straggling inline Rajdhani styling becomes serif */
-[style*="Rajdhani"] { font-family: 'Fraunces', Georgia, serif !important; }
+[style*="Rajdhani"] { font-family: var(--gb-font-display) !important; }
 
 /* Big display numerals (hero stats, Market Pulse tiles, About tiles) */
 .stat-display {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--gb-font-display);
   font-weight: 700;
   letter-spacing: -0.01em;
   font-variant-numeric: lining-nums;
@@ -1648,11 +1632,11 @@ h3 { text-wrap: balance; }
   content: '';
   width: 22px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(71, 109, 3, 0.55));
+  background: linear-gradient(90deg, transparent, rgba(126, 240, 192, 0.55));
 }
-.eyebrow::after { background: linear-gradient(90deg, rgba(71, 109, 3, 0.55), transparent); }
+.eyebrow::after { background: linear-gradient(90deg, rgba(126, 240, 192, 0.55), transparent); }
 .eyebrow.eyebrow-left::after { content: none; }
-.eyebrow.eyebrow-left::before { background: rgba(71, 109, 3, 0.55); }
+.eyebrow.eyebrow-left::before { background: rgba(126, 240, 192, 0.55); }
 .section-lede {
   color: var(--lg-ink-2);
   line-height: 1.7;
@@ -1669,15 +1653,15 @@ h3 { text-wrap: balance; }
   -webkit-backdrop-filter: var(--lg-blur-soft);
   border: var(--lg-border) !important;
   color: var(--lg-ink) !important;
-  box-shadow: var(--lg-specular), 0 4px 18px rgba(45, 48, 20, 0.10);
+  box-shadow: var(--lg-specular), 0 4px 18px rgba(3, 4, 20, 0.25);
   transition: transform var(--lg-fast) var(--lg-spring),
               border-color var(--lg-fast) var(--lg-ease),
               box-shadow var(--lg-fast) var(--lg-ease);
 }
 .btn-glass:hover {
   transform: translateY(-2px);
-  border-color: rgba(71, 109, 3, 0.4) !important;
-  box-shadow: var(--lg-specular), 0 10px 28px rgba(45, 48, 20, 0.14);
+  border-color: rgba(126, 240, 192, 0.4) !important;
+  box-shadow: var(--lg-specular), 0 10px 28px rgba(3, 4, 20, 0.35);
   color: var(--lg-emerald-deep) !important;
 }
 .btn-glass svg { color: var(--lg-emerald-deep); }
@@ -1753,7 +1737,7 @@ h3 { text-wrap: balance; }
   -webkit-backdrop-filter: var(--lg-blur);
   border: var(--lg-border);
   border-radius: 50%;
-  box-shadow: var(--lg-specular), 0 8px 32px rgba(45, 48, 20, 0.15);
+  box-shadow: var(--lg-specular), 0 8px 32px rgba(3, 4, 20, 0.375);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1803,7 +1787,7 @@ h3 { text-wrap: balance; }
     background: var(--lg-glass-bg-strong);
     backdrop-filter: var(--lg-blur-strong);
     -webkit-backdrop-filter: var(--lg-blur-strong);
-    box-shadow: var(--lg-specular), 0 12px 40px rgba(45, 48, 20, 0.20);
+    box-shadow: var(--lg-specular), 0 12px 40px rgba(3, 4, 20, 0.5);
     z-index: 99999;
     transition: transform 0.35s var(--lg-ease), opacity 0.35s var(--lg-ease);
   }
@@ -1850,7 +1834,7 @@ h3 { text-wrap: balance; }
     height: 4px;
     background: var(--lg-emerald);
     border-radius: 50%;
-    box-shadow: 0 0 6px rgba(71, 109, 3, 0.5);
+    box-shadow: 0 0 6px rgba(126, 240, 192, 0.5);
   }
   .tgb-nav-item:not(.active):hover { color: var(--lg-ink); }
   .tgb-nav-item:active .tgb-nav-icon { transform: scale(0.9); }
@@ -1893,7 +1877,7 @@ h3 { text-wrap: balance; }
    ═══════════════════════════════════════════════════════════════════ */
 
 a, button, select, label { touch-action: manipulation; }
-a, button { -webkit-tap-highlight-color: rgba(71, 109, 3, 0.10); }
+a, button { -webkit-tap-highlight-color: rgba(126, 240, 192, 0.1); }
 
 @media (max-width: 768px) {
   /* 16px floor stops iOS Safari from auto-zooming into focused fields */
@@ -1967,7 +1951,7 @@ a, button { -webkit-tap-highlight-color: rgba(71, 109, 3, 0.10); }
   .lg-glass, .lg-glass-strong, .lg-glass-emerald,
   #tgb-glass-header, .tgb-footer-card, .filter-bar,
   .dispensary-card, .premium-card, .news-card, .info-card, .review-item {
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(32, 36, 90, 0.96) !important;
   }
 }
 
@@ -1988,3 +1972,120 @@ a, button { -webkit-tap-highlight-color: rgba(71, 109, 3, 0.10); }
   }
   html { scroll-behavior: auto; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   After Dark — the signature layer
+   Loud type, one coral highlight, a quiet night sky. Everything above
+   this block is the shared system recolored; this block is what makes
+   it look like the border after dark rather than a dark mode.
+   ═══════════════════════════════════════════════════════════════════ */
+
+::selection { background: var(--gb-cream-200); color: var(--gb-night-900); }
+html { color-scheme: dark; scrollbar-color: var(--gb-night-500) var(--gb-night-900); }
+
+/* The aurora was tuned for cream: on indigo it needs to whisper. */
+body::before { opacity: 0.45; }
+body::after { opacity: 0.32; }
+.lg-sheen::after {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%),
+    rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 35%, transparent 65%);
+}
+.hero-glow { text-shadow: 0 4px 40px rgba(11, 13, 38, 0.65); }
+
+/* ── Display type: condensed, heavy, upper case ── */
+h1, h2,
+.hero-title, .section-title, .tgb-cta-title, .font-display {
+  font-family: var(--gb-font-display) !important;
+}
+.hero-title, .section-title, .tgb-cta-title {
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.95 !important;
+}
+.hero-title { font-size: clamp(3rem, 1.4rem + 8vw, 6.5rem) !important; }
+.section-title { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem) !important; }
+h1:not(.hero-title):not(.tgb-age-title) { font-weight: 800; letter-spacing: 0.005em; line-height: 1.02; }
+h2:not(.section-title):not(.tgb-age-title) { font-weight: 800; letter-spacing: 0.01em; }
+.stat-display { font-weight: 800; letter-spacing: 0.01em; }
+
+/* The coral highlight block: one per hero, never more. */
+.hero-accent {
+  display: inline-block;
+  font-style: normal;
+  margin: 0.08em 0;
+  padding: 0.02em 0.22em 0.06em;
+  background: var(--gb-cream-200) !important;
+  color: var(--gb-night-900) !important;
+  -webkit-text-fill-color: var(--gb-night-900) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  transform: rotate(-2deg);
+  box-shadow: 0 10px 30px rgba(255, 142, 114, 0.25);
+}
+
+/* ── Night skyline under the home hero (index.html .ad-skyline) ── */
+.ad-skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(150px, 26vw, 320px);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-gradient > :not(.ad-skyline):not(.hero-orb) { position: relative; z-index: 1; }
+
+/* ── Mint ticker band ── */
+.ad-ticker {
+  background: var(--gb-green-700);
+  color: var(--gb-night-900);
+  overflow: hidden;
+  border-block: 1px solid rgba(11, 13, 38, 0.35);
+}
+.ad-ticker-track { display: flex; width: max-content; animation: ad-ticker 48s linear infinite; }
+.ad-ticker-track > div { display: flex; flex: none; }
+.ad-ticker span {
+  padding: 13px 16px;
+  font-family: var(--gb-font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ad-ticker .ad-ticker-sep { color: var(--gb-night-600); }
+@keyframes ad-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ad-ticker-track { animation: none; }
+}
+
+/* ── Maps: dark tiles and dark popups ── */
+.leaflet-container { background: var(--gb-night-900) !important; }
+.leaflet-tile-pane { filter: invert(1) hue-rotate(185deg) brightness(0.92) contrast(0.88) saturate(0.55); }
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--gb-night-700) !important;
+  color: var(--gb-ink-900) !important;
+  box-shadow: 0 12px 32px rgba(3, 4, 20, 0.6) !important;
+}
+.leaflet-container a.leaflet-popup-close-button { color: var(--gb-ink-300) !important; }
+.leaflet-control-zoom a,
+.leaflet-control-attribution {
+  background: var(--gb-night-700) !important;
+  color: var(--gb-ink-500) !important;
+  border-color: var(--gb-night-500) !important;
+}
+.leaflet-control-attribution a { color: var(--gb-green-700) !important; }
+
+/* Form fields authored for the old light glass */
+input::placeholder, textarea::placeholder { color: var(--gb-ink-300); opacity: 1; }
+select option { background: var(--gb-night-700); color: var(--gb-ink-900); }
+
+/* Solid Tailwind button fills: lift the mid steps to the bright mint
+   so their night label clears AA (night on #2e8f6e would be 4.4:1). */
+.bg-emerald-700, .bg-emerald-600 { background-color: var(--gb-green-500) !important; }
+.hover\:bg-emerald-600:hover, .hover\:bg-emerald-500:hover { background-color: var(--gb-green-700) !important; }
+.bg-emerald-600.text-white, .bg-emerald-600 .text-white { color: var(--gb-night-900) !important; }

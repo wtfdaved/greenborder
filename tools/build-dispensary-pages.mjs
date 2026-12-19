@@ -308,7 +308,7 @@ ${alternates ? `  <link rel="alternate" hreflang="en" href="${ORIGIN}${alternate
   <meta name="twitter:image" content="${ORIGIN}/og-image.jpg" />
 
   <meta http-equiv="content-language" content="${lang === 'es' ? 'es-US' : 'en-US'}" />
-  <meta name="theme-color" content="#558203" />
+  <meta name="theme-color" content="#171a44" />
 
   <!-- JSON-LD Structured Data -->
 ${structured.map((s) => `  <script type="application/ld+json">\n${jsonld(s)}\n  </script>`).join('\n\n')}
@@ -319,7 +319,7 @@ ${structured.map((s) => `  <script type="application/ld+json">\n${jsonld(s)}\n  
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <!-- Theme. brand.css holds the tokens; liquid-glass.css paints the cream
        canvas and the shared header/footer chrome; longform.css is the
