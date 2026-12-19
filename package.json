@@ -10,12 +10,13 @@
     "check:seo": "node tools/check-seo.mjs",
     "build:dispensaries": "node tools/build-dispensary-pages.mjs",
     "build:sitemap": "node tools/build-sitemap.mjs",
-    "build:pages": "npm run build:dispensaries && npm run sync:chrome -- --fix && npm run check:assets -- --fix && npm run build:sitemap",
-    "test": "node tools/check-colors.mjs && node tools/check-assets.mjs && node tools/sync-chrome.mjs && node tools/check-data.mjs && node tools/check-tools-data.mjs && node tools/check-shop-links.mjs && node tools/check-seo.mjs && node tests/data-services.test.mjs && node tests/sales-stats.test.mjs",
+    "build:pages": "npm run build:dispensaries && npm run sync:chrome -- --fix && npm run sync:tracking -- --fix && npm run check:assets -- --fix && npm run build:sitemap",
+    "test": "node tools/check-colors.mjs && node tools/check-assets.mjs && node tools/sync-chrome.mjs && node tools/sync-tracking.mjs && node tools/check-data.mjs && node tools/check-tools-data.mjs && node tools/check-shop-links.mjs && node tools/check-seo.mjs && node tests/data-services.test.mjs && node tests/sales-stats.test.mjs",
     "check:contrast": "node tools/check-contrast.mjs",
     "sync:chrome": "node tools/sync-chrome.mjs",
     "check:tools": "node tools/check-tools-data.mjs",
-    "check:links": "node tools/check-shop-links.mjs"
+    "check:links": "node tools/check-shop-links.mjs",
+    "sync:tracking": "node tools/sync-tracking.mjs"
   },
   "repository": {
     "type": "git",

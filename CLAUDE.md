@@ -122,6 +122,7 @@ Two rules follow from that:
 | `npm run check:contrast` | renders every page in Chromium and fails on any text under WCAG AA (needs a browser, so it is not in `npm test`) |
 | `npm run check:assets -- --fix` | rewrites `?v=` hashes after any shared asset changes |
 | `npm run sync:chrome -- --fix` | renders `partials/` into every page |
+| `npm run sync:tracking -- --fix` | writes the Search Console verification tag and the Google Analytics 4 tag (both IDs live in `tools/sync-tracking.mjs`) right after `<head>` on every page; `npm test` fails if a page is missing it |
 | `npm run check:seo` | title/description length, canonical vs. path, og tags, one `<h1>`, JSON-LD parses, sitemap agrees |
 | `npm run build:pages` | the full page pipeline: dispensary pages → chrome → asset hashes → sitemap |
 
