@@ -1,0 +1,87 @@
+// ============================================
+// NEWS ARTICLES — the list behind the news section
+// ============================================
+// Every page in articles/ needs one entry here. tools/build-news.mjs
+// reads this file and writes the news page's cards, filters and
+// structured data, the category pages at /news/<category>/, each
+// article's category tag, "articleSection" and related-stories box,
+// and the news items in feed.xml. npm test fails if an article is
+// missing from this list or the generated parts are out of date.
+//
+// To add an article:
+//   1. Put the page in articles/<slug>.html (copy a recent article).
+//   2. Add an entry at the top of TGB_ARTICLES.
+//   3. Run `npm run build:news` (or `npm run build:pages`).
+//
+// slug      file name in articles/, without .html — lowercase words
+//           joined by hyphens, no dates unless the piece is dated
+//           (weekly roundups use border-weekly-YYYY-MM-DD)
+// category  one id from TGB_NEWS_CATEGORIES
+// date      publish date, YYYY-MM-DD
+// excerpt   one or two sentences for cards and the feed
+// image     card image (defaults to /og-image.jpg)
+
+window.TGB_NEWS_CATEGORIES = [
+  { id: 'weekly', label: 'Weekly Roundup', slug: 'weekly-roundup', blurb: 'Every week, what changed for El Paso shoppers who cross into New Mexico: the rules, the shops and the sales numbers.' },
+  { id: 'border', label: 'Border Shops', slug: 'border-shops', blurb: 'Openings, closings and changes at the dispensaries in Sunland Park, Chaparral, Santa Teresa and Anthony.' },
+  { id: 'federal', label: 'Federal Policy', slug: 'federal-policy', blurb: 'Federal cannabis and hemp law, from DEA rescheduling to the hemp THC ban, and what it means at the border.' },
+  { id: 'texas', label: 'Texas Law', slug: 'texas-law', blurb: 'What is legal in Texas, from hemp rules to legalization bills, explained for El Paso.' },
+  { id: 'sales', label: 'Sales Data', slug: 'sales-data', blurb: "New Mexico's official cannabis sales numbers for the four border towns near El Paso." },
+];
+
+window.TGB_ARTICLES = [
+  {
+    slug: 'dea-judge-recreational-marijuana-schedule-i',
+    title: 'DEA Judge Says Recreational Marijuana Should Stay in Schedule I',
+    category: 'federal',
+    date: '2026-12-19',
+    readMin: 4,
+    excerpt: 'A DEA judge recommended keeping marijuana outside state medical programs in Schedule I. What happens next, and why nothing changes at New Mexico dispensaries today.',
+  },
+  {
+    slug: 'border-weekly-2026-12-19',
+    title: 'Border Cannabis Weekly: Hemp Ban Week One, October Sales and Four Closed Shops',
+    category: 'weekly',
+    date: '2026-12-19',
+    readMin: 4,
+    excerpt: 'What changed this week for El Paso shoppers: the hemp ban, October border sales and four closed shops.',
+  },
+  {
+    slug: 'border-cannabis-sales-2026',
+    title: 'Border Cannabis Sales Up 9% in 2026: What New Mexico’s Numbers Show',
+    category: 'sales',
+    date: '2026-12-18',
+    readMin: 5,
+    excerpt: 'Border shops sold $56.2 million of cannabis from January to August 2026. Town totals, the ten best-selling shops, and why September looks low.',
+  },
+  {
+    slug: 'texas-hemp-rules-december-2026',
+    title: 'Where Texas Hemp Rules Stand Now, One Week Into the Federal Ban',
+    category: 'texas',
+    date: '2026-12-18',
+    readMin: 7,
+    excerpt: 'The federal ban took effect December 11. Texas says its own hemp laws still stand. Here is what that means for El Paso.',
+    image: 'https://images.unsplash.com/photo-1681857240171-7408cd66c75e?w=800&q=80',
+    imageAlt: 'Hemp-derived products on a store shelf',
+  },
+  {
+    slug: 'hemp-ban-2026',
+    title: "The Hemp Store on Your Corner Could Be Gone by November. Here's Why.",
+    category: 'federal',
+    date: '2026-03-05',
+    readMin: 6,
+    excerpt: 'A federal law will ban most hemp-derived THC products by November 12, 2026. In Texas, that means 6,350 businesses and 40,000 jobs are on the clock.',
+    image: 'https://images.unsplash.com/photo-1681857240171-7408cd66c75e?w=800&q=80',
+    imageAlt: 'Hemp-derived products displayed on store shelves',
+  },
+  {
+    slug: 'texas-cannabis-legalization-march-2026',
+    title: 'Texas Just Voted 80% for Cannabis Legalization — So Why Is It Still Illegal Here?',
+    category: 'texas',
+    date: '2026-03-04',
+    readMin: 5,
+    excerpt: 'Texas Democratic primary voters approved cannabis legalization by 80%. What does this mean for El Paso and the path forward?',
+    image: 'https://images.unsplash.com/photo-1655129786334-d6fa7a68057b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
+    imageAlt: 'Texas flag waving against a blue sky',
+  },
+];

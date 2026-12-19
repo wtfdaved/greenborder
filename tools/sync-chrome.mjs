@@ -103,7 +103,7 @@ const CTA = {
 // Which nav item is the page you are on.
 const current = (file) => {
   if (file === 'index.html') return 'HOME';
-  if (file === 'news.html' || file.startsWith('articles/')) return 'NEWS';
+  if (file === 'news.html' || file.startsWith('articles/') || file.startsWith('news/')) return 'NEWS';
   if (file === 'data.html') return 'DATA';
   if (file.startsWith('education/')) return 'EDU';
   if (['astro-buds.html', 'old-gods.html', 'mango-cannabis.html', 'dispensary-map.html', 'deals.html', 'consumption-lounges.html', 'which-dispensary-fits-me.html', 'es/mapa-de-dispensarios.html', 'es/ofertas.html', 'es/salones-de-consumo.html'].includes(file)) return 'SHOPS';

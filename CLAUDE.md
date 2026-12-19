@@ -124,7 +124,8 @@ Two rules follow from that:
 | `npm run sync:chrome -- --fix` | renders `partials/` into every page |
 | `npm run sync:tracking -- --fix` | writes the Search Console verification tag and the Google Analytics 4 tag (both IDs live in `tools/sync-tracking.mjs`) right after `<head>` on every page; `npm test` fails if a page is missing it |
 | `npm run check:seo` | title/description length, canonical vs. path, og tags, one `<h1>`, JSON-LD parses, sitemap agrees |
-| `npm run build:pages` | the full page pipeline: dispensary pages → chrome → asset hashes → sitemap |
+| `npm run build:news` | writes the news page's cards, filters and ItemList, the `/news/<category>/` pages, each article's category tag, `articleSection` and related stories, and the news items in `feed.xml`, all from `data/articles.js`; `npm test` runs it with `--check` |
+| `npm run build:pages` | the full page pipeline: dispensary pages → news → chrome → asset hashes → sitemap |
 
 ### SEO — how discovery actually works here
 
@@ -151,3 +152,17 @@ in `index.html`, which is what makes the browser-rendered cards link to
 the generated pages. Change one and you must change the other — the
 Playwright-free way to check is that every card link resolves to a file
 on disk.
+
+### News section (`news.html`, `articles/`, `news/`)
+
+`data/articles.js` is the list behind the news section: every page in
+`articles/` needs an entry there (slug, title, category, date, read
+time, excerpt), and `npm test` fails when one is missing or the
+generated parts are stale. Categories live in the same file
+(`TGB_NEWS_CATEGORIES`); a category gets a page at `/news/<slug>/` only
+once it has a story. To publish a story: copy a recent article in
+`articles/` (lowercase hyphenated slug; weekly roundups are
+`border-weekly-YYYY-MM-DD`), add its entry at the top of the list, and
+run `npm run build:pages`. Stories about national news are written in
+our own words, checked against a second source, and credit and link
+the outlet that first reported them; no copied text or images.
