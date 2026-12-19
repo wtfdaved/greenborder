@@ -692,7 +692,19 @@ const hubPage = (byCity) => {
   <div class="article-content">
     <p>There are no dispensaries inside El Paso, because Texas has not legalized cannabis sales. Every shop below is in New Mexico, where adult-use cannabis is legal for anyone 21 and older with a valid photo ID — a Texas license included. The nearest of them is closer to downtown El Paso than most of the east side.</p>
 
-    <p>Heading over late? See <a href="/${OUT_DIR}/${LATE_FILE}">which shops are open latest</a>.</p>
+    <h2 id="best-for">Best For</h2>
+    <div class="guide-grid best-for-grid">
+      ${[
+        [`/${OUT_DIR}/${CLOSEST_FILE}`, '📍', 'Closest to you', 'The nearest shops to downtown, UTEP, West and East El Paso.'],
+        [`/${OUT_DIR}/${BEST_FILE}`, '🏆', 'Best-selling', 'The busiest shops, ranked by what they reported to the state.'],
+        [`/${OUT_DIR}/${NEW_FILE}`, '🆕', 'New shops', 'Dispensaries that opened since 2025, newest first.'],
+        [`/${OUT_DIR}/${LATE_FILE}`, '🌙', 'Open late', 'Who stays open latest and opens earliest.'],
+        ['/consumption-lounges.html', '🛋️', 'Lounges', 'Licensed places to use cannabis on the spot.'],
+        ['/deals.html', '🔥', 'Deals', 'This week\'s specials from border shops.'],
+      ]
+        .map(([href, emoji, label, text]) => `<a href="${href}" class="guide-card"><span class="guide-emoji" aria-hidden="true">${emoji}</span><h3>${label}</h3><p>${text}</p><span class="guide-cta">See the guide →</span></a>`)
+        .join('\n      ')}
+    </div>
 
     <p>New to this? Start with the <a href="/el-paso-cannabis.html">complete cannabis near El Paso guide</a>, or read <a href="/education/new-mexico-vs-texas-cannabis-laws-border-guide.html">what the law actually says on each side of the line</a>.</p>
 
@@ -1201,6 +1213,366 @@ const lateNightPage = () => {
 };
 
 
+// ── Best-for guides ────────────────────────────────────────────────
+// Three guides built only from data the site can back:
+//   closest-dispensaries-to-el-paso.html  — straight-line miles from the
+//     map's start points (data/shop-locations.js) to each shop's pin.
+//   best-selling-dispensaries-near-el-paso.html — state-reported sales
+//     for the newest complete months (same figures as the dashboard).
+//   new-dispensaries-near-el-paso.html — the first month each shop shows
+//     up in the state's sales reports, which start in January 2025.
+// Closed shops are left out of every list. Sponsors get no extra place.
+global.window.SHOP_LOCATIONS || require('../data/shop-locations.js');
+const PINS = global.window.SHOP_LOCATIONS;
+const STARTS = global.window.MAP_START_POINTS;
+const CLOSEST_FILE = 'closest-dispensaries-to-el-paso.html';
+const BEST_FILE = 'best-selling-dispensaries-near-el-paso.html';
+const NEW_FILE = 'new-dispensaries-near-el-paso.html';
+const GUIDE_FILES = [CLOSEST_FILE, BEST_FILE, NEW_FILE];
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthEn = (k) => `${MONTHS_EN[Number(k.slice(5)) - 1]} ${k.slice(0, 4)}`;
+const miles = (a, b) => {
+  const r = (x) => (x * Math.PI) / 180;
+  const h = Math.sin(r(b[0] - a[0]) / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(r(b[1] - a[1]) / 2) ** 2;
+  return 2 * 3958.8 * Math.asin(Math.sqrt(h));
+};
+const milesFrom = (start, d) => Math.min(...(PINS[d.id] || []).map((p) => miles(start.at, p)));
+const mi = (n) => `${n.toFixed(1)} miles`;
+
+const guideHead = ({ title, description, file, keywords, structured }) =>
+  head({
+    title,
+    description,
+    path: `/${OUT_DIR}/${file}`,
+    keywords,
+    structured,
+    place: 'Sunland Park, New Mexico',
+    geo: CITIES['Sunland Park'].geo,
+  });
+const guideCrumbs = (file, label) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+    { '@type': 'ListItem', position: 2, name: 'Dispensaries Near El Paso', item: `${ORIGIN}/${OUT_DIR}/` },
+    { '@type': 'ListItem', position: 3, name: label, item: `${ORIGIN}/${OUT_DIR}/${file}` },
+  ],
+});
+const guideList = (name, shops) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name,
+  numberOfItems: shops.length,
+  itemListElement: shops.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `${ORIGIN}${urlFor(d)}` })),
+});
+const faqBlock = (title, faqs) => `<h2 id="faq">${esc(title)}</h2>
+      <div class="faq-section">
+        ${faqs.map((f) => `<div class="faq-item">
+          <h3>${esc(f.q)}</h3>
+          <p>${esc(f.a)}</p>
+        </div>`).join('\n        ')}
+      </div>`;
+const faqLd = (faqs) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+const guideShell = ({ crumb, h1, meta, body }) => `
+<main class="article-container" id="main-content" tabindex="-1">
+  <article>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">›</span>
+      <a href="/${OUT_DIR}/">Dispensaries Near El Paso</a>
+      <span class="sep">›</span>
+      <span>${esc(crumb)}</span>
+    </nav>
+
+    <div class="article-header">
+      <h1 class="article-title">${esc(h1)}</h1>
+      <div class="article-meta">
+        ${meta.map((m) => `<div class="article-meta-item">${m}</div>`).join('\n        ')}
+      </div>
+    </div>
+
+    <div class="article-content">
+      ${body}
+
+      <h2 id="more">More Ways to Pick a Shop</h2>
+      <ul>
+        ${[
+          [CLOSEST_FILE, 'Closest dispensaries to El Paso'],
+          [BEST_FILE, 'Best-selling dispensaries near El Paso'],
+          [NEW_FILE, 'New dispensaries near El Paso'],
+          [LATE_FILE, 'Dispensaries open late'],
+        ]
+          .map(([f, label]) => `<li><a href="/${OUT_DIR}/${f}">${label}</a></li>`)
+          .join('\n        ')}
+        <li><a href="/consumption-lounges.html">Consumption lounges</a></li>
+        <li><a href="/dispensary-map.html">The dispensary map</a>, sorted by distance from where you are</li>
+      </ul>
+    </div>
+  </article>
+</main>
+`;
+const shopLink = (d) => `<a href="${urlFor(d)}">${esc(d.name)}</a>`;
+const townLink = (d) => `<a href="${townUrl(d.city)}">${esc(d.city)}</a>`;
+const tiedNearest = (ranked) => ranked.filter((x) => x.mi - ranked[0].mi < 0.05);
+
+const closestPage = () => {
+  const open = ALL.filter((d) => !d.closed && PINS[d.id]);
+  const from = STARTS.map((s) => ({
+    s,
+    ranked: open.map((d) => ({ d, mi: milesFrom(s, d) })).sort((a, b) => a.mi - b.mi),
+  }));
+  const down = from.find((f) => f.s.id === 'downtown') || from[0];
+  const tie = tiedNearest(down.ranked);
+  const nearestTown = (f, town) => f.ranked.find((x) => x.d.city === town);
+  const faqs = [
+    {
+      q: 'What is the closest dispensary to downtown El Paso?',
+      a: `${andList(tie.map((x) => x.d.name))} in ${tie[0].d.city}, about ${mi(tie[0].mi)} in a straight line from ${down.s.label}. The drive is longer than that, usually about 15 minutes.`,
+    },
+    ...from
+      .filter((f) => f !== down)
+      .map((f) => {
+        const t = tiedNearest(f.ranked);
+        return {
+          q: `What is the closest dispensary to ${f.s.label.replace(/ \(.*\)$/, '')}?`,
+          a: `${andList(t.map((x) => x.d.name))} in ${t[0].d.city}, about ${mi(t[0].mi)} in a straight line from ${f.s.label}.`,
+        };
+      }),
+    {
+      q: 'Are there dispensaries in El Paso?',
+      a: 'No. Texas has not legalized cannabis sales, so every dispensary near El Paso is across the state line in New Mexico. Anything you buy there has to stay in New Mexico.',
+    },
+  ];
+  const title = 'Closest Dispensaries to El Paso, From Every Part of Town';
+  const description = `The closest of the ${open.length} open dispensaries near El Paso to downtown, UTEP, West El Paso and East El Paso, measured from each shop's map pin. The nearest is about ${mi(tie[0].mi)} from downtown.`;
+  const body = `<p>There are no dispensaries in El Paso, so the question is which New Mexico shop is nearest to you. Below are the five closest open shops from four places in El Paso. Distances are straight-line miles from each starting point to the shop's pin on our map, which we took from Google Maps on December 18, 2026. Driving is always a little longer.</p>
+      <p>Want distances from where you are right now? The <a href="/dispensary-map.html">dispensary map</a> sorts every shop by distance from your location.</p>
+
+      ${from
+        .map(
+          (f) => `<h2 id="from-${esc(f.s.id)}">From ${esc(f.s.label)}</h2>
+      <ol>
+        ${f.ranked.slice(0, 5).map((x) => `<li>${shopLink(x.d)}, ${townLink(x.d)} — ${mi(x.mi)}</li>`).join('\n        ')}
+      </ol>`
+        )
+        .join('\n\n      ')}
+
+      <h2 id="by-town">Nearest Shop in Each Town</h2>
+      <table class="measurements-table">
+        <thead>
+          <tr><th>Town</th>${from.map((f) => `<th>From ${esc(f.s.label.replace(/ \(.*\)$/, ''))}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          ${TOWN_ORDER.map(
+            (t) => `<tr><td><a href="${townUrl(t)}">${esc(t)}</a></td>${from
+              .map((f) => {
+                const n = nearestTown(f, t);
+                return `<td>${n ? mi(n.mi) : '—'}</td>`;
+              })
+              .join('')}</tr>`
+          ).join('\n          ')}
+        </tbody>
+      </table>
+
+      <div class="warning-box">
+        <h4>Close doesn't mean you can bring it home</h4>
+        <p>Bring a valid photo ID; you must be 21 or older. Cannabis bought in New Mexico can't go back into Texas, and it can't be used in public or in your car. Read <a href="/education/new-mexico-vs-texas-cannabis-laws-border-guide.html">the border law guide</a> before your first trip.</p>
+      </div>
+
+      ${faqBlock('Closest Dispensaries — Frequently Asked Questions', faqs)}
+
+      <h2 id="how">How We Measure</h2>
+      <ul>
+        <li>Each shop's pin is its place on Google Maps, read on December 18, 2026.</li>
+        <li>Starting points: ${andList(STARTS.map((s) => s.label))}.</li>
+        <li>Distances are straight lines, not driving routes. Closed shops are left out.</li>
+      </ul>`;
+  return (
+    guideHead({
+      title,
+      description,
+      file: CLOSEST_FILE,
+      keywords: 'closest dispensary to El Paso, nearest dispensary El Paso, dispensary near UTEP, dispensary near West El Paso, dispensary near East El Paso, Sunland Park dispensary distance',
+      structured: [guideList('Closest dispensaries to downtown El Paso', down.ranked.slice(0, 10).map((x) => x.d)), guideCrumbs(CLOSEST_FILE, 'Closest to El Paso'), faqLd(faqs)],
+    }) +
+    guideShell({
+      crumb: 'Closest to El Paso',
+      h1: title,
+      meta: [`📍 Nearest: ${mi(tie[0].mi)} from downtown`, `🏪 ${open.length} open shops measured`, '🗺️ Pins checked December 18, 2026'],
+      body,
+    }) +
+    tail
+  );
+};
+
+// Sales per listing over the newest complete months, every state name
+// linked to the listing summed (so a renamed shop keeps its history).
+const salesById = (keys) => {
+  const out = {};
+  for (const k of keys)
+    for (const s of SALES.M.shopsFor(k)) {
+      const id = ShopSales.idFor(s.name);
+      if (id) out[id] = (out[id] || 0) + s.total;
+    }
+  return out;
+};
+
+const bestSellingPage = () => {
+  const byId = Object.fromEntries(ALL.map((d) => [d.id, d]));
+  const totals = salesById(SALES.ytdKeys);
+  const border = SALES.ytdKeys.reduce((a, k) => a + SALES.M.month(k).total, 0);
+  const ranked = Object.entries(totals)
+    .map(([id, total]) => ({ d: byId[id], total }))
+    .filter((x) => x.d && !x.d.closed)
+    .sort((a, b) => b.total - a.total);
+  const top = ranked.slice(0, 15);
+  const range = `${monthEn(SALES.ytdKeys[0]).split(' ')[0]} to ${monthEn(SALES.latest)}`;
+  const pending = SALES.mayChange.map(monthEn);
+  const topFour = ranked.slice(0, 4);
+  const topFourShare = topFour.reduce((a, x) => a + x.total, 0) / border;
+  const faqs = [
+    {
+      q: 'What is the best-selling dispensary near El Paso?',
+      a: `${ranked[0].d.name} in ${ranked[0].d.city}, with ${money(ranked[0].total)} in sales from ${range}, ${pct(ranked[0].total / border)} of all sales in the four border towns.`,
+    },
+    {
+      q: 'Does best-selling mean best?',
+      a: 'Not always. High sales mean a shop has a lot of buyers, often because of its location, prices or size. A small shop can still be the right fit for you. Our shop quiz matches shops to what you want.',
+    },
+    {
+      q: 'Where do these numbers come from?',
+      a: `From the monthly Market Sales by Licensee reports that New Mexico's Cannabis Control Division publishes. We add up each shop's reports and show them on our sales dashboard.`,
+    },
+  ];
+  const title = 'Best-Selling Dispensaries Near El Paso, by State Sales';
+  const description = `The busiest dispensaries near El Paso, ranked by sales they reported to New Mexico from ${range}. ${ranked[0].d.name} leads with ${money(ranked[0].total)}.`;
+  const body = `<p>Every licensed shop in New Mexico reports its sales to the state each month. This list ranks the open shops in Sunland Park, Chaparral, Santa Teresa and Anthony by what they reported from <strong>${range}</strong>, the newest months the state treats as complete.${pending.length ? ` ${andList(pending)} are left out because the state says shops are still uploading sales from those months.` : ''}</p>
+      <p>These rankings come only from state data. Sponsors can't buy a place on this list.</p>
+
+      <h2 id="top">The Top ${top.length}</h2>
+      <table class="measurements-table">
+        <thead>
+          <tr><th>#</th><th>Dispensary</th><th>Town</th><th>Sales, ${esc(range)}</th><th>Share of border sales</th></tr>
+        </thead>
+        <tbody>
+          ${top
+            .map(
+              (x, i) => `<tr><td>${i + 1}</td><td>${shopLink(x.d)}</td><td>${townLink(x.d)}</td><td>${money(x.total)}</td><td>${pct(x.total / border)}</td></tr>`
+            )
+            .join('\n          ')}
+        </tbody>
+      </table>
+      <p>The top four, ${andList(topFour.map((x) => x.d.name))}, made ${pct(topFourShare)} of all border sales. Every shop's month-by-month numbers are on our <a href="/data.html">sales dashboard</a>.</p>
+
+      <h2 id="by-town">Best Seller in Each Town</h2>
+      <ul>
+        ${TOWN_ORDER.map((t) => {
+          const x = ranked.find((r) => r.d.city === t);
+          return x ? `<li><a href="${townUrl(t)}">${esc(t)}</a>: ${shopLink(x.d)}, ${money(x.total)}</li>` : '';
+        }).join('\n        ')}
+      </ul>
+
+      ${faqBlock('Best-Selling Dispensaries — Frequently Asked Questions', faqs)}
+
+      <h2 id="how">How We Count</h2>
+      <ul>
+        <li>Figures are straight sums of the state's monthly reports for each shop, rounded for reading. Nothing is estimated.</li>
+        <li>A shop that changed its name keeps its history: we join the names only when the name and address match, the state license matches, or the shop itself names its old name.</li>
+        <li>Closed shops are left out.</li>
+      </ul>`;
+  return (
+    guideHead({
+      title,
+      description,
+      file: BEST_FILE,
+      keywords: 'best selling dispensary El Paso, busiest dispensary Sunland Park, top dispensaries near El Paso, biggest dispensary New Mexico border, most popular dispensary El Paso',
+      structured: [guideList('Best-selling dispensaries near El Paso', top.map((x) => x.d)), guideCrumbs(BEST_FILE, 'Best-selling'), faqLd(faqs)],
+    }) +
+    guideShell({
+      crumb: 'Best-selling',
+      h1: title,
+      meta: [`🏆 #1: ${esc(ranked[0].d.name)}`, `📊 ${esc(range)} state data`, `🏪 ${ranked.length} open shops ranked`],
+      body,
+    }) +
+    tail
+  );
+};
+
+const newPage = () => {
+  const open = ALL.filter((d) => !d.closed);
+  const keys = SALES.M.keys;
+  const firstMonth = (d) => {
+    let f = null;
+    for (const n of ShopSales.namesFor(d.id)) {
+      const i = SALES.M.shopHistory(n).findIndex((v) => v !== null && v > 0);
+      if (i >= 0 && (!f || keys[i] < f)) f = keys[i];
+    }
+    return f;
+  };
+  const totals = salesById(SALES.ytdKeys);
+  const fresh = open
+    .map((d) => ({ d, first: firstMonth(d) }))
+    .filter((x) => x.first && x.first > keys[0])
+    .sort((a, b) => b.first.localeCompare(a.first) || a.d.name.localeCompare(b.d.name));
+  const since = monthEn(keys[0]);
+  const range = `${monthEn(SALES.ytdKeys[0]).split(' ')[0]} to ${monthEn(SALES.latest)}`;
+  const faqs = [
+    {
+      q: 'What is the newest dispensary near El Paso?',
+      a: fresh.length
+        ? `${andList(fresh.filter((x) => x.first === fresh[0].first).map((x) => x.d.name))}, whose first sales show up in New Mexico's reports in ${monthEn(fresh[0].first)}.`
+        : `No shop near El Paso has started reporting sales since ${since}.`,
+    },
+    {
+      q: 'How do you know when a shop opened?',
+      a: `We use the first month a shop reports sales to the state. Our copy of the state's reports starts in ${since}, so a shop that was already selling then may be much older.`,
+    },
+  ];
+  const title = 'New Dispensaries Near El Paso: Shops That Opened Since 2025';
+  const description = `${fresh.length} open dispensaries near El Paso first reported sales to New Mexico after ${since}. The newest is ${fresh[0] ? fresh[0].d.name : 'none'}, first in the state's reports in ${fresh[0] ? monthEn(fresh[0].first) : ''}.`;
+  const body = `<p>New shops keep opening across the state line. This list shows the open dispensaries in Sunland Park, Chaparral, Santa Teresa and Anthony whose first sales show up in New Mexico's monthly reports after <strong>${since}</strong>, newest first.</p>
+      <p>The month is when the shop first reported sales, which is usually close to when it opened. A shop that changed its name or license can look newer than it is. We join renamed shops to their old names when the name and address match, the state license matches, or the shop names its old name.</p>
+
+      <h2 id="list">Newest First</h2>
+      <table class="measurements-table">
+        <thead>
+          <tr><th>Dispensary</th><th>Town</th><th>First sales reported</th><th>Sales, ${esc(range)}</th></tr>
+        </thead>
+        <tbody>
+          ${fresh
+            .map((x) => `<tr><td>${shopLink(x.d)}</td><td>${townLink(x.d)}</td><td>${monthEn(x.first)}</td><td>${totals[x.d.id] ? money(totals[x.d.id]) : 'None reported'}</td></tr>`)
+            .join('\n          ')}
+        </tbody>
+      </table>
+
+      <div class="method-box">
+        <h4>Opening a shop?</h4>
+        <p><a href="/partner.html">Claim your free listing</a> to add your hours, photos and deals before your first month of sales shows up here.</p>
+      </div>
+
+      ${faqBlock('New Dispensaries — Frequently Asked Questions', faqs)}`;
+  return (
+    guideHead({
+      title,
+      description,
+      file: NEW_FILE,
+      keywords: 'new dispensary El Paso, new dispensary Sunland Park, new dispensaries near El Paso 2026, newest dispensary Chaparral, new dispensary Anthony NM',
+      structured: [guideList('New dispensaries near El Paso', fresh.map((x) => x.d)), guideCrumbs(NEW_FILE, 'New dispensaries'), faqLd(faqs)],
+    }) +
+    guideShell({
+      crumb: 'New dispensaries',
+      h1: title,
+      meta: [`🆕 ${fresh.length} shops since ${since}`, `📊 From New Mexico sales reports`],
+      body,
+    }) +
+    tail
+  );
+};
+
 // ── Spanish versions (es/) ─────────────────────────────────────────
 // Spanish town pages and late-night guide, from the same data as the
 // English ones. They live in es/ so sync-chrome gives them the Spanish
@@ -1676,6 +2048,10 @@ writeFileSync(`${OUT_DIR}/index.html`, hubPage(byCity));
 
 written.add(LATE_FILE);
 writeFileSync(`${OUT_DIR}/${LATE_FILE}`, lateNightPage());
+for (const [file, page] of [[CLOSEST_FILE, closestPage], [BEST_FILE, bestSellingPage], [NEW_FILE, newPage]]) {
+  written.add(file);
+  writeFileSync(`${OUT_DIR}/${file}`, page());
+}
 
 mkdirSync(ES_DIR, { recursive: true });
 writeFileSync(`${ES_DIR}/${LATE_FILE_ES}`, lateNightPageEs());

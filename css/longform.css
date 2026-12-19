@@ -472,7 +472,8 @@ body {
 }
 .guide-card.hidden { display: none; }
 .guide-card .guide-emoji { font-size: 2.2rem; margin-bottom: 16px; }
-.guide-card h2 {
+.guide-card h2,
+.guide-card h3 {
   color: var(--gb-ink-900, #F2EEFF);
   font-weight: 700;
   font-size: 1.25rem;
