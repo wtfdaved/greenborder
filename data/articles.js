@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'new-years-eve-dispensary-hours-near-el-paso',
+    title: 'New Year’s Eve Dispensary Hours Near El Paso: What We Know So Far',
+    category: 'border',
+    date: '2026-12-19',
+    readMin: 3,
+    excerpt: 'No shop near El Paso has posted New Year’s hours yet. Regular Thursday hours for 18 shops, the four usually open until midnight, and who to call.',
+  },
+  {
     slug: 'dea-judge-recreational-marijuana-schedule-i',
     title: 'DEA Judge Says Recreational Marijuana Should Stay in Schedule I',
     category: 'federal',
