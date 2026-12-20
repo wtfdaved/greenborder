@@ -2079,6 +2079,45 @@ for (const d of ALL) {
   count++;
 }
 
+// A renamed shop keeps its old page address working. Each name in a
+// listing's "oldSlugs" gets a small page that forwards to the current one.
+// GitHub Pages cannot send a 301, so (as with /directory.html) the stub
+// carries a canonical to the new page, noindex, a meta refresh and a
+// location.replace(). sync-chrome skips any page with a meta refresh.
+const redirectPage = (d) => {
+  const to = `/${OUT_DIR}/${slugFor(d)}.html`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(d.name)} — The Green Border</title>
+  <link rel="canonical" href="${ORIGIN}${to}" />
+  <meta name="robots" content="noindex, follow" />
+  <meta http-equiv="refresh" content="0; url=${to}" />
+  <link rel="stylesheet" href="/css/brand.css?v=6c8dfc67" />
+</head>
+<body>
+  <p>${esc(d.formerly || 'This shop')} is now ${esc(d.name)}.<br />
+  <a href="${to}">Go to ${esc(d.name)} →</a></p>
+  <script>location.replace('${to}' + location.search + location.hash);</script>
+</body>
+</html>
+`;
+};
+
+for (const d of ALL) {
+  for (const old of d.oldSlugs || []) {
+    const file = `${old}.html`;
+    if (written.has(file)) {
+      console.error(`✖ old page name ${file} (${d.name}) is a live page`);
+      process.exit(1);
+    }
+    written.add(file);
+    writeFileSync(`${OUT_DIR}/${file}`, redirectPage(d));
+  }
+}
+
 // A dispensary removed from the dataset should not leave an orphan page
 // behind, indexed and unlinked.
 for (const f of readdirSync(OUT_DIR)) {

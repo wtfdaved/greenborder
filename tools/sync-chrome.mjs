@@ -113,7 +113,10 @@ const current = (file) => {
 // The redirect stub has no chrome by design, and the partials are the
 // templates — rendering them into themselves would destroy the tokens.
 const SKIP = new Set(['directory.html']);
-const skip = (f) => SKIP.has(f) || f.startsWith('partials/');
+// Renamed shops' old pages (dispensaries/<old-slug>.html) are redirect
+// stubs too: anything with a meta refresh is skipped.
+const skip = (f) => SKIP.has(f) || f.startsWith('partials/') ||
+  /<meta http-equiv="refresh"/.test(readFileSync(f, 'utf8'));
 
 // ── Render ─────────────────────────────────────────────────────────
 const NAV_KEYS = ['HOME', 'NEWS', 'DATA', 'SHOPS', 'EDU', 'ABOUT'];
