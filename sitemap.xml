@@ -99,12 +99,6 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://greenborder.org/dispensaries/couth-anthony.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
     <loc>https://greenborder.org/dispensaries/dark-matter-sunland-park.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -143,6 +137,12 @@
   <url>
     <loc>https://greenborder.org/dispensaries/fields-of-dreams-sunland-park.html</loc>
     <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/dispensaries/flower-boy-dispensary-anthony.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -255,8 +255,8 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://greenborder.org/dispensaries/pure-medd-chaparral.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://greenborder.org/dispensaries/puff-palace-chaparral.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>

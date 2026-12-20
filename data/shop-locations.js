@@ -7,12 +7,12 @@
 // or its plus code where Google showed only that). Every shop in the
 // directory has a pin.
 //
-// Two pins are not from a Google place of the shop itself:
-//   ch4  Pure Medd   Google Maps has no listing for 170 McCombs Rd, so the
-//                    pin is where that number falls along McCombs Rd,
-//                    between Richy Rich (100) and Astro Buds (308).
-//   an6  Couth       Google Maps lists the shop at 132 S Anthony Dr as
-//                    "Flower Boy Dispensary"; the pin is that storefront.
+// Two shops changed names on Dec 20, 2026, after their pins were placed:
+//   ch4  Puff Palace (formerly Pure Medd). The pin is Puff Palace's own
+//        place on Google Maps at 401 Ralph St, read Dec 20, 2026. The
+//        old pin was a guess along McCombs Rd.
+//   an6  Flower Boy Dispensary (state records: Couth). The pin is its
+//        storefront at 132 S Anthony Dr.
 //
 // To add a shop: open it on Google Maps, copy the numbers from its
 // address bar (the part after "!3d" is lat, after "!4d" is lng) or
@@ -53,7 +53,7 @@ window.SHOP_LOCATIONS = {
   ch1:  [[32.017911, -106.409475]],                 // 308 McCombs Rd
   ch3:  [[32.031825, -106.377765]],                 // 460 S County Line Dr, Space F
   ch2:  [[32.002243, -106.355451]],                 // 100 Archangel Way
-  ch4:  [[32.006769, -106.409071]],                 // 170 McCombs Rd (estimated; see note above)
+  ch4:  [[32.023488, -106.361001]],                 // 401 Ralph St (Puff Palace)
   custom_1772670316123: [[32.002321, -106.345681]], // 1042 State Line Dr (House of Flowers)
   ch7:  [[32.012959, -106.324696]],                 // 1245 Riley Way
   ch6:  [[32.042745, -106.307609]],                 // 764 Angelina Blvd, Suite E
@@ -72,7 +72,7 @@ window.SHOP_LOCATIONS = {
   an3:  [[32.003845, -106.606574]],                 // 103 Miller St
   an4:  [[32.020239, -106.585047]],                 // 1600 E O'Hara Rd, Building B
   an5:  [[32.001064, -106.605883]],                 // 138 Anthony Dr
-  an6:  [[32.000935, -106.605883]],                 // 132 Anthony Dr (see note above)
+  an6:  [[32.000935, -106.605883]],                 // 132 Anthony Dr (Flower Boy Dispensary)
 };
 
 // Starting points for "closest to", from the U.S. Census Bureau geocoder.

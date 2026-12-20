@@ -75,7 +75,9 @@
     'ch3': ['Green Therapy'],                                        // 460 County Line Dr Ste F
     'ch2': ['High Valley Cannabis'],                                 // 100 Arch Angel Way
     // Pure Medd reported until Mar 2026; PSM Legacy from Jun 2026. Same shop (David).
-    'ch4': ['PSM Legacy', 'Pure Medd'],                              // 170 McCombs
+    // Listed as Puff Palace: PSM Legacy's retail license is at 401 Ralph St,
+    // though its sales reports still say 170 McCombs.
+    'ch4': ['PSM Legacy', 'Pure Medd'],                              // 170 McCombs / 401 Ralph St
     'custom_1772670316123': ['House of Flowers', 'House of Flowers (Manufacturing)'], // 1042 State Line, same company
     // Ganjika Gardens reported until May 2026; District 2 from Jun 2026. Same shop (David).
     'ch7': ['District 2', 'Ganjika Gardens'],                        // 1245 Riley Way
@@ -97,7 +99,7 @@
     'an3': ['Milla Cero', 'Milla Cero (New License)'],               // 103 Miller St
     'an4': ['Kushology 101 (1600 E OHara Rd)'],
     'an5': ['Calidad Cannabis'],                                     // 138 Anthony Dr
-    'an6': ['Couth'],                                                // 132 Anthony Dr
+    'an6': ['Couth'],                                                // 132 Anthony Dr, Flower Boy Dispensary
   };
 
   // State sales names with no directory listing, and why. Kept so a new
