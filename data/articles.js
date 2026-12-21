@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'can-you-bring-weed-back-to-texas-from-new-mexico',
+    title: 'Can You Bring Weed Back to Texas From New Mexico?',
+    category: 'texas',
+    date: '2026-12-21',
+    readMin: 4,
+    excerpt: 'No. Buying in New Mexico is legal at 21, but bringing it into Texas is not. Texas penalties, federal law, checkpoints near El Paso and how to keep a trip legal.',
+  },
+  {
     slug: 'new-years-eve-dispensary-hours-near-el-paso',
     title: 'New Year’s Eve Dispensary Hours Near El Paso: What We Know So Far',
     category: 'border',
