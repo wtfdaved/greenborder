@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'cannabis-near-el-paso-2026-in-review',
+    title: '2026 in Review: Cannabis Near El Paso',
+    category: 'sales',
+    date: '2026-12-22',
+    readMin: 6,
+    excerpt: 'Border sales rose 9% through August, six shops closed and three were renamed, and the federal hemp ban and rescheduling news set up 2027.',
+  },
+  {
     slug: 'border-weekly-2026-12-22',
     title: 'Border Cannabis Weekly: DEA Objections Due Jan. 7, Texas Keeps Its Hemp Rules, Two More Shops Closed',
     category: 'weekly',
