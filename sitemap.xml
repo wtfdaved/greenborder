@@ -430,7 +430,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/education/es/leyes-de-cannabis-frontera-nuevo-mexico-vs-texas.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -622,7 +622,13 @@
   </url>
   <url>
     <loc>https://greenborder.org/articles/can-you-bring-weed-back-to-texas-from-new-mexico.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/articles/closest-dispensaries-to-el-paso.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>

@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'closest-dispensaries-to-el-paso',
+    title: 'The Closest Dispensaries to El Paso',
+    category: 'border',
+    date: '2026-12-22',
+    readMin: 3,
+    excerpt: 'The closest legal dispensaries to El Paso are in Sunland Park, under 5 miles from downtown and UTEP. The nearest shops from four El Paso starting points, and the nearest in each town.',
+  },
+  {
     slug: 'can-you-bring-weed-back-to-texas-from-new-mexico',
     title: 'Can You Bring Weed Back to Texas From New Mexico?',
     category: 'texas',
