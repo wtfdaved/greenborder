@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'border-weekly-2026-12-22',
+    title: 'Border Cannabis Weekly: DEA Objections Due Jan. 7, Texas Keeps Its Hemp Rules, Two More Shops Closed',
+    category: 'weekly',
+    date: '2026-12-22',
+    readMin: 5,
+    excerpt: 'What changed this week for El Paso shoppers: the next steps on DEA rescheduling, Texas hemp rules, no new sales month yet, and two more closed shops.',
+  },
+  {
     slug: 'closest-dispensaries-to-el-paso',
     title: 'The Closest Dispensaries to El Paso',
     category: 'border',
