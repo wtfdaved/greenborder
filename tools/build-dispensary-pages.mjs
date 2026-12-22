@@ -531,7 +531,7 @@ const dispensaryPage = (d, siblings) => {
       <p>${city.blurb}</p>
       <div class="warning-box">
         <h4>Before you drive over</h4>
-        <p>Bring a valid government photo ID — a Texas license is fine, and you must be 21 or older. Cannabis bought in New Mexico has to stay in New Mexico: carrying it back across the state line into Texas is still a criminal offense, and driving under the influence is illegal in both states. Most border shops take cash or debit; card acceptance varies.</p>
+        <p>Bring a valid government photo ID — a Texas license is fine, and you must be 21 or older. New Mexico lets adults buy up to 2 ounces of flower, 16 grams of concentrate and 800 milligrams of edibles at a time (<a href="/how-much-can-i-buy.html">work out your total</a>). Cannabis bought in New Mexico has to stay in New Mexico: <a href="/articles/can-you-bring-weed-back-to-texas-from-new-mexico.html">carrying it back across the state line into Texas</a> is still a criminal offense, and driving under the influence is illegal in both states. Most border shops take cash or debit; card acceptance varies.</p>
       </div>
 
       <h2 id="faq">${esc(d.name)} — Frequently Asked Questions</h2>
@@ -566,6 +566,8 @@ const dispensaryPage = (d, siblings) => {
         <li><a href="/el-paso-cannabis.html">Cannabis near El Paso: the complete border guide</a></li>
         <li><a href="/${OUT_DIR}/">Every dispensary near El Paso, town by town</a></li>
         <li><a href="/education/new-mexico-vs-texas-cannabis-laws-border-guide.html">New Mexico vs Texas cannabis laws</a></li>
+        <li><a href="/articles/can-you-bring-weed-back-to-texas-from-new-mexico.html">Can you bring weed back to Texas from New Mexico?</a></li>
+        <li><a href="/how-much-can-i-buy.html">How much can I buy? The New Mexico purchase limit calculator</a></li>
         <li><a href="/education/first-dispensary-visit-checklist-what-to-expect.html">Your first dispensary visit: what to expect</a></li>
       </ul>
     </div>
