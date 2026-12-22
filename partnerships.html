@@ -201,7 +201,8 @@ body {
 @media (max-width: 768px) {
   body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
-  </style>
+  .sample-flag { display: inline-block; margin-left: 6px; vertical-align: 3px; padding: 2px 8px; border-radius: 999px; font: 700 10px/1.4 var(--gb-font-body); letter-spacing: 0.06em; text-transform: uppercase; background: var(--gb-cream-300); color: var(--gb-cream-900, #FFE2DA); }
+</style>
 
   <!-- Liquid Glass design system (must load after the inline styles above) -->
   <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
@@ -425,6 +426,22 @@ body {
       </ul>
       <a href="#contact" class="form-submit inline-block text-center no-underline">Become a Sponsor</a>
     </div>
+  </div>
+
+  <div class="max-w-2xl mx-auto mt-10" aria-labelledby="sample-title">
+    <h3 id="sample-title" class="text-lg font-bold text-white text-center mb-2" style="font-family:var(--gb-font-display);">What a sponsored listing looks like</h3>
+    <p class="text-gray-400 text-center text-sm mb-5">An example with a made-up shop. Sponsored shops show this way in the directory, on the map and on their town&rsquo;s page.</p>
+    <div class="lg-glass rounded-2xl p-5 md:p-6" style="border: 2px solid var(--gb-cream-600);">
+      <div class="flex items-start gap-4">
+        <span class="text-3xl leading-none" aria-hidden="true">🌵</span>
+        <div class="flex-1 min-w-0">
+          <p class="m-0 text-white font-bold text-lg">Your Shop Name <span class="sample-flag">Sponsor</span></p>
+          <p class="m-0 mt-1 text-sm text-gray-400">Sunland Park, NM &middot; Open today &middot; Listed first in your town</p>
+          <p class="m-0 mt-3 text-sm text-gray-300">Your logo and link, a Featured badge, a top spot on your listing, a highlighted pin listed first on the map, and your deals shown first on the deals page.</p>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-xs text-gray-500 mt-3">Example only. &ldquo;Your Shop Name&rdquo; is not a real dispensary.</p>
   </div>
 
   <p class="text-center text-gray-400 mt-8">
