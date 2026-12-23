@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'new-mexico-cannabis-2027-what-changes-january-1',
+    title: 'New Mexico Cannabis in 2027: What Changes Jan. 1',
+    category: 'border',
+    date: '2026-12-23',
+    readMin: 3,
+    excerpt: 'Almost nothing changes at New Mexico dispensaries on Jan. 1. The 14% tax, the purchase limits and the packaging rules stay the same until at least July.',
+  },
+  {
     slug: 'cannabis-near-el-paso-2026-in-review',
     title: '2026 in Review: Cannabis Near El Paso',
     category: 'sales',
