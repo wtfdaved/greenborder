@@ -1267,6 +1267,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
       <button class="gb-chip shrink-0 tag-pill bg-white/5 text-gray-400 border border-white/10 hover:bg-emerald-500/15 hover:text-emerald-400 hover:border-emerald-500/30 transition-all cursor-pointer" aria-pressed="false" data-chip="lounge">🛋️ Lounge</button>
       <button class="gb-chip shrink-0 tag-pill bg-white/5 text-gray-400 border border-white/10 hover:bg-emerald-500/15 hover:text-emerald-400 hover:border-emerald-500/30 transition-all cursor-pointer" aria-pressed="false" data-chip="drive-thru">🚗 Drive-Thru</button>
       <button class="gb-chip shrink-0 tag-pill bg-white/5 text-gray-400 border border-white/10 hover:bg-emerald-500/15 hover:text-emerald-400 hover:border-emerald-500/30 transition-all cursor-pointer" aria-pressed="false" data-chip="open24">🌙 24 Hrs</button>
+      <button class="gb-chip shrink-0 tag-pill bg-white/5 text-gray-400 border border-white/10 hover:bg-emerald-500/15 hover:text-emerald-400 hover:border-emerald-500/30 transition-all cursor-pointer" aria-pressed="false" data-chip="opennow" title="Only shops that list their hours, in New Mexico time">🕐 Open Now</button>
       <button class="gb-chip shrink-0 tag-pill bg-white/5 text-gray-400 border border-white/10 hover:bg-emerald-500/15 hover:text-emerald-400 hover:border-emerald-500/30 transition-all cursor-pointer" aria-pressed="false" data-chip="medical">🏥 Medical</button>
       <button class="gb-chip shrink-0 tag-pill bg-white/5 text-gray-400 border border-white/10 hover:bg-emerald-500/15 hover:text-emerald-400 hover:border-emerald-500/30 transition-all cursor-pointer" aria-pressed="false" data-chip="boutique">💎 Boutique</button>
       <button class="gb-chip shrink-0 tag-pill bg-white/5 text-gray-400 border border-white/10 hover:bg-emerald-500/15 hover:text-emerald-400 hover:border-emerald-500/30 transition-all cursor-pointer" aria-pressed="false" data-chip="budget">🔥 Best Deals</button>
@@ -1436,6 +1437,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 <script src="/data/shop-sales-links.js?v=c8416c2a"></script>
 <script src="/data/shop-locations.js"></script>
 <script src="/data/sponsors.js"></script>
+<script src="/js/open-now.js?v=9653ab0c"></script>
 <script>
 (function(){
 
@@ -1524,6 +1526,9 @@ const DATA = RAW_DATA.filter(d => !d.excluded).map(d => {
     hasAdultUse: !!d.hasAdultUse,
     hasMedical: !!d.hasMedical,
     hasConsumption: !!d.hasConsumption,
+    // Hours copied from the shop's own site; the Open Now chip reads them
+    // through js/open-now.js. Shops without them never count as open.
+    hours: d.hours || null,
     closed: !!d.closed
   };
 });
@@ -1783,6 +1788,9 @@ function render() {
       if (!hay.includes(searchVal.toLowerCase())) return false;
     }
     if (cityVal !== 'All' && d.city !== cityVal) return false;
+    if (cat === 'opennow') {
+      return !d.closed && !!window.OpenNow && window.OpenNow.isOpen(d.hours);
+    }
     if (cat) {
       if (d.category !== cat && !d.extra.includes(cat)) return false;
     }
@@ -1792,7 +1800,9 @@ function render() {
   const filtered = DATA.filter(match);
   const total = filtered.length;
 
-  countEl.textContent = filterActive
+  countEl.textContent = chipVal === 'opennow'
+    ? `${total} open now · Only shops that list their hours (New Mexico time). Holiday hours can differ.`
+    : filterActive
     ? `${total} dispensar${total !== 1 ? 'ies' : 'y'} found`
     : `Showing all ${total} dispensaries`;
   resetBtn.classList.toggle('hidden', !filterActive);
