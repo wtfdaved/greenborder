@@ -424,7 +424,7 @@ body {
         <li>✓ Your deals and news shared with our readers</li>
         <li>✓ Month to month, no contract</li>
       </ul>
-      <a href="#contact" class="form-submit inline-block text-center no-underline">Become a Sponsor</a>
+      <a href="#contact" class="form-submit inline-block text-center no-underline" data-sponsor-pay-anchor>Become a Sponsor</a>
     </div>
   </div>
 
@@ -448,6 +448,29 @@ body {
     Just want to update your shop's info or share a deal? Claiming your listing is free. <a href="/partner.html#claim-form" class="text-emerald-400">Claim your listing →</a>
   </p>
 </section>
+
+<!-- Online pay button. Shown only when data/sponsor-pay.js holds an
+     https payment link; with it empty, nothing is added to the page. -->
+<script src="/data/sponsor-pay.js?v=ebbc5c03"></script>
+<script>
+  (function () {
+    var url = String(window.TGB_SPONSOR_PAY_URL || '').trim();
+    if (!/^https:\/\/[^\s"'<>]+$/i.test(url)) return;
+    var anchor = document.querySelector('[data-sponsor-pay-anchor]');
+    if (!anchor) return;
+    var pay = document.createElement('a');
+    pay.href = url;
+    pay.target = '_blank';
+    pay.rel = 'noopener';
+    pay.className = 'form-submit inline-block text-center no-underline mt-3';
+    pay.textContent = 'Pay $49 a month online';
+    var note = document.createElement('p');
+    note.className = 'text-gray-400 text-sm text-center mt-2 mb-0';
+    note.textContent = 'Secure checkout on the payment page. Then send us your details below so we can set up your spots.';
+    anchor.insertAdjacentElement('afterend', note);
+    anchor.insertAdjacentElement('afterend', pay);
+  })();
+</script>
 
 <!-- ╔══════════════════════════════════════════════╗ -->
 <!-- ║            CONTACT FORM SECTION              ║ -->

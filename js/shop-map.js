@@ -3,7 +3,8 @@
 
    Reads window.DISPENSARIES (data/dispensaries.js), window.SHOP_LOCATIONS
    and window.MAP_START_POINTS (data/shop-locations.js) and
-   window.TGB_SPONSORS (data/sponsors.js). Distances are straight-line
+   window.TGB_SPONSORS (data/sponsors.js), and window.OpenNow
+   (js/open-now.js) for the Open now filter. Distances are straight-line
    miles from the chosen start point, and the page says so: the road
    distance is always longer.
 
@@ -47,6 +48,7 @@
         yourLocation: 'tu ubicación',
         notShared: (l) => 'No se compartió la ubicación, así que las distancias son desde ' + l + '.',
         theStart: 'el punto de partida',
+        openNote: 'Abierto ahora: solo tiendas que publican su horario (hora de Nuevo México). En días festivos puede cambiar.',
       }
     : {
         myLocation: 'My location',
@@ -74,6 +76,7 @@
         yourLocation: 'your location',
         notShared: (l) => 'Location wasn’t shared, so distances are from ' + l + '.',
         theStart: 'the start point',
+        openNote: 'Open now: only shops that list their hours (New Mexico time). Holiday hours can differ.',
       };
   const labelOf = (s) => (ES && s.labelEs) || s.label;
 
@@ -116,6 +119,9 @@
     medical: (d) => !!d.hasMedical,
     drive: (d) => hasTag(d, 'drive-thru'),
     late: (d) => hasTag(d, '24 hours'),
+    // Shops without hours from their own website are left out, and the
+    // count line says so.
+    open: (d) => !d.closed && !!window.OpenNow && window.OpenNow.isOpen(d.hours),
   };
 
   // Haversine, in miles.
@@ -207,6 +213,10 @@
       rows.length === 0
         ? T.none
         : T.count(rows.length) + (state.start ? T.from(labelOf(state.start)) : '');
+    if (state.filters.has('open')) {
+      const t = countEl.textContent;
+      countEl.textContent = t + (/[.!?]$/.test(t) ? ' ' : '. ') + T.openNote;
+    }
 
     const shown = state.showAll ? pinned : pinned.slice(0, FIRST);
     listEl.innerHTML = shown
