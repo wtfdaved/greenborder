@@ -510,7 +510,8 @@ const dispensaryPage = (d, siblings) => {
           <tr><td><strong>Medical</strong></td><td>${d.hasMedical ? 'Yes' : 'No'}</td></tr>
           <tr><td><strong>Consumption lounge</strong></td><td>${d.hasConsumption ? 'Yes' : 'No'}</td></tr>
           ${d.rating ? `<tr><td><strong>Google rating</strong></td><td>${stars(d)} ★ from ${d.reviewCount.toLocaleString()} reviews (checked ${ratingDate(d)})</td></tr>` : ''}
-          ${d.website ? `<tr><td><strong>Website</strong></td><td><a href="${esc(d.website)}" target="_blank" rel="noopener nofollow">Visit ${esc(d.name)} →</a></td></tr>` : ''}
+          ${d.website ? `<tr><td><strong>Website</strong></td><td><a href="${esc(d.website)}" target="_blank" rel="noopener nofollow">Visit ${esc(d.name)} →</a></td></tr>` : ''}${d.menu && !d.closed ? `
+          <tr><td><strong>Menu</strong></td><td><a href="${esc(d.menu)}" target="_blank" rel="noopener nofollow">See today's menu →</a><br /><small>The menu the shop's own website links to.</small></td></tr>` : ''}
           ${ShopSales.hasSales(d.id) ? `<tr><td><strong>Monthly sales</strong></td><td><a href="${esc(ShopSales.salesUrl(d.id))}">Month-by-month sales reported to New Mexico →</a></td></tr>` : ''}
         </tbody>
       </table>
@@ -927,7 +928,7 @@ const townPage = (cityName, list) => {
           ${ordered
             .map(
               (d) => `<tr>
-            <td><a href="${urlFor(d)}">${esc(d.name)}</a>${SPONSORS.has(d.id) ? ' (Sponsor)' : ''}</td>
+            <td><a href="${urlFor(d)}">${esc(d.name)}</a>${SPONSORS.has(d.id) ? ' (Sponsor)' : ''}${d.menu ? `<br /><small><a href="${esc(d.menu)}" target="_blank" rel="noopener nofollow">See today's menu →</a></small>` : ''}</td>
             <td>${esc(d.address)}</td>
             <td>${d.phone ? `<a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a>` : '—'}</td>
             <td>${d.hours ? hoursGroups(d.hours).map(esc).join('<br />') : 'Not listed'}</td>
@@ -1832,7 +1833,7 @@ const townPageEs = (cityName, list) => {
           ${ordered
             .map(
               (d) => `<tr>
-            <td><a href="${urlFor(d)}">${esc(d.name)}</a>${SPONSORS.has(d.id) ? ' (Patrocinador)' : ''}<br /><small>${esc(offeringsEs(d))}</small></td>
+            <td><a href="${urlFor(d)}">${esc(d.name)}</a>${SPONSORS.has(d.id) ? ' (Patrocinador)' : ''}<br /><small>${esc(offeringsEs(d))}${d.menu ? ` · <a href="${esc(d.menu)}" target="_blank" rel="noopener nofollow">Ver el menú →</a>` : ''}</small></td>
             <td>${esc(d.address)}</td>
             <td>${d.phone ? `<a href="tel:+1${phoneDigits(d.phone)}">${esc(d.phone)}</a>` : '—'}</td>
             <td>${d.hours ? hoursGroupsEs(d.hours).map(esc).join('<br />') : 'No publicado'}</td>

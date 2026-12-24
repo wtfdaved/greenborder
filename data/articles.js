@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'top-selling-dispensaries-near-el-paso-october-2026',
+    title: 'The Top-Selling Dispensaries Near El Paso in October 2026',
+    category: 'sales',
+    date: '2026-12-23',
+    readMin: 4,
+    excerpt: 'Fields of Dreams sold the most cannabis of any shop near El Paso in October 2026. The top 10 shops, the leader in each border town, and the year so far.',
+  },
+  {
     slug: 'new-mexico-cannabis-2027-what-changes-january-1',
     title: 'New Mexico Cannabis in 2027: What Changes Jan. 1',
     category: 'border',
