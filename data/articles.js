@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'new-mexico-cannabis-tax-2027-what-you-pay',
+    title: 'New Mexico Cannabis Taxes in 2027: What You Pay at the Counter',
+    category: 'border',
+    date: '2026-12-24',
+    readMin: 4,
+    excerpt: 'A $50 purchase costs about $60 to $61 with tax near El Paso. The 14% excise tax plus each border town\u2019s gross receipts tax, and what changes July 1.',
+  },
+  {
     slug: 'top-selling-dispensaries-near-el-paso-october-2026',
     title: 'The Top-Selling Dispensaries Near El Paso in October 2026',
     category: 'sales',
