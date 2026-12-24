@@ -382,7 +382,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensary-map.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -532,7 +532,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/es/mapa-de-dispensarios.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -604,7 +604,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/partnerships.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -664,6 +664,12 @@
   </url>
   <url>
     <loc>https://greenborder.org/articles/new-mexico-cannabis-2027-what-changes-january-1.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/articles/new-mexico-cannabis-tax-2027-what-you-pay.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
