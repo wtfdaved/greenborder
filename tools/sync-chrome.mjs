@@ -56,6 +56,10 @@ const STRINGS = {
     L_AGE:
       'Content on this site is intended for audiences 21+ only. Cannabis products in New Mexico are for use only by adults 21 years of age and older. Keep out of reach of children. It is illegal to drive a motor vehicle while under the influence of cannabis. Crossing state lines with cannabis products is a violation of federal law.',
     L_TAGLINE: 'Powered by the 915 | Made with ❤ in El Paso, Texas',
+    L_LEGAL_NAV: 'Legal',
+    L_PRIVACY: 'Privacy Policy',
+    L_TERMS: 'Terms of Use',
+    L_COOKIES: 'Cookie choices',
   },
   es: {
     L_PRIMARY_NAV: 'Principal',
@@ -88,6 +92,10 @@ const STRINGS = {
     L_AGE:
       'El contenido de este sitio está destinado únicamente a mayores de 21 años. Los productos de cannabis en Nuevo México son para uso exclusivo de adultos de 21 años o más. Manténgase fuera del alcance de los niños. Es ilegal conducir un vehículo bajo la influencia del cannabis. Cruzar las fronteras estatales con productos de cannabis es una violación de la ley federal.',
     L_TAGLINE: 'Impulsado por el 915 | Hecho con ❤ en El Paso, Texas',
+    L_LEGAL_NAV: 'Legal',
+    L_PRIVACY: 'Política de privacidad',
+    L_TERMS: 'Términos de uso',
+    L_COOKIES: 'Opciones de cookies',
   },
 };
 

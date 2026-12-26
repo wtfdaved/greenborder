@@ -2090,3 +2090,74 @@ select option { background: var(--gb-night-700); color: var(--gb-ink-900); }
 .hover\:bg-emerald-600:hover, .hover\:bg-emerald-500:hover { background-color: var(--gb-green-700) !important; }
 .bg-emerald-600.text-white, .bg-emerald-600 .text-white { color: var(--gb-night-900) !important; }
 .article-meta a { color: var(--gb-green-700); }
+
+/* ── Legal links + cookie choices ───────────────────────────────────
+   The footer's Privacy / Terms / Cookie choices row, and the cookie
+   banner js/liquid-glass.js shows to visitors in Europe (and to anyone
+   who presses "Cookie choices"). Tokens only. */
+.tgb-legal-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 14px 0 4px;
+}
+.tgb-legal-link {
+  color: var(--lg-ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  min-height: 24px;
+  cursor: pointer;
+}
+.tgb-legal-link:hover { color: var(--lg-emerald-deep); }
+.tgb-cookie-banner {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 9000;
+  width: min(560px, calc(100% - 24px));
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--lg-glass-bg-strong);
+  backdrop-filter: var(--lg-blur-strong);
+  -webkit-backdrop-filter: var(--lg-blur-strong);
+  border: var(--lg-border);
+  box-shadow: var(--lg-specular), 0 10px 36px rgba(3, 4, 20, 0.45);
+  color: var(--lg-ink);
+}
+.tgb-cookie-banner[hidden] { display: none; }
+.tgb-cookie-banner h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--lg-ink);
+}
+.tgb-cookie-banner p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  color: var(--lg-ink-2);
+}
+.tgb-cookie-banner a { color: var(--lg-emerald-deep); text-decoration: underline; }
+.tgb-cookie-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tgb-cookie-actions button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--lg-emerald-deep);
+}
+.tgb-cookie-accept { background: var(--lg-emerald-deep); color: var(--gb-night-900, #0f1130); }
+.tgb-cookie-decline { background: transparent; color: var(--lg-ink); }
+@media (max-width: 768px) {
+  .tgb-cookie-banner { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}

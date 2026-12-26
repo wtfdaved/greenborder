@@ -7,6 +7,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"], wait_for_update: 500 });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    try { var c = localStorage.getItem('tgb-consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-8FZG0L2880');
   </script>
@@ -224,8 +227,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tailwind-brand.js?v=867b604d"></script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8626644983261966" crossorigin="anonymous"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -258,7 +259,7 @@ body {
 
 .section-title{ font-size: clamp(1.95rem, 1.35rem + 2.4vw, 2.8rem); }
 
-/* Section rhythm is .section-band, in /css/liquid-glass.css?v=118a04ce, so every
+/* Section rhythm is .section-band, in /css/liquid-glass.css?v=4e3b3dca, so every
    page gets the same chapter spacing and the same hairline. */
 
 @supports (min-height: 100svh) {
@@ -350,7 +351,7 @@ section.hero-gradient {
       transform: translateY(-2px);
     }
 
-/* Scroll reveal (.reveal) is owned by /css/liquid-glass.css?v=118a04ce. */
+/* Scroll reveal (.reveal) is owned by /css/liquid-glass.css?v=4e3b3dca. */
 
 /* ── "New data published" badges ──
        Both are driven by dataRelease in sales-data-2026.js, so they age
@@ -648,7 +649,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
 
 /* ── Mobile Bottom Nav & Back-to-Top ──
        Markup is injected and styled by the shared Liquid Glass system
-       (/js/liquid-glass.js?v=a73bc740 + /css/liquid-glass.css?v=118a04ce) so every page gets
+       (/js/liquid-glass.js?v=801bdf5e + /css/liquid-glass.css?v=4e3b3dca) so every page gets
        the identical chrome. Only page-layout tweaks remain here. */
 
 /* ── Dispensary Directory ── */
@@ -911,12 +912,12 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
   </style>
 
   <!-- Liquid Glass design system (must load after the inline styles above) -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
-  <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=4e3b3dca" />
+  <script src="/js/liquid-glass.js?v=801bdf5e" defer></script>
 
   <!-- Premium "Editorial Glass" components (eyebrow, stat-display, btn-glass,
        skip-link, hero-trust, display typography) live in the shared
-       /css/liquid-glass.css?v=118a04ce so every page stays consistent. -->
+       /css/liquid-glass.css?v=4e3b3dca so every page stays consistent. -->
 </head>
 
 <body>
@@ -953,6 +954,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
   </div>
 </header>
 <!-- END:header -->
+<main>
 
 <!-- ╔══════════════════════════════════════════════╗ -->
 <!-- ║               AGE GATE                       ║ -->
@@ -2161,21 +2163,21 @@ function openDetail(id) {
       ${d.description ? `<p class="text-gray-300 leading-relaxed">${escapeHtml(d.description)}</p>` : ''}
 
       ${offerings.length ? `<div class="space-y-2">
-        <h4 class="font-semibold text-emerald-400">Products &amp; Services</h4>
+        <h3 class="font-semibold text-emerald-400">Products &amp; Services</h3>
         <div class="flex flex-wrap gap-2">
           ${offerings.map(o => `<span class="tag-pill bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">✓ ${escapeHtml(o)}</span>`).join('')}
         </div>
       </div>` : ''}
 
       ${d.allTags && d.allTags.length ? `<div class="space-y-2">
-        <h4 class="font-semibold text-emerald-400">What it's known for</h4>
+        <h3 class="font-semibold text-emerald-400">What it's known for</h3>
         <div class="flex flex-wrap gap-2">
           ${d.allTags.map(t => `<span class="tag-pill bg-white/5 text-gray-400 border border-white/10">${escapeHtml(t)}</span>`).join('')}
         </div>
       </div>` : ''}
 
       <div class="space-y-2">
-        <h4 class="font-semibold text-emerald-400">Contact</h4>
+        <h3 class="font-semibold text-emerald-400">Contact</h3>
         <div class="flex flex-wrap gap-2">
           <a href="${escapeHtml(mapUrl(d))}" target="_blank" rel="noopener noreferrer" class="card-action">📍 Directions</a>
           ${site ? `<a href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer" class="card-action">🌐 Website</a>` : ''}
@@ -2184,7 +2186,7 @@ function openDetail(id) {
       </div>
 
       ${window.ShopSales && ShopSales.hasSales(d.id) ? `<div class="space-y-2">
-        <h4 class="font-semibold text-emerald-400">State sales</h4>
+        <h3 class="font-semibold text-emerald-400">State sales</h3>
         <div class="flex flex-wrap gap-2">
           <a href="${escapeHtml(ShopSales.salesUrl(d.id))}" class="card-action">📈 Monthly sales since 2025</a>
         </div>
@@ -2742,6 +2744,8 @@ render();
 </section>
 
 
+</main>
+
 <!-- ╔══════════════════════════════════════════════╗ -->
 <!-- ║                   FOOTER                     ║ -->
 <!-- ╚══════════════════════════════════════════════╝ -->
@@ -2763,7 +2767,7 @@ render();
     </div>
 
     <div class="tgb-footer-cta">
-      <h3 class="tgb-cta-title">Join the Cannabis Club</h3>
+      <h2 class="tgb-cta-title">Join the Cannabis Club</h2>
       <p class="tgb-cta-text">Get the inside scoop on new strains, dispensary openings, and members-only discounts near the border.</p>
       <a href="/news.html" class="tgb-sub-btn">Read the Latest</a>
     </div>
@@ -2794,6 +2798,11 @@ render();
     <div class="tgb-legal-block">
       <p class="tgb-disclaimer-text"><strong>FDA DISCLAIMER:</strong> The statements made regarding these products have not been evaluated by the Food and Drug Administration. The efficacy of these products has not been confirmed by FDA-approved research. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
       <p class="tgb-disclaimer-text"><strong>AGE WARNING:</strong> Content on this site is intended for audiences 21+ only. Cannabis products in New Mexico are for use only by adults 21 years of age and older. Keep out of reach of children. It is illegal to drive a motor vehicle while under the influence of cannabis. Crossing state lines with cannabis products is a violation of federal law.</p>
+      <nav class="tgb-legal-links" aria-label="Legal">
+        <a href="/privacy.html" class="tgb-legal-link">Privacy Policy</a>
+        <a href="/terms.html" class="tgb-legal-link">Terms of Use</a>
+        <button type="button" class="tgb-legal-link tgb-cookie-btn" data-cookie-choices>Cookie choices</button>
+      </nav>
       <div class="tgb-copyright">
         Powered by the 915 | Made with ❤ in El Paso, Texas
         <br />
@@ -3322,16 +3331,16 @@ render();
   }
 
   // ── Scroll-reveal ────────────────────────────────
-  // Owned by /js/liquid-glass.js?v=a73bc740: it observes with threshold 0 and a
+  // Owned by /js/liquid-glass.js?v=801bdf5e: it observes with threshold 0 and a
   // fail-safe, so a block can never be stranded at opacity 0.
 
 
-  // Header "scrolled" state is owned by /js/liquid-glass.js?v=a73bc740 — a second
+  // Header "scrolled" state is owned by /js/liquid-glass.js?v=801bdf5e — a second
   // listener here with a different threshold made the two fight and the
   // glass header flicker between 40px and 100px of scroll.
 </script>
 
-<!-- Dispensary detail modal. Skinned by /css/liquid-glass.css?v=118a04ce (#dispensary-modal),
+<!-- Dispensary detail modal. Skinned by /css/liquid-glass.css?v=4e3b3dca (#dispensary-modal),
      filled by the directory script above. -->
 <div id="dispensary-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
      role="dialog" aria-modal="true" aria-labelledby="dispensary-modal-title">
@@ -3345,7 +3354,7 @@ render();
 </div>
 
 <!-- Mobile bottom nav + back-to-top button are injected on every page by
-     the shared /js/liquid-glass.js?v=a73bc740 (styled in /css/liquid-glass.css?v=118a04ce). -->
+     the shared /js/liquid-glass.js?v=801bdf5e (styled in /css/liquid-glass.css?v=4e3b3dca). -->
 
 </body>
 </html>

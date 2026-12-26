@@ -324,8 +324,6 @@ ${alternates ? `  <link rel="alternate" hreflang="en" href="${ORIGIN}${alternate
   <!-- JSON-LD Structured Data -->
 ${structured.map((s) => `  <script type="application/ld+json">\n${jsonld(s)}\n  </script>`).join('\n\n')}
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8626644983261966" crossorigin="anonymous"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -531,7 +529,7 @@ const dispensaryPage = (d, siblings) => {
       <h2 id="getting-there">Getting There From El Paso</h2>
       <p>${city.blurb}</p>
       <div class="warning-box">
-        <h4>Before you drive over</h4>
+        <h3>Before you drive over</h3>
         <p>Bring a valid government photo ID — a Texas license is fine, and you must be 21 or older. New Mexico lets adults buy up to 2 ounces of flower, 16 grams of concentrate and 800 milligrams of edibles at a time (<a href="/how-much-can-i-buy.html">work out your total</a>). Cannabis bought in New Mexico has to stay in New Mexico: <a href="/articles/can-you-bring-weed-back-to-texas-from-new-mexico.html">carrying it back across the state line into Texas</a> is still a criminal offense, and driving under the influence is illegal in both states. Most border shops take cash or debit; card acceptance varies.</p>
       </div>
 
@@ -877,13 +875,13 @@ const townPage = (cityName, list) => {
       ${
         sponsors.length
           ? `<div class="method-box">
-        <h4>${esc(cityName)} sponsors</h4>
+        <h2>${esc(cityName)} sponsors</h2>
         <ul>
           ${sponsors.map(shopLine).join('\n          ')}
         </ul>
       </div>`
           : `<div class="method-box">
-        <h4>Run a shop in ${esc(cityName)}?</h4>
+        <h2>Run a shop in ${esc(cityName)}?</h2>
         <p>Updating your listing and sharing deals is free: <a href="/partner.html">claim your listing</a>. Sponsors are listed first on this page, on the map and on the deals page. <a href="/partnerships.html#packages">See the sponsor package →</a></p>
       </div>`
       }
@@ -962,7 +960,7 @@ const townPage = (cityName, list) => {
 
       <h2 id="getting-there">Before You Drive Over</h2>
       <div class="warning-box">
-        <h4>The rules that matter</h4>
+        <h3>The rules that matter</h3>
         <p>Bring a valid government photo ID; you must be 21 or older. New Mexico lets adults buy up to 2 ounces of flower, 16 grams of concentrate and 800 milligrams of edibles at a time (<a href="/how-much-can-i-buy.html">work out your total</a>). Cannabis bought here has to stay in New Mexico: carrying it back into Texas is still a crime, and driving high is illegal in both states.</p>
       </div>
 
@@ -1127,7 +1125,7 @@ const lateNightPage = () => {
       <p>There are no dispensaries in El Paso, so a late run means crossing into New Mexico. Every time on this page comes from the shop's own website, checked ${esc(checked)}. ${withHours.length} of the ${open.length} open shops near El Paso list their hours there; for the rest, call ahead. Holiday hours can differ.</p>
 
       <div class="method-box">
-        <h4>Run a shop that's open late?</h4>
+        <h2>Run a shop that's open late?</h2>
         <p>If your hours aren't here, <a href="/partner.html">send them through your free listing</a>. Sponsors are listed first on the map, the town pages and the deals page. <a href="/partnerships.html#packages">See the sponsor package →</a></p>
       </div>
 
@@ -1188,7 +1186,7 @@ const lateNightPage = () => {
 
       <h2 id="before-you-go">Before a Late Drive</h2>
       <div class="warning-box">
-        <h4>The rules still apply at midnight</h4>
+        <h3>The rules still apply at midnight</h3>
         <p>Bring a valid photo ID; you must be 21 or older. Cannabis bought in New Mexico can't go back into Texas, and it can't be used in public or in your car. A licensed <a href="/consumption-lounges.html">consumption lounge</a> is the legal place to use it on the spot, and driving high is illegal in both states.</p>
       </div>
 
@@ -1385,7 +1383,7 @@ const closestPage = () => {
       </table>
 
       <div class="warning-box">
-        <h4>Close doesn't mean you can bring it home</h4>
+        <h3>Close doesn't mean you can bring it home</h3>
         <p>Bring a valid photo ID; you must be 21 or older. Cannabis bought in New Mexico can't go back into Texas, and it can't be used in public or in your car. Read <a href="/education/new-mexico-vs-texas-cannabis-laws-border-guide.html">the border law guide</a> before your first trip.</p>
       </div>
 
@@ -1556,7 +1554,7 @@ const newPage = () => {
       </table>
 
       <div class="method-box">
-        <h4>Opening a shop?</h4>
+        <h2>Opening a shop?</h2>
         <p><a href="/partner.html">Claim your free listing</a> to add your hours, photos and deals before your first month of sales shows up here.</p>
       </div>
 
@@ -1787,13 +1785,13 @@ const townPageEs = (cityName, list) => {
       ${
         sponsors.length
           ? `<div class="method-box">
-        <h4>Patrocinadores en ${esc(cityName)}</h4>
+        <h2>Patrocinadores en ${esc(cityName)}</h2>
         <ul>
           ${sponsors.map(shopLine).join('\n          ')}
         </ul>
       </div>`
           : `<div class="method-box">
-        <h4>¿Tienes una tienda en ${esc(cityName)}?</h4>
+        <h2>¿Tienes una tienda en ${esc(cityName)}?</h2>
         <p>Actualizar tu ficha y compartir ofertas es gratis: <a href="/partner.html">reclama tu ficha</a>. Los patrocinadores aparecen primero en esta página, en el mapa y en la página de ofertas. <a href="/partnerships.html#packages">Ver el paquete de patrocinio →</a></p>
       </div>`
       }
@@ -1867,7 +1865,7 @@ const townPageEs = (cityName, list) => {
 
       <h2 id="antes-de-ir">Antes de cruzar</h2>
       <div class="warning-box">
-        <h4>Las reglas que importan</h4>
+        <h3>Las reglas que importan</h3>
         <p>Lleva una identificación oficial con foto; debes tener 21 años o más. Nuevo México permite comprar hasta 2 onzas de flor, 16 gramos de concentrado y 800 miligramos en comestibles a la vez (<a href="/es/cuanto-puedo-comprar.html">calcula tu compra</a>). Lo que compres se queda en Nuevo México: llevarlo a Texas sigue siendo delito, y manejar drogado es ilegal en ambos estados.</p>
       </div>
 
@@ -1975,7 +1973,7 @@ const lateNightPageEs = () => {
       <p>En El Paso no hay dispensarios, así que una vuelta de noche significa cruzar a Nuevo México. Cada horario de esta página viene del sitio web de la tienda, revisado el ${esc(checked)}. ${withHours.length} de las ${open.length} tiendas abiertas cerca de El Paso publican su horario ahí; para las demás, llama antes. En días festivos puede cambiar.</p>
 
       <div class="method-box">
-        <h4>¿Tu tienda abre hasta tarde?</h4>
+        <h2>¿Tu tienda abre hasta tarde?</h2>
         <p>Si tu horario no aparece aquí, <a href="/partner.html">mándalo desde tu ficha gratuita</a>. Los patrocinadores aparecen primero en el mapa, en las páginas de cada pueblo y en la página de ofertas. <a href="/partnerships.html#packages">Ver el paquete de patrocinio →</a></p>
       </div>
 
@@ -2012,7 +2010,7 @@ const lateNightPageEs = () => {
 
       <h2 id="antes-de-ir">Antes de manejar de noche</h2>
       <div class="warning-box">
-        <h4>Las reglas siguen igual a medianoche</h4>
+        <h3>Las reglas siguen igual a medianoche</h3>
         <p>Lleva una identificación oficial con foto; debes tener 21 años o más. El cannabis comprado en Nuevo México no puede regresar a Texas, ni usarse en público o en tu carro. Un <a href="/es/salones-de-consumo.html">salón de consumo</a> con licencia es el lugar legal para usarlo ahí mismo, y manejar drogado es ilegal en ambos estados.</p>
       </div>
 
@@ -2101,8 +2099,8 @@ const redirectPage = (d) => {
   <link rel="stylesheet" href="/css/brand.css?v=6c8dfc67" />
 </head>
 <body>
-  <p>${esc(d.formerly || 'This shop')} is now ${esc(d.name)}.<br />
-  <a href="${to}">Go to ${esc(d.name)} →</a></p>
+  <main><p>${esc(d.formerly || 'This shop')} is now ${esc(d.name)}.<br />
+  <a href="${to}">Go to ${esc(d.name)} →</a></p></main>
   <script>location.replace('${to}' + location.search + location.hash);</script>
 </body>
 </html>

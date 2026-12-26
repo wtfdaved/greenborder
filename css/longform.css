@@ -208,7 +208,21 @@ body {
 }
 .extract-box h4,
 .safety-box h4,
-.method-box h4 {
+.method-box h4,
+.article-content .extract-box h3,
+.article-content .safety-box h3,
+.article-content .method-box h3,
+.extract-box h3,
+.safety-box h3,
+.method-box h3,
+.article-content .extract-box h2,
+.article-content .safety-box h2,
+.article-content .method-box h2,
+.extract-box h2,
+.safety-box h2,
+.method-box h2 {
+  font-family: inherit;
+  margin-top: 0;
   color: var(--gb-green-700, #7EF0C0);
   font-weight: 700;
   margin-bottom: 10px;
@@ -247,7 +261,10 @@ body {
   margin: 30px 0;
   border-radius: 4px;
 }
-.warning-box h4 {
+.warning-box h4,
+.article-content .warning-box h3,
+.warning-box h3 {
+  margin-top: 0;
   color: #FF8A9A;
   font-weight: 700;
   margin-bottom: 10px;

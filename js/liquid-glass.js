@@ -331,6 +331,88 @@
     if (el) el.textContent = new Date().getFullYear();
   }
 
+  /* ── Cookie choices ────────────────────────────────────────────── */
+  // Google Analytics starts with cookies off for visitors in the EEA, the
+  // UK and Switzerland (Consent Mode defaults in the tracking block, see
+  // tools/sync-tracking.mjs). This banner asks those visitors once, and the
+  // footer's "Cookie choices" button reopens it for anyone. The answer is
+  // kept in localStorage under "tgb-consent" and sent to Google as a
+  // consent update. Timezone is only a hint for who to ask: Google itself
+  // decides by region who starts with cookies off, so a wrong guess here
+  // never turns cookies on without a yes.
+  function initCookieChoices() {
+    const KEY = 'tgb-consent';
+    const es = (document.documentElement.lang || '').toLowerCase().startsWith('es');
+    const T = es
+      ? {
+          title: 'Opciones de cookies',
+          text: 'Usamos Google Analytics para contar visitas. Solo guarda cookies si dices que sí. No hay anuncios en este sitio.',
+          more: 'Política de privacidad',
+          yes: 'Aceptar cookies de análisis',
+          no: 'Rechazar',
+          region: 'Opciones de cookies',
+        }
+      : {
+          title: 'Cookie choices',
+          text: 'We use Google Analytics to count visits. It only sets cookies if you say yes. There are no ads on this site.',
+          more: 'Privacy Policy',
+          yes: 'Accept analytics cookies',
+          no: 'Decline',
+          region: 'Cookie choices',
+        };
+
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+
+    function apply(choice) {
+      try { localStorage.setItem(KEY, choice); } catch (e) {}
+      if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: choice });
+    }
+
+    let banner = null;
+    let opener = null;
+    function close() {
+      if (!banner) return;
+      banner.hidden = true;
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+      opener = null;
+    }
+    function open(fromButton) {
+      if (!banner) {
+        banner = document.createElement('section');
+        banner.className = 'tgb-cookie-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', T.region);
+        banner.innerHTML =
+          '<h2>' + T.title + '</h2>' +
+          '<p>' + T.text + ' <a href="/privacy.html#cookies">' + T.more + '</a></p>' +
+          '<div class="tgb-cookie-actions">' +
+          '<button type="button" class="tgb-cookie-accept">' + T.yes + '</button>' +
+          '<button type="button" class="tgb-cookie-decline">' + T.no + '</button>' +
+          '</div>';
+        banner.querySelector('.tgb-cookie-accept').addEventListener('click', () => { apply('granted'); close(); });
+        banner.querySelector('.tgb-cookie-decline').addEventListener('click', () => { apply('denied'); close(); });
+        banner.addEventListener('keydown', (e) => { if (e.key === 'Escape' && opener) close(); });
+        document.body.appendChild(banner);
+      }
+      banner.hidden = false;
+      if (fromButton) {
+        opener = fromButton;
+        banner.querySelector('.tgb-cookie-accept').focus({ preventScroll: true });
+      }
+    }
+
+    document.querySelectorAll('[data-cookie-choices]').forEach((btn) =>
+      btn.addEventListener('click', () => open(btn))
+    );
+
+    if (saved === 'granted' || saved === 'denied') return;
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    const european = /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz);
+    if (european) open(null);
+  }
+
   /* ── Boot ──────────────────────────────────────────────────────── */
   function boot() {
     initReveals();
@@ -340,6 +422,7 @@
     initMobileChrome();
     initAgeGateFocus();
     initFooterYear();
+    initCookieChoices();
 
     // Static stat values opt in to count-up with a data attribute.
     document.querySelectorAll('[data-lg-count]').forEach(lgCountUp);
