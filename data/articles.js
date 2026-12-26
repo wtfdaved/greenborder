@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'sunland-park-vs-anthony-dispensaries',
+    title: 'Sunland Park vs. Anthony Dispensaries: Which Border Stop Fits Your Trip',
+    category: 'border',
+    date: '2026-12-26',
+    readMin: 4,
+    excerpt: 'Sunland Park is closer from every part of El Paso and has 26 open shops. Anthony has four and fits a trip north on I-10. Distances, hours, lounges and tax side by side.',
+  },
+  {
     slug: 'new-mexico-cannabis-tax-2027-what-you-pay',
     title: 'New Mexico Cannabis Taxes in 2027: What You Pay at the Counter',
     category: 'border',
