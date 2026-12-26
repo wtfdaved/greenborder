@@ -7,6 +7,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"], wait_for_update: 500 });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    try { var c = localStorage.getItem('tgb-consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-8FZG0L2880');
   </script>
@@ -154,8 +157,6 @@
   }
   </script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8626644983261966" crossorigin="anonymous"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -166,9 +167,9 @@
        canvas and the shared header/footer chrome; longform.css is the
        reading experience these pages share. This page used to carry its
        own ~600-line copy of that last one, inline and dark. -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
-  <link rel="stylesheet" href="/css/longform.css?v=0fb276e9" />
-  <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=4e3b3dca" />
+  <link rel="stylesheet" href="/css/longform.css?v=5a12674f" />
+  <script src="/js/liquid-glass.js?v=801bdf5e" defer></script>
 </head>
 
 <body>
@@ -256,7 +257,7 @@
       <p>Walking into a modern dispensary can feel like stepping into a sci-fi apothecary. Gone are the days when 'smoking' just meant rolling a joint. Today, the way you consume cannabis is highly customizable and largely dictated by your lifestyle, living situation, and personal tolerance. Whether you're a purist who loves the ritual, a busy professional seeking discretion, or a veteran consumer needing maximum potency, there is a perfect method for you. Let's break down the big three: Flower, Vapes, and Dabs.</p>
 
       <div class="method-box">
-        <h4>1. Flower: The Ritual & The Full Spectrum</h4>
+        <h3>1. Flower: The Ritual & The Full Spectrum</h3>
         <p>Smoking traditional cannabis flower (buds) is the oldest and most widely used method for a reason. It offers the complete 'entourage effect'—a synergy of all the plant's natural cannabinoids and terpenes working together.</p>
         <ul>
           <li><strong>The Vibe:</strong> Earthy, traditional, and communal.</li>
@@ -266,7 +267,7 @@
       </div>
 
       <div class="method-box">
-        <h4>2. Vape Cartridges: Discretion & Convenience</h4>
+        <h3>2. Vape Cartridges: Discretion & Convenience</h3>
         <p>Vaporizers heat cannabis oil just below the point of combustion, turning the active compounds into a smooth vapor rather than harsh smoke.</p>
         <ul>
           <li><strong>The Vibe:</strong> Sleek, modern, and practically invisible.</li>
@@ -276,7 +277,7 @@
       </div>
 
       <div class="method-box">
-        <h4>3. Concentrates (Dabs): Pure Potency & Precision</h4>
+        <h3>3. Concentrates (Dabs): Pure Potency & Precision</h3>
         <p>Concentrates (like wax, shatter, and rosin) are exactly what they sound like: cannabis products stripped of plant material, leaving behind pure cannabinoids and terpenes. Consuming them usually requires a 'dab rig' or a specialized electronic vaporizer.</p>
         <ul>
           <li><strong>The Vibe:</strong> Clinical, high-tech, and intensely powerful.</li>
@@ -413,7 +414,7 @@
     </div>
 
     <div class="tgb-footer-cta">
-      <h3 class="tgb-cta-title">Join the Cannabis Club</h3>
+      <h2 class="tgb-cta-title">Join the Cannabis Club</h2>
       <p class="tgb-cta-text">Get the inside scoop on new strains, dispensary openings, and members-only discounts near the border.</p>
       <a href="/news.html" class="tgb-sub-btn">Read the Latest</a>
     </div>
@@ -444,6 +445,11 @@
     <div class="tgb-legal-block">
       <p class="tgb-disclaimer-text"><strong>FDA DISCLAIMER:</strong> The statements made regarding these products have not been evaluated by the Food and Drug Administration. The efficacy of these products has not been confirmed by FDA-approved research. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
       <p class="tgb-disclaimer-text"><strong>AGE WARNING:</strong> Content on this site is intended for audiences 21+ only. Cannabis products in New Mexico are for use only by adults 21 years of age and older. Keep out of reach of children. It is illegal to drive a motor vehicle while under the influence of cannabis. Crossing state lines with cannabis products is a violation of federal law.</p>
+      <nav class="tgb-legal-links" aria-label="Legal">
+        <a href="/privacy.html" class="tgb-legal-link">Privacy Policy</a>
+        <a href="/terms.html" class="tgb-legal-link">Terms of Use</a>
+        <button type="button" class="tgb-legal-link tgb-cookie-btn" data-cookie-choices>Cookie choices</button>
+      </nav>
       <div class="tgb-copyright">
         Powered by the 915 | Made with ❤ in El Paso, Texas
         <br />

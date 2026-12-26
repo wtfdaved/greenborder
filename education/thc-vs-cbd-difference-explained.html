@@ -7,6 +7,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"], wait_for_update: 500 });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    try { var c = localStorage.getItem('tgb-consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-8FZG0L2880');
   </script>
@@ -154,8 +157,6 @@
 }
   </script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8626644983261966" crossorigin="anonymous"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -166,9 +167,9 @@
        canvas and the shared header/footer chrome; longform.css is the
        reading experience these pages share. This page used to carry its
        own ~600-line copy of that last one, inline and dark. -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
-  <link rel="stylesheet" href="/css/longform.css?v=0fb276e9" />
-  <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=4e3b3dca" />
+  <link rel="stylesheet" href="/css/longform.css?v=5a12674f" />
+  <script src="/js/liquid-glass.js?v=801bdf5e" defer></script>
 </head>
 
 <body>
@@ -259,12 +260,12 @@
       <p>Your body runs a signaling network called the <strong>endocannabinoid system</strong> — receptors spread through your brain, nervous system, and immune system that help regulate mood, appetite, sleep, and pain perception. Cannabis compounds work by interacting with those receptors, but THC and CBD take very different approaches.</p>
 
       <div class="extract-box">
-        <h4>THC: The Key That Fits the Lock</h4>
+        <h3>THC: The Key That Fits the Lock</h3>
         <p>THC binds directly to <strong>CB1 receptors</strong> concentrated in your brain. That direct connection is what produces the classic cannabis high: euphoria, altered perception, relaxation, the munchies — and at higher doses, anxiety or racing thoughts in some people. THC is intoxicating, dose-sensitive, and the compound drug tests look for.</p>
       </div>
 
       <div class="extract-box">
-        <h4>CBD: The Volume Knob</h4>
+        <h3>CBD: The Volume Knob</h3>
         <p>CBD doesn't bind to CB1 receptors the way THC does. Instead, it <strong>modulates</strong> the system — think of it as adjusting the volume rather than playing the music. The result is a non-intoxicating effect that many consumers describe as calming or physically settling. You can take CBD and drive, work, and think clearly. It will not get you high.</p>
       </div>
 
@@ -272,7 +273,7 @@
       <table class="measurements-table">
         <thead>
           <tr>
-            <th>&nbsp;</th>
+            <th><span class="sr-only">Topic</span></th>
             <th>THC</th>
             <th>CBD</th>
           </tr>
@@ -418,7 +419,7 @@
     </div>
 
     <div class="tgb-footer-cta">
-      <h3 class="tgb-cta-title">Join the Cannabis Club</h3>
+      <h2 class="tgb-cta-title">Join the Cannabis Club</h2>
       <p class="tgb-cta-text">Get the inside scoop on new strains, dispensary openings, and members-only discounts near the border.</p>
       <a href="/news.html" class="tgb-sub-btn">Read the Latest</a>
     </div>
@@ -449,6 +450,11 @@
     <div class="tgb-legal-block">
       <p class="tgb-disclaimer-text"><strong>FDA DISCLAIMER:</strong> The statements made regarding these products have not been evaluated by the Food and Drug Administration. The efficacy of these products has not been confirmed by FDA-approved research. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
       <p class="tgb-disclaimer-text"><strong>AGE WARNING:</strong> Content on this site is intended for audiences 21+ only. Cannabis products in New Mexico are for use only by adults 21 years of age and older. Keep out of reach of children. It is illegal to drive a motor vehicle while under the influence of cannabis. Crossing state lines with cannabis products is a violation of federal law.</p>
+      <nav class="tgb-legal-links" aria-label="Legal">
+        <a href="/privacy.html" class="tgb-legal-link">Privacy Policy</a>
+        <a href="/terms.html" class="tgb-legal-link">Terms of Use</a>
+        <button type="button" class="tgb-legal-link tgb-cookie-btn" data-cookie-choices>Cookie choices</button>
+      </nav>
       <div class="tgb-copyright">
         Powered by the 915 | Made with ❤ in El Paso, Texas
         <br />

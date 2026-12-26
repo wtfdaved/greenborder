@@ -7,6 +7,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"], wait_for_update: 500 });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    try { var c = localStorage.getItem('tgb-consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-8FZG0L2880');
   </script>
@@ -20,8 +23,8 @@
   <link rel="stylesheet" href="/css/brand.css?v=6c8dfc67" />
 </head>
 <body>
-  <p>This shop is now Flower Boy Dispensary.<br />
-  <a href="/dispensaries/flower-boy-dispensary-anthony.html">Go to Flower Boy Dispensary →</a></p>
+  <main><p>This shop is now Flower Boy Dispensary.<br />
+  <a href="/dispensaries/flower-boy-dispensary-anthony.html">Go to Flower Boy Dispensary →</a></p></main>
   <script>location.replace('/dispensaries/flower-boy-dispensary-anthony.html' + location.search + location.hash);</script>
 </body>
 </html>

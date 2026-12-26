@@ -7,6 +7,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"], wait_for_update: 500 });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    try { var c = localStorage.getItem('tgb-consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-8FZG0L2880');
   </script>
@@ -144,8 +147,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tailwind-brand.js?v=867b604d"></script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8626644983261966" crossorigin="anonymous"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -156,9 +157,9 @@
        canvas and the shared header/footer chrome; longform.css is the
        reading experience these pages share. This page used to carry its
        own ~600-line copy of that last one, inline and dark. -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
-  <link rel="stylesheet" href="/css/longform.css?v=0fb276e9" />
-  <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=4e3b3dca" />
+  <link rel="stylesheet" href="/css/longform.css?v=5a12674f" />
+  <script src="/js/liquid-glass.js?v=801bdf5e" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -303,7 +304,7 @@
     </div>
 
     <div class="tgb-footer-cta">
-      <h3 class="tgb-cta-title">Únete al Cannabis Club</h3>
+      <h2 class="tgb-cta-title">Únete al Cannabis Club</h2>
       <p class="tgb-cta-text">Recibe primicias sobre nuevas cepas, aperturas de dispensarios y descuentos exclusivos cerca de la frontera.</p>
       <a href="/news.html" class="tgb-sub-btn">Lee lo más reciente</a>
     </div>
@@ -334,6 +335,11 @@
     <div class="tgb-legal-block">
       <p class="tgb-disclaimer-text"><strong>AVISO DE LA FDA:</strong> Las declaraciones sobre estos productos no han sido evaluadas por la Administración de Alimentos y Medicamentos. La eficacia de estos productos no ha sido confirmada por investigaciones aprobadas por la FDA. Estos productos no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad.</p>
       <p class="tgb-disclaimer-text"><strong>ADVERTENCIA DE EDAD:</strong> El contenido de este sitio está destinado únicamente a mayores de 21 años. Los productos de cannabis en Nuevo México son para uso exclusivo de adultos de 21 años o más. Manténgase fuera del alcance de los niños. Es ilegal conducir un vehículo bajo la influencia del cannabis. Cruzar las fronteras estatales con productos de cannabis es una violación de la ley federal.</p>
+      <nav class="tgb-legal-links" aria-label="Legal">
+        <a href="/privacy.html" class="tgb-legal-link">Política de privacidad</a>
+        <a href="/terms.html" class="tgb-legal-link">Términos de uso</a>
+        <button type="button" class="tgb-legal-link tgb-cookie-btn" data-cookie-choices>Opciones de cookies</button>
+      </nav>
       <div class="tgb-copyright">
         Impulsado por el 915 | Hecho con ❤ en El Paso, Texas
         <br />

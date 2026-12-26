@@ -7,6 +7,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"], wait_for_update: 500 });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    try { var c = localStorage.getItem('tgb-consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-8FZG0L2880');
   </script>
@@ -77,8 +80,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tailwind-brand.js?v=867b604d"></script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8626644983261966" crossorigin="anonymous"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -164,9 +165,9 @@ body {
   </style>
 
   <!-- Liquid Glass design system (must load after the inline styles above) -->
-  <link rel="stylesheet" href="/css/liquid-glass.css?v=118a04ce" />
+  <link rel="stylesheet" href="/css/liquid-glass.css?v=4e3b3dca" />
   <link rel="stylesheet" href="/css/sales-dashboard.css?v=6b0cdecc" />
-  <script src="/js/liquid-glass.js?v=a73bc740" defer></script>
+  <script src="/js/liquid-glass.js?v=801bdf5e" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -207,6 +208,7 @@ body {
 <!-- ║           PAGE TITLE & INTRO                 ║ -->
 <!-- ╚══════════════════════════════════════════════╝ -->
 <div class="sd">
+<main>
 <section id="main-content" tabindex="-1" class="sd-hero">
   <div class="sd-wrap">
     <p class="sd-eyebrow">Sunland Park · Santa Teresa · Anthony · Chaparral, NM</p>
@@ -237,7 +239,7 @@ body {
   </div>
 </div>
 
-<main class="sd-main">
+<div class="sd-main">
   <div class="sd-wrap">
 
     <!-- Headline -->
@@ -337,7 +339,7 @@ body {
       </div>
       <ol class="sd-board" id="sd-board" aria-label="Shops ranked by sales"></ol>
       <div class="sd-board-foot">
-        <button type="button" class="sd-btn" id="sd-more"></button>
+        <button type="button" class="sd-btn" id="sd-more" hidden>Show all shops</button>
         <button type="button" class="sd-btn" id="sd-download">Download this month (CSV)</button>
       </div>
     </section>
@@ -407,6 +409,7 @@ body {
     </section>
 
   </div>
+</div>
 </main>
 
 <!-- One shop up close -->
@@ -1503,7 +1506,7 @@ body {
     </div>
 
     <div class="tgb-footer-cta">
-      <h3 class="tgb-cta-title">Join the Cannabis Club</h3>
+      <h2 class="tgb-cta-title">Join the Cannabis Club</h2>
       <p class="tgb-cta-text">Get the inside scoop on new strains, dispensary openings, and members-only discounts near the border.</p>
       <a href="/news.html" class="tgb-sub-btn">Read the Latest</a>
     </div>
@@ -1534,6 +1537,11 @@ body {
     <div class="tgb-legal-block">
       <p class="tgb-disclaimer-text"><strong>FDA DISCLAIMER:</strong> The statements made regarding these products have not been evaluated by the Food and Drug Administration. The efficacy of these products has not been confirmed by FDA-approved research. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
       <p class="tgb-disclaimer-text"><strong>AGE WARNING:</strong> Content on this site is intended for audiences 21+ only. Cannabis products in New Mexico are for use only by adults 21 years of age and older. Keep out of reach of children. It is illegal to drive a motor vehicle while under the influence of cannabis. Crossing state lines with cannabis products is a violation of federal law.</p>
+      <nav class="tgb-legal-links" aria-label="Legal">
+        <a href="/privacy.html" class="tgb-legal-link">Privacy Policy</a>
+        <a href="/terms.html" class="tgb-legal-link">Terms of Use</a>
+        <button type="button" class="tgb-legal-link tgb-cookie-btn" data-cookie-choices>Cookie choices</button>
+      </nav>
       <div class="tgb-copyright">
         Powered by the 915 | Made with ❤ in El Paso, Texas
         <br />
@@ -1560,7 +1568,7 @@ body {
   // ── Update year in footer ────────────────────────
 </script>
 
-<!-- Mobile bottom nav is injected by the shared /js/liquid-glass.js?v=a73bc740 -->
+<!-- Mobile bottom nav is injected by the shared /js/liquid-glass.js?v=801bdf5e -->
 
 </body>
 </html>
