@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'can-you-fly-out-of-el-paso-with-cannabis',
+    title: 'Can You Fly Out of El Paso With Cannabis?',
+    category: 'federal',
+    date: '2026-12-27',
+    readMin: 5,
+    excerpt: 'Not legally. El Paso International Airport is in Texas, where New Mexico cannabis is illegal. What TSA, the airport, federal law and both states say before you fly.',
+  },
+  {
     slug: 'sunland-park-vs-anthony-dispensaries',
     title: 'Sunland Park vs. Anthony Dispensaries: Which Border Stop Fits Your Trip',
     category: 'border',
