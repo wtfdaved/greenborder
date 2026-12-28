@@ -3253,12 +3253,12 @@ render();
       if (provEl) {
         const nextDate = new Date(Number(yr), Number(mo), 1); // month after latest
         const nextName = nextDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-        const expected = new Date(Number(yr), Number(mo) + 1, 1) // reports land the following month
-          .toLocaleString('en-US', { month: 'long' });
+        // No guessed date: the state's posting lag varies (October 2026 landed
+        // in mid-December), so name the next month and leave the timing to the state.
         provEl.innerHTML = 'Source: ' + ((release && release.source) || 'New Mexico Cannabis Control Division monthly retailer reports') +
           ' · Data through <strong class="text-gray-400">' + monthName + '</strong>' +
           (released ? ' · published ' + released.when : '') +
-          ' · ' + nextName + ' numbers expected mid-' + expected +
+          ' · ' + nextName + ' numbers come next, as soon as the state posts them' +
           ' — <a href="#follow-the-border" class="text-emerald-400 hover:underline">follow along</a> and they show up here.' +
           (release && release.note ? '<br><span class="text-amber-300">' + release.note + '</span>' : '');
         provEl.hidden = false;
