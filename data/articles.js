@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'border-weekly-2026-12-29',
+    title: 'Border Cannabis Weekly: Farm Bill Signed With a Hemp Mistake, Lubbock Answer Due Dec. 30',
+    category: 'weekly',
+    date: '2026-12-29',
+    readMin: 4,
+    excerpt: 'What changed this week for El Paso shoppers: the farm bill is law with a hemp drafting error and the THC ban intact, the Lubbock hemp case answer is due Dec. 30, and no November sales yet.',
+  },
+  {
     slug: 'can-you-fly-out-of-el-paso-with-cannabis',
     title: 'Can You Fly Out of El Paso With Cannabis?',
     category: 'federal',
