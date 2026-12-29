@@ -12,8 +12,10 @@
 
    lastmod is the day (El Paso time) of the newest commit that changed what
    a reader or a search engine sees on the page: its <title>, its meta
-   description and the words outside the shared header, footer, scripts and
-   generated "More from The Green Border" box. It used to be the file's last
+   description, its structured data (JSON-LD) and the main text outside the
+   shared header, footer, scripts and generated "More from The Green Border"
+   box, counting link targets, <time> dates and image alt text too. Asset
+   version tags (?v=) don't count. It used to be the file's last
    commit, and since every build rewrites asset hashes, tracking tags and the
    chrome on every page, every entry ended up with the same date, which
    tells Google nothing. A page with unsaved text changes gets today.
@@ -54,7 +56,26 @@ const decode = (t) =>
   t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"').replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&[a-z]+;|&#\d+;/g, ' ');
 
-/** What a reader sees: title, description and the words outside the chrome and generated boxes. */
+const stripVersion = (u) => u.replace(/([?&])v=[^&#"']*&?/g, '$1').replace(/[?&]$/, '');
+
+/** Structured data, normalised so key order and spacing don't count as a change. */
+const ldJson = (html) =>
+  [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map((m) => {
+      try {
+        return JSON.stringify(JSON.parse(m[1]));
+      } catch {
+        return m[1].replace(/\s+/g, ' ').trim();
+      }
+    })
+    .join('\n');
+
+/**
+ * What a reader or a search engine sees: title, description, structured data,
+ * and the main text outside the chrome and generated boxes, including where
+ * each link goes, <time> dates and image alt text. Asset version tags (?v=)
+ * are ignored so a hash bump is not a content change.
+ */
 export function readerText(html) {
   const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
   const desc = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/i) || [])[1] || '';
@@ -63,8 +84,11 @@ export function readerText(html) {
     .replace(/<!-- BEGIN:(header|footer|news-related)\b[\s\S]*?<!-- END:\1 -->/g, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<a\b[^>]*?\bhref="([^"]*)"[^>]*>/gi, (_, href) => ` [${stripVersion(href)}] `)
+    .replace(/<time\b[^>]*?\bdatetime="([^"]*)"[^>]*>/gi, ' [$1] ')
+    .replace(/<img\b[^>]*?\balt="([^"]*)"[^>]*>/gi, ' [$1] ')
     .replace(/<[^>]+>/g, ' ');
-  return [title, desc, body].map((t) => decode(t).replace(/\s+/g, ' ').trim()).join('\n');
+  return [title, desc, ldJson(html), body].map((t) => decode(t).replace(/\s+/g, ' ').trim()).join('\n');
 }
 
 const denverDay = (when) =>
