@@ -8,15 +8,23 @@
    pages by hand was not going to go any better.
 
    So the sitemap is derived: every git-tracked HTML page that is not
-   noindexed, at the URL its own <link rel="canonical"> declares, with
-   lastmod taken from the file's last commit date.
+   noindexed, at the URL its own <link rel="canonical"> declares.
+
+   lastmod is the day (El Paso time) of the newest commit that changed what
+   a reader or a search engine sees on the page: its <title>, its meta
+   description and the words outside the shared header, footer, scripts and
+   generated "More from The Green Border" box. It used to be the file's last
+   commit, and since every build rewrites asset hashes, tracking tags and the
+   chrome on every page, every entry ended up with the same date, which
+   tells Google nothing. A page with unsaved text changes gets today.
+   Needs full git history (git fetch --unshallow on a shallow clone).
 
    Priority is a hint, not a ranking lever. The scale here is simply:
    home > the two hub pages > everything else > redirect stubs.
    ═══════════════════════════════════════════════════════════════════ */
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 
 const ORIGIN = 'https://greenborder.org';
 
@@ -40,15 +48,56 @@ const rank = (url) => {
   return { priority: 0.7, changefreq: 'monthly' };
 };
 
+const git = (args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
+
+const decode = (t) =>
+  t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&[a-z]+;|&#\d+;/g, ' ');
+
+/** What a reader sees: title, description and the words outside the chrome and generated boxes. */
+export function readerText(html) {
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
+  const desc = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/i) || [])[1] || '';
+  let body = (html.match(/<body[\s\S]*<\/body>/i) || [html])[0];
+  body = body
+    .replace(/<!-- BEGIN:(header|footer|news-related)\b[\s\S]*?<!-- END:\1 -->/g, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  return [title, desc, body].map((t) => decode(t).replace(/\s+/g, ' ').trim()).join('\n');
+}
+
+const denverDay = (when) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(when));
+
 const lastmod = (file) => {
+  const today = denverDay(Date.now());
+  let commits = [];
   try {
-    const d = execSync(`git log -1 --format=%cs -- "${file}"`, { encoding: 'utf8' }).trim();
-    if (d) return d;
+    commits = git(['log', '--format=%H %cI', '--', file]).trim().split('\n').filter(Boolean).map((l) => l.split(' '));
   } catch {
-    /* untracked or no history yet — fall through */
+    /* untracked or no history yet */
   }
-  return new Date().toISOString().slice(0, 10);
+  if (!commits.length) return today;
+  const at = (sha) => {
+    try {
+      return readerText(git(['show', `${sha}:${file}`]));
+    } catch {
+      return null;
+    }
+  };
+  if (readerText(readFileSync(file, 'utf8')) !== at(commits[0][0])) return today;
+  for (let i = 0; i < commits.length; i++) {
+    const before = i + 1 < commits.length ? at(commits[i + 1][0]) : null;
+    if (at(commits[i][0]) !== before) return denverDay(commits[i][1]);
+  }
+  return denverDay(commits[commits.length - 1][1]);
 };
+
+if (execSync('git rev-parse --is-shallow-repository', { encoding: 'utf8' }).trim() === 'true') {
+  console.error('✖ shallow clone: run `git fetch --unshallow` so page dates come from full history');
+  process.exit(1);
+}
 
 const files = execSync("git ls-files -- '*.html'", { encoding: 'utf8' })
   .split('\n')
