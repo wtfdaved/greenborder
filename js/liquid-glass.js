@@ -346,7 +346,7 @@
     const T = es
       ? {
           title: 'Opciones de cookies',
-          text: 'Usamos Google Analytics para contar visitas. En la UE, el Reino Unido y Suiza solo guarda cookies si dices que sí; en otros lugares está activado a menos que lo rechaces aquí. No hay anuncios en este sitio.',
+          text: 'Usamos Google Analytics para contar visitas. En el Espacio Económico Europeo, el Reino Unido y Suiza solo guarda cookies si dices que sí; en otros lugares está activado a menos que lo rechaces aquí. No hay anuncios en este sitio.',
           more: 'Política de privacidad',
           yes: 'Aceptar cookies de análisis',
           no: 'Rechazar',
@@ -354,7 +354,7 @@
         }
       : {
           title: 'Cookie choices',
-          text: 'We use Google Analytics to count visits. In the EU, UK and Switzerland it only sets cookies if you say yes; everywhere else it is on unless you turn it off here. There are no ads on this site.',
+          text: 'We use Google Analytics to count visits. In the European Economic Area, the UK and Switzerland it only sets cookies if you say yes; everywhere else it is on unless you turn it off here. There are no ads on this site.',
           more: 'Privacy Policy',
           yes: 'Accept analytics cookies',
           no: 'Decline',
