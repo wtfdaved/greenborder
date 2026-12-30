@@ -31,6 +31,16 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'lubbock-hemp-case-january-20-deadline',
+    title: "Lubbock Hemp Case: What the Jan. 20 Deadline Means for Texas THC Shops",
+    category: 'federal',
+    date: '2026-12-30',
+    readMin: 4,
+    excerpt: 'The government answers the hemp industry by January 20 and the businesses reply by February 1. No relief, no hearing, and no change to the ban yet.',
+    image: 'https://images.unsplash.com/photo-1667849921481-9e13c239ee3d?w=800&q=80',
+    imageAlt: 'A government building with columns and a flag on top',
+  },
+  {
     slug: 'border-weekly-2026-12-29',
     title: 'Border Cannabis Weekly: Farm Bill Signed With a Hemp Mistake, Lubbock Answer Due Dec. 30',
     category: 'weekly',
