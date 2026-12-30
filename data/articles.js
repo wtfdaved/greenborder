@@ -158,7 +158,7 @@ window.TGB_ARTICLES = [
     category: 'federal',
     date: '2026-03-05',
     readMin: 6,
-    excerpt: 'A federal law will ban most hemp-derived THC products by November 12, 2026. In Texas, that means 6,350 businesses and 40,000 jobs are on the clock.',
+    excerpt: 'Our March report, from when the federal hemp ban was set for November 12. Most of it took effect December 11, and the December 18 update has where things stand.',
     image: 'https://images.unsplash.com/photo-1681857240171-7408cd66c75e?w=800&q=80',
     imageAlt: 'Hemp-derived products displayed on store shelves',
   },
