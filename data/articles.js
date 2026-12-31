@@ -126,7 +126,7 @@ window.TGB_ARTICLES = [
     category: 'border',
     date: '2026-12-19',
     readMin: 3,
-    excerpt: 'No shop near El Paso has posted New Year’s hours yet. Regular Thursday hours for 18 shops, the four usually open until midnight, and who to call.',
+    excerpt: 'Apogee in Sunland Park says it keeps regular 9 AM to 9 PM hours on New Year’s Eve and Day; no other shop has posted holiday hours. Regular Thursday hours for 18 shops and who to call.',
   },
   {
     slug: 'dea-judge-recreational-marijuana-schedule-i',
