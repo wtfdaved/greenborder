@@ -32,7 +32,7 @@ window.TGB_NEWS_CATEGORIES = [
 window.TGB_ARTICLES = [
   {
     slug: 'lubbock-hemp-case-january-20-deadline',
-    title: "Lubbock Hemp Case: What the Jan. 20 Deadline Means for Texas THC Shops",
+    title: "Lubbock Hemp Case: What the Government’s Jan. 20 Deadline Means for Texas THC Shops",
     category: 'federal',
     date: '2026-12-30',
     readMin: 4,
