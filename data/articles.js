@@ -31,6 +31,14 @@ window.TGB_NEWS_CATEGORIES = [
 
 window.TGB_ARTICLES = [
   {
+    slug: 'new-mexico-cannabis-2026-what-border-shops-sold',
+    title: 'New Mexico Cannabis in 2026: What the Border Shops Sold',
+    category: 'sales',
+    date: '2027-01-01',
+    readMin: 4,
+    excerpt: 'Adult-use was 95% of the $56.2 million sold near El Paso through August 2026. Medical grew 3%, and Anthony and Santa Teresa lean on patients most.',
+  },
+  {
     slug: 'lubbock-hemp-case-january-20-deadline',
     title: "Lubbock Hemp Case: What the Government’s Jan. 20 Deadline Means for Texas THC Shops",
     category: 'federal',
