@@ -192,7 +192,7 @@
         "name": "Are there cannabis dispensaries in El Paso, Texas?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Texas has not legalized cannabis sales, so there are no dispensaries inside El Paso. The closest legal dispensaries are across the New Mexico state line — Sunland Park is about 15 minutes from downtown El Paso, and there are 44 open licensed shops within a short drive of the 915."
+          "text": "One, and it is for Texas medical patients only. Texas Original, at 803 Sunland Park Dr, Suite D, fills prescriptions for patients in the state's Compassionate Use registry. Texas has not legalized recreational sales, so the shops open to adults 21 and older are across the New Mexico state line. Sunland Park is about 15 minutes from downtown El Paso, and there are 44 open licensed shops within a short drive of the 915."
         }
       },
       {
@@ -785,6 +785,22 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
    with a map beside it on wide screens, and a List / Map switch on
    phones. Colors come from the shared brand tokens. */
 
+/* Texas medical dispensary: a card of its own above the New Mexico list. */
+.tx-medical {
+  padding: 18px 20px;
+  border: 1px solid var(--lg-line);
+  border-left: 4px solid var(--gb-green-500);
+  border-radius: 14px;
+  background: rgba(126, 240, 192, 0.06);
+}
+.tx-medical-tag { margin: 0 0 4px; font-size: 0.8125rem; font-weight: 700; color: var(--gb-green-700); }
+.tx-medical-title { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; color: var(--lg-ink); }
+.tx-medical-title a { color: inherit; }
+.tx-medical-title a:hover { text-decoration: underline; }
+.tx-medical-facts { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 600; color: var(--lg-ink); }
+.tx-medical-body { margin: 0 0 8px; font-size: 0.9375rem; line-height: 1.55; color: var(--lg-ink-2); }
+.tx-medical-link { display: inline-block; padding: 4px 0; font-size: 0.9375rem; font-weight: 700; color: var(--gb-green-700); text-decoration: underline; text-underline-offset: 3px; }
+
 .dir-towns { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; margin-bottom: 1.25rem; }
 .dir-towns::-webkit-scrollbar { display: none; }
 .dir-town-tab {
@@ -1190,7 +1206,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
        the detail. -->
   <div class="max-w-3xl mx-auto mb-14 text-center reveal">
     <p class="section-lede text-gray-400 mb-6">
-      There are no dispensaries in El&nbsp;Paso — Texas has not legalized cannabis sales. Every shop below is
+      Texas has not legalized recreational cannabis, so every shop in this list is
       in New Mexico, and the closest of them is about <strong class="text-gray-300">15 minutes from downtown</strong>.
       Any adult 21+ can buy with a Texas ID; what you buy has to stay in New Mexico.
       <a href="/el-paso-cannabis.html" class="text-emerald-400 hover:text-emerald-300 underline">Read the full cannabis near El Paso guide →</a>
@@ -1203,6 +1219,18 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
       <a href="/dispensaries/#anthony" class="tag-pill bg-white/10 text-gray-300 border border-white/20 hover:bg-white/15 transition-all">Anthony (<span data-town-count="Anthony">4</span>) · ~25 min</a>
     </div>
   </div>
+
+  <!-- Texas medical dispensary. Static on purpose: it isn't in
+       data/dispensaries.js, so it never joins the New Mexico counts,
+       filters or sales. The address and days must match
+       data/texas-medical.js (tests/texas-medical.test.mjs checks). -->
+  <aside class="tx-medical max-w-3xl mx-auto mb-10 reveal" aria-labelledby="tx-medical-title">
+    <p class="tx-medical-tag">Texas medical patients only</p>
+    <h3 id="tx-medical-title" class="tx-medical-title"><a href="/dispensaries/texas-original-el-paso.html">Texas Original, El&nbsp;Paso</a></h3>
+    <p class="tx-medical-facts">803 Sunland Park Dr, Suite D<br />Wed and Sat, 11 AM–6 PM</p>
+    <p class="tx-medical-body">The one dispensary on the Texas side. You need a prescription from a registered Texas doctor to buy here.</p>
+    <a class="tx-medical-link" href="/dispensaries/texas-original-el-paso.html">Who qualifies and how to pick up <span aria-hidden="true">&rarr;</span></a>
+  </aside>
 
   <!-- Directory -->
   <div id="dispensary-dir">
@@ -1225,7 +1253,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
   <div class="border-notice mb-8">
     <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
     <p>
-      Cannabis is legal in New Mexico and <strong>remains illegal in Texas</strong>. Carrying any amount back across the state line &mdash; or across an international one, which is a federal crime &mdash; can bring felony charges. Buy it here, enjoy it here.
+      Recreational cannabis is legal in New Mexico and <strong>remains illegal in Texas</strong>. Carrying any amount back across the state line &mdash; or across an international one, which is a federal crime &mdash; can bring felony charges. Buy it here, enjoy it here.
       <a href="/education/new-mexico-vs-texas-cannabis-laws-border-guide.html">Read the law guide</a>
     </p>
   </div>
@@ -1302,7 +1330,7 @@ a.mp-move strong { color: var(--lg-ink, #e5e7eb); }
       <svg class="w-7 h-7 text-emerald-500 opacity-70" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
     </div>
     <p class="font-display text-2xl text-white mb-2">No dispensaries found</p>
-    <p class="text-sm text-gray-500 mb-6">Try a different search term or clear your filters.</p>
+    <p class="text-sm text-gray-500 mb-6">Try a different search term or clear your filters. Looking for the Texas medical dispensary? See <a href="/dispensaries/texas-original-el-paso.html" class="text-emerald-400 underline">Texas Original in El&nbsp;Paso</a>.</p>
     <button onclick="gbReset()" class="text-sm font-bold text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 px-6 py-2.5 rounded-xl border border-emerald-500/20">Clear filters</button>
   </div>
 

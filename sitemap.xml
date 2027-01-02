@@ -4,19 +4,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://greenborder.org/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://greenborder.org/el-paso-cannabis.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -88,7 +88,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/closest-dispensaries-to-el-paso.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -238,7 +238,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/open-late-near-el-paso.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -304,13 +304,19 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/sunland-park-nm.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://greenborder.org/dispensaries/sunshine-essentials-sunland-park.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://greenborder.org/dispensaries/texas-original-el-paso.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -382,7 +388,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/dispensary-map.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -430,7 +436,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/education/es/leyes-de-cannabis-frontera-nuevo-mexico-vs-texas.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -466,7 +472,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/education/new-mexico-vs-texas-cannabis-laws-border-guide.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -490,7 +496,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/es/dispensarios-abiertos-tarde-cerca-de-el-paso.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -508,7 +514,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/es/dispensarios-mas-cercanos-a-el-paso.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -532,7 +538,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/es/mapa-de-dispensarios.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -658,7 +664,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/articles/can-you-fly-out-of-el-paso-with-cannabis.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
@@ -670,7 +676,7 @@
   </url>
   <url>
     <loc>https://greenborder.org/articles/closest-dispensaries-to-el-paso.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>

@@ -56,6 +56,11 @@ const ShopSales = require('../data/shop-sales-links.js');
 require('../data/sponsors.js');
 const SPONSORS = new Set(global.window.TGB_SPONSORS || []);
 
+// Texas-licensed medical dispensaries in El Paso (data/texas-medical.js).
+// Never mixed into ALL: New Mexico counts and sales must not include them.
+require('../data/texas-medical.js');
+const TEXAS_MEDICAL = global.window.TEXAS_MEDICAL;
+
 // ── State sales, for the town pages ────────────────────────────────
 // Read from data.html the same way tests/sales-stats.test.mjs does, so
 // the town pages and the dashboard can never show two different
@@ -272,7 +277,7 @@ const checkedOn = (d) =>
   new Date(d.hoursChecked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 // ── Shared <head> ──────────────────────────────────────────────────
-const head = ({ title, description, path, keywords, structured, place, geo, lang = 'en', alternates = null }) => `<!DOCTYPE html>
+const head = ({ title, description, path, keywords, structured, place, geo, region = 'US-NM', lang = 'en', alternates = null }) => `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
   <meta charset="UTF-8" />
@@ -295,7 +300,7 @@ ${alternates ? `  <link rel="alternate" hreflang="en" href="${ORIGIN}${alternate
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Local search signals — this site is about one metro and one border -->
-  <meta name="geo.region" content="US-NM" />
+  <meta name="geo.region" content="${region}" />
   <meta name="geo.placename" content="${esc(place)}" />
   <meta name="geo.position" content="${geo.lat};${geo.lon}" />
   <meta name="ICBM" content="${geo.lat}, ${geo.lon}" />
@@ -577,6 +582,342 @@ const dispensaryPage = (d, siblings) => {
   );
 };
 
+// ── Texas medical dispensary (El Paso) ─────────────────────────────
+// Texas Original on Sunland Park Drive. Different law, different buyer:
+// only patients in the Compassionate Use Registry of Texas. So it gets
+// its own page rather than the New Mexico shop template, and no sales,
+// rating or "21+" wording. Facts about the program come from Texas DPS,
+// the enrolled text of House Bill 46 and the Texas State Law Library;
+// facts about the shop come from its own site. Each is linked in the
+// Sources list with the day it was checked (rulesChecked / hoursChecked
+// in data/texas-medical.js).
+const TX = TEXAS_MEDICAL[0];
+const txUrl = (t) => `/${OUT_DIR}/${t.slug}.html`;
+const txAddress = (t) => `${t.street}, ${t.city}, ${t.state} ${t.zipCode}`;
+// "Wed and Sat, 11 AM–6 PM" — the open days only.
+const txHours = (t) => {
+  const byTime = {};
+  for (const day of DAYS) if (t.hours[day] !== 'Closed') (byTime[t.hours[day]] ||= []).push(DAY_SHORT[day]);
+  return Object.entries(byTime)
+    .map(([time, days]) => `${andList(days)}, ${prettyHours(time)}`)
+    .join('; ');
+};
+const txOpenDays = (t) => andList(DAYS.filter((day) => t.hours[day] !== 'Closed').map((day) => DAY_SCHEMA[day] + 's'));
+const longDate = (iso) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+const TX_CONDITIONS = [
+  'Amyotrophic lateral sclerosis (ALS)',
+  'Autism',
+  'Cancer',
+  'Chronic pain (a condition that causes it)',
+  "Crohn's disease or another inflammatory bowel disease",
+  'Epilepsy',
+  'An incurable neurodegenerative disease',
+  'Multiple sclerosis',
+  'Post-traumatic stress disorder (PTSD)',
+  'A seizure disorder',
+  'Spasticity',
+  'A terminal illness, or a condition being treated with hospice or palliative care',
+  'Traumatic brain injury',
+];
+
+const texasPage = (t) => {
+  const path = txUrl(t);
+  const address = txAddress(t);
+  const checked = longDate(t.hoursChecked);
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+  const title = `${t.name} El Paso: Medical Dispensary on Sunland Park Dr`;
+  const description = `${t.name} at ${t.street}, El Paso fills prescriptions for registered Texas medical patients only. Hours, how to order and pick up, who qualifies and how to get a prescription.`;
+  const keywords = [
+    `${t.name} El Paso`,
+    `${t.name} Sunland Park Drive`,
+    'El Paso medical marijuana dispensary',
+    'medical cannabis El Paso',
+    'Texas Compassionate Use Program El Paso',
+    'TCUP El Paso',
+    'medical marijuana card El Paso',
+  ].join(', ');
+
+  const faqs = [
+    {
+      q: `Can anyone 21 or older buy at ${t.name} in El Paso?`,
+      a: `No. ${t.name} can only fill a prescription that a registered Texas doctor has entered in the Compassionate Use Registry of Texas. Shops open to any adult 21 or older are across the state line in New Mexico.`,
+    },
+    {
+      q: `What are ${t.name}'s El Paso hours?`,
+      a: `The company's store locator lists ${txOpenDays(t)}, ${prettyHours(t.hours.wed)}, and closed the other five days. We checked on ${checked}. Call ${t.phone} before you drive over, because hours at new locations can change.`,
+    },
+    {
+      q: 'Do I need a Texas medical marijuana card?',
+      a: "No. Texas doesn't issue one, and patients don't register with the state or pay it a fee. Your doctor's entry in the registry is what the dispensary looks up.",
+    },
+    {
+      q: 'Can I use a New Mexico medical card here?',
+      a: 'No. The prescription has to come from a doctor registered with the Texas program, and the patient has to be a permanent Texas resident.',
+    },
+    {
+      q: 'Can children be patients?',
+      a: 'Yes. The Texas Department of Public Safety says the law sets no age limit. Patients under 18 may need a legal guardian, whose name the doctor adds to the registry.',
+    },
+    {
+      q: 'Does it sell flower to smoke?',
+      a: 'No. Texas law leaves smoking out of medical use. A doctor can prescribe a product that is inhaled as a vapor when there is a medical need for it.',
+    },
+    {
+      q: 'Does insurance cover it?',
+      a: `${t.name} says no, because of cannabis's status under federal law.`,
+    },
+  ];
+
+  const store = {
+    '@context': 'https://schema.org',
+    '@type': 'Store',
+    additionalType: 'https://en.wikipedia.org/wiki/Cannabis_shop',
+    '@id': `${ORIGIN}${path}#store`,
+    name: `${t.name} (El Paso)`,
+    description: 'Texas-licensed medical cannabis dispensary for patients in the Compassionate Use Registry of Texas.',
+    url: `${ORIGIN}${path}`,
+    image: `${ORIGIN}/og-image.jpg`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: t.street,
+      addressLocality: t.city,
+      addressRegion: t.state,
+      postalCode: t.zipCode,
+      addressCountry: 'US',
+    },
+    telephone: t.phone,
+    sameAs: [t.menu],
+    openingHoursSpecification: openingHours(t.hours),
+  };
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Dispensaries Near El Paso', item: `${ORIGIN}/${OUT_DIR}/` },
+      { '@type': 'ListItem', position: 3, name: `${t.name}, El Paso`, item: `${ORIGIN}${path}` },
+    ],
+  };
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+
+  const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener nofollow">${text}</a>`;
+  const DPS = 'https://www.dps.texas.gov/section/compassionate-use-program';
+  const HB46 = 'https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HB00046F.pdf';
+  const CURT = 'https://curt.dps.texas.gov/app/public/searchPhysician.xhtml';
+  const FAQ = 'https://texasoriginal.com/faqs/';
+
+  return (
+    head({
+      title,
+      description,
+      path,
+      keywords,
+      structured: [store, breadcrumbs, faqSchema],
+      place: 'El Paso, Texas',
+      geo: { lat: '31.7619', lon: '-106.4850' },
+      region: 'US-TX',
+    }) +
+    `
+<main class="article-container" id="main-content" tabindex="-1">
+  <article>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">›</span>
+      <a href="/${OUT_DIR}/">Dispensaries Near El Paso</a>
+      <span class="sep">›</span>
+      <span>${esc(t.name)}, El Paso</span>
+    </nav>
+
+    <div class="article-header">
+      <h1 class="article-title">${esc(t.name)}: El Paso&rsquo;s Medical Cannabis Dispensary</h1>
+      <div class="article-meta">
+        <div class="article-meta-item">📍 ${esc(address)}</div>
+        <div class="article-meta-item">🕐 ${esc(txHours(t))}</div>
+        <div class="article-meta-item">📞 <a href="tel:+1${phoneDigits(t.phone)}">${esc(t.phone)}</a></div>
+        <div class="article-meta-item">✅ Checked ${esc(checked)}</div>
+      </div>
+      <div class="article-tags">
+        <span class="article-tag">Texas medical patients only</span>
+        <span class="article-tag">Prescription required</span>
+        <span class="article-tag">El Paso, TX</span>
+      </div>
+    </div>
+
+    <div class="article-content">
+      <p>${esc(t.name)} runs a medical cannabis dispensary on Sunland Park Drive, on the El Paso side of the state line. The company ${ext('https://www.globenewswire.com/news-release/2026/12/15/3422034/0/en/texas-original-opens-first-medical-cannabis-dispensaries-in-midland-and-el-paso-adds-north-austin-satellite.html', 'announced it on December 15, 2026')} as the first one in the city. It works like a pharmacy: a doctor prescribes, and the shop fills the prescription.</p>
+
+      <div class="warning-box">
+        <p><strong>Registered Texas patients only</strong></p>
+        <p>You need a prescription in the Compassionate Use Registry of Texas to buy here. A Texas ID on its own isn&rsquo;t enough, and a New Mexico medical card doesn&rsquo;t count. If you aren&rsquo;t a patient, see the <a href="/${OUT_DIR}/">New Mexico shops open to adults 21 and older</a>.</p>
+      </div>
+
+      <div class="toc-box">
+        <h2>On This Page</h2>
+        <ol>
+          <li><a href="#quick-facts">Address, hours and phone</a></li>
+          <li><a href="#pickup">How to order and pick up</a></li>
+          <li><a href="#products">What it sells</a></li>
+          <li><a href="#qualify">Who qualifies in Texas</a></li>
+          <li><a href="#prescription">How to get a prescription</a></li>
+          <li><a href="#limits">What Texas law allows</a></li>
+          <li><a href="#compare">Here or New Mexico?</a></li>
+          <li><a href="#faq">Questions people ask</a></li>
+        </ol>
+      </div>
+
+      <h2 id="quick-facts">Address, Hours and Phone</h2>
+      <table class="measurements-table">
+        <tbody>
+          <tr><td><strong>Address</strong></td><td>${esc(address)}<br /><a href="${esc(directions)}" target="_blank" rel="noopener">Get directions →</a></td></tr>
+          <tr><td><strong>Hours</strong></td><td>${hoursGroups(t.hours).map((h) => esc(h)).join('<br />')}<br /><small>From ${ext(t.hoursSource, 'the company&rsquo;s store locator')}, checked ${esc(checked)}. Holiday hours can differ.</small></td></tr>
+          <tr><td><strong>Phone</strong></td><td><a href="tel:+1${phoneDigits(t.phone)}">${esc(t.phone)}</a><br /><small>One line for all of the company&rsquo;s Texas locations.</small></td></tr>
+          <tr><td><strong>Who can buy</strong></td><td>Patients in the Compassionate Use Registry of Texas, and caregivers their doctor has added</td></tr>
+          <tr><td><strong>Order ahead</strong></td><td>Online or by phone, with same-day pickup</td></tr>
+          <tr><td><strong>Texas license</strong></td><td>No. ${esc(t.license)}, ${ext(`${DPS}/licensed-dispensaries`, 'listed as active by Texas DPS')}</td></tr>
+          <tr><td><strong>Menu</strong></td><td>${ext(t.menu, 'See the El Paso menu →')}</td></tr>
+        </tbody>
+      </table>
+      <p>The address is easy to mix up. Sunland Park <em>Drive</em> starts in El Paso and crosses into the town of Sunland Park, New Mexico. This shop is on the Texas side.</p>
+
+      <h2 id="pickup">How to Order and Pick Up</h2>
+      <ol>
+        <li><strong>Get your prescription entered.</strong> Your doctor puts it in the state registry. There is no card to carry.</li>
+        <li><strong>Order online or call ${esc(t.phone)}.</strong> Same-day orders have to be in by 5 PM, and the shop suggests ordering about an hour before you come.</li>
+        <li><strong>Bring a valid ID.</strong> The state says the shop looks you up by last name, date of birth and the last five digits of your Social Security number.</li>
+        <li><strong>Pay and pick up.</strong> If you miss a same-day pickup, the order is held for 7 days.</li>
+      </ol>
+      <p>${esc(t.name)}&rsquo;s store directory marks El Paso as same-day, but its FAQ page hadn&rsquo;t added El Paso to the same-day list when we checked. Confirm the pickup time when you order.</p>
+
+      <h3>Someone else picking up</h3>
+      <p>A caregiver can collect an order if your doctor has added them to your registry entry and they show a valid ID.</p>
+
+      <h3>Paying</h3>
+      <p>The company takes debit cards, online bank payment, Aeropay and cash. It stopped taking checks and money orders on January 1, 2027. All sales are final, and it asks you to report a product problem within 7 days. It lists 20% off a first order, and 20% off for first responders and veterans with ID.</p>
+
+      <h3>Delivery</h3>
+      <p>${esc(t.name)} advertises free home delivery across Texas on orders of $200 or more. Its site doesn&rsquo;t say which days it delivers in El Paso, so ask when you order. A patient or listed caregiver has to be home with ID.</p>
+
+      <h2 id="products">What It Sells</h2>
+      <p>The El Paso menu is split into these groups:</p>
+      <ul>
+        <li><strong>Edibles:</strong> gummies, chocolates and drinks</li>
+        <li><strong>Tinctures:</strong> drops taken by mouth</li>
+        <li><strong>Concentrates:</strong> including oil in an oral syringe</li>
+        <li><strong>Vaporizers:</strong> only when your doctor has prescribed something you inhale</li>
+        <li><strong>Topicals:</strong> products for the skin</li>
+      </ul>
+      <p>There is no flower to smoke. We don&rsquo;t list products or prices because they change, so check ${ext(t.menu, 'the shop&rsquo;s own menu')}. What you can buy, and how much, depends on your prescription.</p>
+
+      <h2 id="qualify">Who Qualifies in Texas</h2>
+      <p>The program is called the Texas Compassionate Use Program. The Department of Public Safety (DPS) runs it. You can be a patient if all three are true:</p>
+      <ul>
+        <li>You are a permanent Texas resident.</li>
+        <li>A doctor registered with the program diagnoses you with a condition on the state&rsquo;s list.</li>
+        <li>That doctor decides the possible benefit makes the risk reasonable for you.</li>
+      </ul>
+      <h3>The state&rsquo;s list of conditions</h3>
+      <ul>
+        ${TX_CONDITIONS.map((c) => `<li>${esc(c)}</li>`).join('\n        ')}
+      </ul>
+      <p>Chronic pain, traumatic brain injury, inflammatory bowel disease, and terminal illness or hospice care are newer. They were added by ${ext(HB46, 'House Bill 46')}, which took effect September 1, 2025, so older articles leave them out. State health rules spell out which neurodegenerative diseases count, and the law also covers conditions approved for a state research program.</p>
+
+      <h2 id="prescription">How to Get a Prescription</h2>
+      <ol>
+        <li><strong>Find a registered doctor.</strong> Only doctors registered with the program can prescribe. Search by area on ${ext(CURT, 'the state&rsquo;s physician lookup')}. It only shows doctors who agreed to be listed, so you can also ask your own.</li>
+        <li><strong>Have the appointment.</strong> It can be by video. The doctor goes over your history and decides whether you qualify.</li>
+        <li><strong>The doctor enters the prescription.</strong> It goes straight into the registry, and any licensed Texas dispensary can then fill it.</li>
+      </ol>
+      <h3>What it costs</h3>
+      <ul>
+        <li><strong>The state:</strong> nothing. There is no patient fee and no sign-up. Be wary of any site that charges for a &ldquo;Texas medical marijuana card,&rdquo; because Texas doesn&rsquo;t issue one.</li>
+        <li><strong>The doctor:</strong> it varies. ${ext('https://texasoriginal.com/mmj-prescription/', 'The telemedicine clinics on Texas Original&rsquo;s site')} listed $49 to $150 for a 12-month prescription when we checked. You don&rsquo;t have to use one of them.</li>
+        <li><strong>The medicine:</strong> you pay for it yourself. ${esc(t.name)} says insurance doesn&rsquo;t cover it.</li>
+      </ul>
+
+      <h2 id="limits">What Texas Law Allows</h2>
+      <p>Texas changed these limits on September 1, 2025. The old rule, 1% THC by weight, is gone.</p>
+      <table class="measurements-table">
+        <tbody>
+          <tr><td><strong>THC per dose</strong></td><td>Up to 10 milligrams in each dosage unit</td></tr>
+          <tr><td><strong>THC per package</strong></td><td>Up to 1 gram (1,000 milligrams)</td></tr>
+          <tr><td><strong>Length of a prescription</strong></td><td>A 90-day supply, with up to four refills of 90 days each</td></tr>
+          <tr><td><strong>Smoking</strong></td><td>Not allowed</td></tr>
+          <tr><td><strong>Vapor or aerosol</strong></td><td>Allowed when the doctor finds a medical need and prescribes it that way</td></tr>
+          <tr><td><strong>Growing your own</strong></td><td>Not allowed</td></tr>
+        </tbody>
+      </table>
+      <p>DPS says patients and their legal guardians are exempt from Texas marijuana possession laws for low-THC cannabis that was validly prescribed and came from a licensed Texas dispensary. Keep your prescription details with you.</p>
+      <div class="warning-box">
+        <h3>The exemption stops at the state line</h3>
+        <p>It covers what you buy from a licensed Texas dispensary, inside Texas. It doesn&rsquo;t cover anything bought at a New Mexico shop, even if you are a registered patient: <a href="/articles/can-you-bring-weed-back-to-texas-from-new-mexico.html">bringing that back to El Paso</a> is still a crime. ${esc(t.name)} also advises against leaving Texas with your medicine, because of federal law.</p>
+      </div>
+
+      <h2 id="compare">Here or New Mexico?</h2>
+      <table class="measurements-table">
+        <thead>
+          <tr><th><span class="sr-only">Topic</span></th><th>${esc(t.name)}, El Paso</th><th>New Mexico shops</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Who can buy</strong></td><td>Registered Texas patients</td><td>Any adult 21 or older with a valid ID</td></tr>
+          <tr><td><strong>Prescription</strong></td><td>Required</td><td>Not needed</td></tr>
+          <tr><td><strong>Flower to smoke</strong></td><td>No</td><td>Yes</td></tr>
+          <tr><td><strong>THC limit</strong></td><td>10 mg a dose, 1 gram a package</td><td><a href="/how-much-can-i-buy.html">Limits on how much you buy at once</a></td></tr>
+          <tr><td><strong>Take it home to El Paso</strong></td><td>Yes, with your prescription</td><td>No, it has to stay in New Mexico</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="others">Other Texas Dispensaries That Serve El Paso</h2>
+      <p>DPS lists three active dispensing organizations in Texas: ${esc(t.name)}, goodblend and Fluent. When we checked on ${esc(longDate(t.rulesChecked))}, neither ${ext('https://tx.goodblend.com/delivery', 'goodblend')} nor ${ext('https://getfluent.com/dispensaries/texas/', 'Fluent')} listed an El Paso location. Both offer delivery in parts of Texas, but their sites don&rsquo;t say whether that includes El Paso, so call them to ask. The state is adding 12 more licenses, and none of those companies was on the active list yet.</p>
+
+      <h2 id="next">What Could Change in 2027</h2>
+      <p>State Rep. Joe Moody of El Paso filed ${ext('https://www.texaspolicyresearch.com/hb-1542-would-rebuild-texass-medical-cannabis-program/', 'House Bill 1542')} for the legislative session that opens January 12, 2027. As filed, it would let doctors decide who qualifies instead of using a fixed list, drop the 10 milligram cap and allow medical flower. It is only a proposal. The rules above are the law today.</p>
+
+      <h2 id="faq">Questions People Ask</h2>
+      <div class="faq-section">
+        ${faqs
+          .map(
+            (f) => `<div class="faq-item">
+          <h3>${esc(f.q)}</h3>
+          <p>${esc(f.a)}</p>
+        </div>`
+          )
+          .join('\n        ')}
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <p>State rules checked ${esc(longDate(t.rulesChecked))}. Shop details checked ${esc(checked)}.</p>
+      <ul>
+        <li>${ext(t.hoursSource, 'Texas Original: store locator')} (address, hours, phone)</li>
+        <li>${ext(FAQ, 'Texas Original: FAQs')} (ordering, ID, payment, delivery)</li>
+        <li>${ext(`${DPS}/faq/patients`, 'Texas DPS: patient FAQ')} (residency, age, fees, guardians, possession)</li>
+        <li>${ext(`${DPS}/faq/physicians`, 'Texas DPS: physician FAQ')} (list of conditions)</li>
+        <li>${ext(`${DPS}/licensed-dispensaries`, 'Texas DPS: licensed dispensaries')}</li>
+        <li>${ext(HB46, 'House Bill 46, final text')} (THC limits, refills, inhaled products)</li>
+        <li>${ext('https://guides.sll.texas.gov/cannabis/compassionate-use', 'Texas State Law Library: Compassionate-Use Program')}</li>
+      </ul>
+      <p><small>This page is general information, not medical or legal advice. ${esc(t.name)} is not a sponsor of The Green Border and didn&rsquo;t pay for or review this page. Talk to your doctor about whether cannabis is right for you.</small></p>
+
+      <h2 id="more">Keep Reading</h2>
+      <ul>
+        <li><a href="/education/new-mexico-vs-texas-cannabis-laws-border-guide.html">New Mexico vs Texas cannabis laws</a></li>
+        <li><a href="/el-paso-cannabis.html">Cannabis near El Paso: the complete border guide</a></li>
+        <li><a href="/articles/can-you-fly-out-of-el-paso-with-cannabis.html">Can you fly out of El Paso with cannabis?</a></li>
+        <li><a href="/${OUT_DIR}/">Every dispensary near El Paso, town by town</a></li>
+      </ul>
+    </div>
+  </article>
+</main>
+` +
+    tail
+  );
+};
+
 // ── Directory hub ──────────────────────────────────────────────────
 const hubPage = (byCity) => {
   const path = `/${OUT_DIR}/`;
@@ -619,7 +960,7 @@ const hubPage = (byCity) => {
         name: 'Are there dispensaries in El Paso, Texas?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. Recreational and medical cannabis dispensaries are not legal in Texas, so there are none inside El Paso city limits. The closest legal dispensaries are in New Mexico — Sunland Park is about 15 minutes from downtown El Paso.',
+          text: `One, and it is for Texas medical patients only. ${TX.name}, at ${TX.street}, fills prescriptions for patients in the state's Compassionate Use registry and can't sell to anyone else. Recreational sales are illegal in Texas, so the shops open to adults 21 and older are in New Mexico. Sunland Park is about 15 minutes from downtown El Paso.`,
         },
       },
       {
@@ -694,7 +1035,7 @@ const hubPage = (byCity) => {
   </div>
 
   <div class="article-content">
-    <p>There are no dispensaries inside El Paso, because Texas has not legalized cannabis sales. Every shop below is in New Mexico, where adult-use cannabis is legal for anyone 21 and older with a valid photo ID — a Texas license included. The nearest of them is closer to downtown El Paso than most of the east side.</p>
+    <p>Texas has not legalized recreational cannabis, so the only dispensary inside El Paso is <a href="#texas-medical">one for registered Texas medical patients</a>. Every other shop below is in New Mexico, where adult-use cannabis is legal for anyone 21 and older with a valid photo ID — a Texas license included. The nearest of them is closer to downtown El Paso than most of the east side.</p>
 
     <h2 id="best-for">Best For</h2>
     <div class="guide-grid best-for-grid">
@@ -714,11 +1055,20 @@ const hubPage = (byCity) => {
 
     ${cityOrder.map(section).join('\n')}
 
+    <h2 id="texas-medical">El Paso, TX: for Texas medical patients only</h2>
+    <p>This one is on the Texas side and works differently. It can only fill prescriptions for patients a doctor has entered in the Compassionate Use Registry of Texas. A Texas ID alone, or a New Mexico medical card, won&rsquo;t get you served. It isn&rsquo;t part of the New Mexico shop count above.</p>
+    <ul>
+      ${TEXAS_MEDICAL.map(
+        (t) => `<li><a href="${txUrl(t)}">${esc(t.name)}</a>, ${esc(t.street)}. Open ${esc(txHours(t))}. Registered Texas patients only.</li>`
+      ).join('\n      ')}
+    </ul>
+    <p><a href="${txUrl(TX)}">How the Texas program works, who qualifies and how to pick up an order →</a></p>
+
     <h2 id="faq">Frequently Asked Questions</h2>
     <div class="faq-section">
       <div class="faq-item">
         <h3>Are there dispensaries in El Paso, Texas?</h3>
-        <p>No. Cannabis dispensaries are not legal in Texas, so none operate inside El Paso city limits. The closest legal shops are across the New Mexico line in Sunland Park — about 15 minutes from downtown.</p>
+        <p>One, and it is for Texas medical patients only. <a href="${txUrl(TX)}">${esc(TX.name)}</a>, at ${esc(TX.street)}, fills prescriptions for patients in the state&rsquo;s Compassionate Use registry and can&rsquo;t sell to anyone else. Recreational sales are illegal in Texas, so the closest shops open to adults 21 and older are across the New Mexico line in Sunland Park, about 15 minutes from downtown.</p>
       </div>
       <div class="faq-item">
         <h3>What is the closest dispensary to El Paso?</h3>
@@ -870,7 +1220,8 @@ const townPage = (cityName, list) => {
 
     <div class="article-content">
       <p>${city.blurb}</p>
-      <p>${esc(cityName)} is ${esc(city.drive)}. Every shop below is licensed by New Mexico and open to adults 21 and older with a valid photo ID, a Texas license included. You can also <a href="/dispensary-map.html">see them on the map</a> or <a href="/deals.html">check this week's deals</a>.</p>
+      <p>${esc(cityName)} is ${esc(city.drive)}. Every shop below is licensed by New Mexico and open to adults 21 and older with a valid photo ID, a Texas license included. You can also <a href="/dispensary-map.html">see them on the map</a> or <a href="/deals.html">check this week's deals</a>.</p>${cityName === 'Sunland Park' ? `
+      <p>Looking for Texas Original? It is on Sunland Park <em>Drive</em>, on the El Paso side of the line, and serves <a href="${txUrl(TX)}">registered Texas medical patients only</a>.</p>` : ''}
 
       ${
         sponsors.length
@@ -1122,7 +1473,7 @@ const lateNightPage = () => {
     </div>
 
     <div class="article-content">
-      <p>There are no dispensaries in El Paso, so a late run means crossing into New Mexico. Every time on this page comes from the shop's own website, checked ${esc(checked)}. ${withHours.length} of the ${open.length} open shops near El Paso list their hours there; for the rest, call ahead. Holiday hours can differ.</p>
+      <p>El Paso&rsquo;s only dispensary is <a href="${txUrl(TX)}">for registered Texas medical patients</a> and closes at 6 PM, so a late run means crossing into New Mexico. Every time on this page comes from the shop's own website, checked ${esc(checked)}. ${withHours.length} of the ${open.length} open shops near El Paso list their hours there; for the rest, call ahead. Holiday hours can differ.</p>
 
       <div class="method-box">
         <h2>Run a shop that's open late?</h2>
@@ -1348,12 +1699,12 @@ const closestPage = () => {
       }),
     {
       q: 'Are there dispensaries in El Paso?',
-      a: 'No. Texas has not legalized cannabis sales, so every dispensary near El Paso is across the state line in New Mexico. Anything you buy there has to stay in New Mexico.',
+      a: `One, for Texas medical patients only: ${TX.name}, at ${TX.street}. Texas has not legalized recreational sales, so every shop open to adults 21 and older is across the state line in New Mexico. Anything you buy there has to stay in New Mexico.`,
     },
   ];
   const title = 'Closest Dispensaries to El Paso, From Every Part of Town';
   const description = `The closest of the ${open.length} open dispensaries near El Paso to downtown, UTEP, West El Paso and East El Paso, measured from each shop's map pin. The nearest is about ${mi(tie[0].mi)} from downtown.`;
-  const body = `<p>There are no dispensaries in El Paso, so the question is which New Mexico shop is nearest to you. Below are the five closest open shops from four places in El Paso. Distances are straight-line miles from each starting point to the shop's pin on our map, which we took from Google Maps on December 18, 2026. Driving is always a little longer.</p>
+  const body = `<p>El Paso&rsquo;s only dispensary is <a href="${txUrl(TX)}">for registered Texas medical patients</a>. For everyone else, the question is which New Mexico shop is nearest to you. Below are the five closest open shops from four places in El Paso. Distances are straight-line miles from each starting point to the shop's pin on our map, which we took from Google Maps on December 18, 2026. Driving is always a little longer.</p>
       <p>Want distances from where you are right now? The <a href="/dispensary-map.html">dispensary map</a> sorts every shop by distance from your location.</p>
 
       ${from
@@ -1970,7 +2321,7 @@ const lateNightPageEs = () => {
     </div>
 
     <div class="article-content">
-      <p>En El Paso no hay dispensarios, así que una vuelta de noche significa cruzar a Nuevo México. Cada horario de esta página viene del sitio web de la tienda, revisado el ${esc(checked)}. ${withHours.length} de las ${open.length} tiendas abiertas cerca de El Paso publican su horario ahí; para las demás, llama antes. En días festivos puede cambiar.</p>
+      <p>El único dispensario de El Paso es <a href="${txUrl(TX)}" hreflang="en">solo para pacientes médicos registrados en Texas</a> (página en inglés) y cierra a las 6 PM, así que una vuelta de noche significa cruzar a Nuevo México. Cada horario de esta página viene del sitio web de la tienda, revisado el ${esc(checked)}. ${withHours.length} de las ${open.length} tiendas abiertas cerca de El Paso publican su horario ahí; para las demás, llama antes. En días festivos puede cambiar.</p>
 
       <div class="method-box">
         <h2>¿Tu tienda abre hasta tarde?</h2>
@@ -2065,6 +2416,11 @@ for (const cityName of TOWN_ORDER) {
   const file = townFile(cityName);
   written.add(file);
   writeFileSync(`${OUT_DIR}/${file}`, townPage(cityName, byCity[cityName] || []));
+}
+
+for (const t of TEXAS_MEDICAL) {
+  written.add(`${t.slug}.html`);
+  writeFileSync(`${OUT_DIR}/${t.slug}.html`, texasPage(t));
 }
 
 let count = 0;

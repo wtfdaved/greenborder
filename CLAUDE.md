@@ -81,6 +81,7 @@ the build when a page drifts from them.
 | `partials/header.html`, `partials/footer.html` | The header and footer markup, for every page |
 | `data/dispensaries.js` | Every dispensary — the pages in `dispensaries/` are generated from it |
 | `tools/build-dispensary-pages.mjs` | Builds `dispensaries/`: the hub, one page per shop, and one page per town (`sunland-park-nm.html`, `chaparral-nm.html`, `santa-teresa-nm.html`, `anthony-nm.html`) with open shops, lounges, closed shops and state sales. Sponsors in `data/sponsors.js` are listed first on town pages |
+| `data/texas-medical.js` | Texas-licensed medical dispensaries in El Paso (Texas Original). Kept out of `data/dispensaries.js` so New Mexico counts, sales, quiz and "21+" wording never include them. The builder writes their page and the "El Paso, TX" part of the hub; `tests/texas-medical.test.mjs` checks the hand-written copies of the address and days on the home page and `el-paso-cannabis.html` |
 | `data/shop-sales-links.js` | Which directory listing each state sales name belongs to (`npm run check:links`) |
 | `js/sales-stats.js`, `js/sales-dashboard.js`, `css/sales-dashboard.css` | The sales dashboard on `data.html` (see above) |
 
