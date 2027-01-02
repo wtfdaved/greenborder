@@ -32,7 +32,7 @@ window.TGB_NEWS_CATEGORIES = [
 window.TGB_ARTICLES = [
   {
     slug: 'new-mexico-cannabis-2026-what-border-shops-sold',
-    title: 'New Mexico Cannabis in 2026: What the Border Shops Sold',
+    title: 'New Mexico Cannabis, January to August 2026: What the Border Shops Sold',
     category: 'sales',
     date: '2027-01-01',
     readMin: 4,
